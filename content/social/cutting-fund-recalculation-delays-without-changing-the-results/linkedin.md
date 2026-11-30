@@ -1,19 +1,21 @@
 ---
 source_article: cutting-fund-recalculation-delays-without-changing-the-results
 status: draft
-hook: Why was a calculation for a particular fund searching investor records across every fund?
+hook: Why was a calculation for a particular fund searching across every fund?[^E4]
 ---
 
-A fund recalculation process had a supporting step that refreshed investor cost basis. Its search extended across all funds’ investor records.[^E4]
+Fund figures were being left marked “recalculation pending” after repeated production failures.[^E1]
 
-That step added about 2.5 minutes to every run, including small funds. The production account linked it to 26 of the 31 runs that reached the 15-minute limit.[^E4]
+A supporting investor cost-basis update searched records across all funds. It added about 2.5 minutes to each run, including small funds.[^E4]
 
-The recorded change request was straightforward: scope that update to the fund being recalculated.[^E3]
+The production account attributed 26 of the 31 runs reaching the 15-minute limit to that step.[^E4]
 
-After the fix, the production report described recalculations as more than 50% faster across every measured performance measure. The figures were unchanged, and no timeouts had occurred during the reported observation period.[^E4]
+The requested correction had a specific boundary: restrict the update to the fund being recalculated.[^E3]
 
-Those observations came from a quiet evening. Confirmation during the busiest period remained outstanding.[^E4]
+Following the fix, production recalculations were reported as more than 50% faster across every measured performance measure. The figures stayed unchanged, and no timeouts had been observed after the fix.[^E4]
 
-The earlier baseline also recorded a median queue wait of 12 minutes, a separate measurement from processing duration.[^E2]
+Those results came from a quiet evening. Confirmation during the busiest period remained open.[^E4]
 
-To discuss your fund’s operational systems, book a call at nolangrout.com/book
+My request for a similar review: identify which records every supporting step touches, then demonstrate completion, duration and output consistency under representative load.
+
+To discuss your operational systems, book a call at nolangrout.com/book
