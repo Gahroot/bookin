@@ -1,8 +1,8 @@
 ---
-title: Cutting fund recalculation delays without changing the results
+title: Why was one fund’s recalculation searching every fund?
 slug: cutting-fund-recalculation-delays-without-changing-the-results
 type: case-study
-description: At Black Mountain Fund, production recalculations ran more than 50% faster with unchanged figures. Performance at peak load still needed confirmation.
+description: "A fund recalculation case study: pending figures, an update searching across every fund, and a faster production result with unchanged calculation outputs."
 date: 2026-11-30
 updated: 2026-11-30
 status: draft
@@ -11,51 +11,55 @@ primary_keyword: fund recalculation performance
 secondary_keywords:
   - fund operations
   - recalculation delays
-  - fund reporting reliability
-  - production performance validation
-answer: At Black Mountain Fund, I narrowed a supporting calculation step to the fund being processed.[^E3][^E4] Production measurements showed an improvement exceeding 50%, with matching figures and no observed timeouts.[^E4] That evidence came from a quiet evening; performance during the busiest period still needed confirmation.[^E4]
+  - production performance
+  - investor records
+answer: A supporting step in fund recalculation searched investor records across all funds.[^E4] The work record called for a narrower update.[^E3] Subsequent production observations showed faster calculations, consistent figures and no timeouts, although those observations covered a quiet evening and still needed confirmation during the busiest period.[^E4]
 hero_image: /images/articles/cutting-fund-recalculation-delays-without-changing-the-results.webp
-hero_alt: Conceptual illustration of a fund recalculation with a clearly bounded supporting update
-faq:
-  - q: Did the faster recalculations produce different figures?
-    a: The production comparison found that the calculated figures matched the previous results.[^E4]
-  - q: Was the improvement confirmed during the busiest period?
-    a: No. The reported measurements covered a quiet evening, leaving validation under the busiest conditions outstanding.[^E4]
-  - q: What did Nolan change?
-    a: I restricted a supporting update to the relevant fund, replacing a search through investor records belonging to every fund.[^E3][^E4]
+hero_alt: Conceptual illustration of a fund calculation connected to investor records across multiple funds
+faq: []
 cta: book
 claims:
-  - text: At Black Mountain Fund, repeated production recalculation failures left fund figures marked as recalculation pending.
+  - text: Repeated production recalculation failures left fund figures marked “recalculation pending.”
     kind: outcome
     evidence:
       - E1
-  - text: The recorded baseline median queue wait was 12 minutes.
+  - text: The baseline recorded a median queue wait of 12 minutes.
     kind: metric
     evidence:
       - E2
-  - text: Before the fix, some fund recalculations reached the timeout limit.
-    kind: outcome
+  - text: After each recalculation, a supporting step refreshed investor cost basis.
+    kind: capability
     evidence:
-      - E2
       - E4
-  - text: Nolan narrowed a supporting update to the fund being recalculated, replacing a search across all funds' investor records.
+  - text: That step searched investor records across every fund, rather than restricting its search to the fund being recalculated.
+    kind: capability
+    evidence:
+      - E4
+  - text: The supporting step added about 2.5 minutes to every run, including small funds.
+    kind: metric
+    evidence:
+      - E4
+  - text: The production account attributed 26 of the 31 runs that reached the 15-minute limit to this step.
+    kind: metric
+    evidence:
+      - E4
+  - text: The recorded change request was to scope the investor cost-basis update to the fund being recalculated.
     kind: capability
     evidence:
       - E3
-      - E4
-  - text: Production fund recalculations were reported as more than 50% faster on every measured performance measure after the fix.
+  - text: After the fix, the production report described recalculations as more than 50% faster on every measured performance measure.
     kind: metric
     evidence:
       - E4
-  - text: The calculated figures were unchanged after the fix.
+  - text: The calculated figures were unchanged.
     kind: outcome
     evidence:
       - E4
-  - text: No recalculation timeouts were observed after the fix during the reported observation period.
+  - text: No recalculations had timed out after the fix during the reported observation period.
     kind: outcome
     evidence:
       - E4
-  - text: The production measurements came from a quiet evening, and performance during the busiest period remained unconfirmed.
+  - text: The measurements came from a quiet evening, and confirmation during the busiest period remained outstanding.
     kind: metric
     evidence:
       - E4
@@ -86,46 +90,38 @@ evidence:
     ref: wl-2026-10-29-black-mountain-fund-61
 ---
 
-## Why were fund figures still pending?
+## Why were the fund figures still pending?
 
-At Black Mountain Fund, repeated production recalculation failures left fund figures showing “recalculation pending.”[^E1] For a fund manager or COO, that status leaves an immediate operational question: are the figures ready to use? The standard for the system should be a completed calculation whose result the organisation is prepared to rely on.
+Repeated production recalculation failures left fund figures marked “recalculation pending.”[^E1] That status is the business problem at the centre of this case. The question for the person responsible for operations is immediate: are these figures ready to use? A performance discussion should begin there, before it becomes a discussion about the machinery behind the calculation.
 
-The recorded baseline had a median queue wait of 12 minutes.[^E2] Some recalculations also reached the timeout limit.[^E2][^E4] Queueing, execution and completion deserve separate attention in an executive review. A discussion about calculation speed should account for the whole request, including the period before processing begins and whether the calculation finishes.
+The baseline recorded a median queue wait of 12 minutes.[^E2] Queue wait means the period before processing begins. It belongs beside processing duration in an account of a delayed calculation, but the distinction matters: a request can spend time waiting before the calculation itself gets a chance to run. I want that distinction visible whenever an operational complaint is translated into a performance brief.
 
-I approached the problem with a narrow business objective: reduce the delay while preserving the meaning of the figures. For a fund calculation, correctness belongs in the acceptance criteria from the start. It should never become a qualification added after a performance headline has been agreed.
+The evidence does not identify a missed reporting deadline, a delayed approval or a particular team’s interrupted workflow. I cannot attach any of those consequences to this case. The documented operational symptom is sufficient to frame the work without inventing a downstream story. It also keeps the objective concrete: investigate the calculation process behind the pending status and assess the result in production.
 
-That distinction shaped the work. The question was where the system was doing unnecessary work, and how to remove that work without treating the calculation itself as expendable. The relevant decision belonged inside the existing process: examine what each recalculation required, then judge a proposed change against that requirement.
+## Why did the work extend beyond the relevant fund?
 
-## What did I change?
+After each recalculation, a supporting step refreshed investor cost basis.[^E4] That step searched investor records across every fund, rather than restricting its search to the fund being recalculated.[^E4] This was the specific mismatch in the process: the request concerned a particular fund, while the supporting search reached across the wider collection of funds.
 
-I narrowed a supporting update to the fund being recalculated, replacing a search across investor records for every fund.[^E3][^E4] In business terms, the scope of the supporting work now matched the scope of the request.
+That mismatch is the memorable part of the case. The label “fund recalculation” makes the operation sound naturally bounded. Looking at the work inside it exposed a different boundary. A supporting activity deserves the same scrutiny as the main calculation, especially when its scope is broader than the business request that triggered it.
 
-The executive question behind that decision is straightforward: why should an operation concerning a particular fund require work across unrelated funds? There may be a valid dependency. If so, the owner of the system should explain it in terms the business recognises. “That is how the system works” is an incomplete answer.
+The supporting step added about 2.5 minutes to every run, including small funds.[^E4] The production account attributed 26 of the 31 runs that reached the 15-minute limit to this step.[^E4] Those observations made the search scope a concrete target for the performance work. They connected a particular activity to the slowest recorded runs, rather than leaving the investigation at the level of a general complaint about speed.
 
-I treated that boundary as the design decision to examine. For an executive approving similar work, a useful change description should identify the requested operation, the information it depends on and the reason for including anything beyond it. That is enough to scrutinise the proposal without reviewing implementation details.
+The recorded change request was to scope the investor cost-basis update to the fund being recalculated.[^E3] That instruction states the intended boundary clearly. It is also the limit of what that item establishes: it records the requested change, without identifying who implemented it. I keep that distinction because a task description and a production observation answer different questions.
 
-The acceptance standard should be equally plain. Specify which behaviour is intended to change and which results must remain consistent. Agree on that distinction before reviewing measurements. Otherwise, an attractive performance report risks becoming the definition of success after the work is already done.
+## What did production show after the fix?
 
-## What did production measurements show?
+After the fix, the production report described recalculations as more than 50% faster on every measured performance measure.[^E4] That is the supported performance headline. The supplied results do not give separate post-fix queue and processing measurements, so there is no precise before-and-after comparison for either component to publish here. In particular, the headline should not be converted into a specific reduction in the earlier queue-wait baseline.
 
-After the fix, production recalculations were reported as more than 50% faster on every measured performance measure.[^E4] The calculated figures were unchanged.[^E4] No timeouts were observed after the fix during the reported observation period.[^E4]
+The calculated figures were unchanged.[^E4] This is the comparison I use to judge the reported result alongside speed. The business request was still a fund calculation, and an assessment of that work has to address its output. A shorter duration alone would leave the central question unanswered: what happened to the result the organisation asked the system to produce?
 
-Those findings belong together in the assessment. Duration, result comparison and completion are separate acceptance questions. A report should give each an explicit answer, with enough context for the person responsible for operations to understand what was checked.
+No recalculations had timed out after the fix during the reported observation period.[^E4] Completion deserves its own place in the account. It answers a different question from how quickly a completed run finished. For an executive reviewing the work, both belong in the decision about whether the production result addresses the original operational problem.
 
-The measurements came from a quiet evening, and performance during the busiest period remained unconfirmed.[^E4] That limitation belongs alongside the result. It defines the conditions behind the evidence and the next validation question.
+The measurements came from a quiet evening, and confirmation during the busiest period remained outstanding.[^E4] That condition belongs beside the findings. It defines the observation window behind the result and the remaining validation work. I regard that as part of a clear production report: state the finding and its operating conditions together, so the reader can assess the evidence without having to discover the qualification elsewhere.
 
-My conclusion is bounded by that observation window. I regard the production finding as evidence for the change under the conditions measured. Approval for the busiest operating period calls for an assessment under those conditions as well. The open question should have an owner and an agreed occasion for review, rather than disappear when the initial result looks good.
+## What should you ask before commissioning similar work?
 
-## What should you ask of your own organisation or vendor?
+My practical commissioning question is: does the scope of the work match the scope of the business request?
 
-Start with the moment that matters to the business. When must a figure be ready, and what does “ready” mean? Ask the person accountable for fund operations to define that standard. A technical team should work against a business requirement that includes completion and an acceptable result.
+Ask for an explanation in terms your operations team recognises: the request, the records it needs and the reason for reaching beyond them. That gives the discussion a concrete subject without requiring an executive to inspect implementation details.
 
-Then ask for the baseline in terms that match that requirement. Request the waiting period, the processing duration and the failed or abandoned requests. Ask which part of the process each measurement covers. Avoid accepting an average without asking how the slowest requests were represented in the assessment.
-
-Ask how result consistency will be checked. The proposal should name the comparison method and explain how discrepancies will be handled. Put this requirement in the brief, alongside performance, so nobody has to negotiate the importance of correctness after implementation.
-
-Ask when the evidence was collected. A vendor should state the operating conditions behind a measurement, including the workload and the observation window. Your team should then decide whether those conditions represent the periods on which its commitments depend. Make the remaining validation explicit.
-
-Finally, require a clear distinction between an observed result and an operating promise. Ask what has been measured, what remains open and who is responsible for closing that gap. Apply the same standard to an internal team and an outside supplier.
-
-For a fund executive, this is a practical way to commission improvement: define the business deadline, preserve the required result, demand production evidence and review the conditions behind it. The decision to rely on a system deserves that level of clarity.
+For a similar brief, I want the proposed boundary expressed before the performance headline. Then the production assessment can address duration, completion and the required output. That is the useful lesson from this case: examine the work surrounding a calculation as carefully as the calculation itself.

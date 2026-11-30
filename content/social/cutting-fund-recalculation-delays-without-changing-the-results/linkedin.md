@@ -1,17 +1,19 @@
 ---
 source_article: cutting-fund-recalculation-delays-without-changing-the-results
 status: draft
-hook: A faster fund recalculation still needs to return the same figures.
+hook: Why was a calculation for a particular fund searching investor records across every fund?
 ---
 
-At Black Mountain Fund, repeated recalculation failures left figures marked as pending. The baseline recorded a median queue wait of 12 minutes, and some runs reached the timeout limit.[^E1][^E2][^E4]
+A fund recalculation process had a supporting step that refreshed investor cost basis. Its search extended across all funds’ investor records.[^E4]
 
-I narrowed a supporting update to the fund being recalculated. Previously, that step searched investor records across every fund.[^E3][^E4]
+That step added about 2.5 minutes to every run, including small funds. The production account linked it to 26 of the 31 runs that reached the 15-minute limit.[^E4]
 
-The production report showed recalculations running more than 50% faster across every measured performance measure. The figures matched the previous results, and no timeouts were observed after the fix during the reported period.[^E4]
+The recorded change request was straightforward: scope that update to the fund being recalculated.[^E3]
 
-There is a boundary to that finding: the measurements came from a quiet evening. Performance during the busiest period still needed confirmation.[^E4]
+After the fix, the production report described recalculations as more than 50% faster across every measured performance measure. The figures were unchanged, and no timeouts had occurred during the reported observation period.[^E4]
 
-That is the complete account: the original operational problem, the scope of the change, the measured result and the condition still awaiting validation.
+Those observations came from a quiet evening. Confirmation during the busiest period remained outstanding.[^E4]
 
-To discuss your fund's operational systems, book a call at nolangrout.com/book
+The earlier baseline also recorded a median queue wait of 12 minutes, a separate measurement from processing duration.[^E2]
+
+To discuss your fund’s operational systems, book a call at nolangrout.com/book

@@ -1,15 +1,15 @@
 ---
 source_article: cutting-fund-recalculation-delays-without-changing-the-results
 status: draft
-hook: Fund recalculations ran more than 50% faster. The figures stayed the same.[^E4]
+hook: A fund recalculation was searching investor records across every fund.[^E4]
 ---
 
-Beat: At Black Mountain Fund, repeated production failures left fund figures marked as pending.[^E1]
+Beat: A supporting investor update added about 2.5 minutes to every run, including small funds.[^E4]
 
-Beat: I restricted a supporting update to the fund being recalculated, replacing a search through investor records across all funds.[^E3][^E4]
+Beat: The work record called for restricting that update to the fund being recalculated.[^E3]
 
-Beat: The production observation also recorded no timeouts after the fix.[^E4]
+Beat: After the fix, production recalculations were reported as more than 50% faster across every measured performance measure. The figures were unchanged, with no observed timeouts during the reported period.[^E4]
 
-Beat: Those measurements covered a quiet evening. Performance at the busiest time still needed confirmation.[^E4]
+Beat: The measurements covered a quiet evening. Confirmation during the busiest period was still outstanding.[^E4]
 
-CTA: Book a call at nolangrout.com/book to discuss your fund's operational systems.
+CTA: Book a call at nolangrout.com/book to discuss your fund’s operational systems.
