@@ -1,8 +1,8 @@
 ---
-title: Why was a fund calculation searching across every fund?
+title: Why was a fund recalculation searching every fund?
 slug: cutting-fund-recalculation-delays-without-changing-the-results
 type: case-study
-description: "A fund recalculation case: pending figures, an update reaching across every fund, and faster production runs with unchanged results during a quiet evening."
+description: A fund recalculation investigation traced delays to an update searching across every fund, then recorded faster production runs with unchanged figures.
 date: 2026-11-30
 updated: 2026-11-30
 status: draft
@@ -13,21 +13,17 @@ secondary_keywords:
   - recalculation delays
   - investor cost basis
   - calculation reliability
-answer: A supporting investor update searched across all funds when recalculating a particular fund.[^E4] The requested correction narrowed that scope.[^E3] Following the fix, production measurements showed more than 50% faster recalculations, unchanged figures and no observed timeouts. Those findings covered a quiet evening; peak-period confirmation remained open.[^E4]
+answer: A supporting investor update searched across funds during an individual fund’s recalculation.[^E4] The requested correction targeted that scope.[^E3] After the fix, production recalculations were over 50% faster, with matching figures and no observed timeouts. The observations covered a quiet evening; confirmation under the busiest conditions remained outstanding.[^E4]
 hero_image: /images/articles/cutting-fund-recalculation-delays-without-changing-the-results.webp
-hero_alt: Conceptual illustration contrasting a search across many funds with a search confined to the relevant fund
-faq:
-  - q: What made the recalculations slow?
-    a: An investor cost-basis update searched across all funds and added about 2.5 minutes per run, even for small funds. The production account attributed 26 of the 31 runs reaching the 15-minute limit to that step.[^E4]
-  - q: Did the improvement change the calculated figures?
-    a: The reported production comparison found the figures unchanged. It also recorded faster recalculations without observed timeouts after the fix, although testing during the busiest period remained outstanding.[^E4]
+hero_alt: Conceptual illustration of a fund recalculation with supporting work reaching across unrelated funds
+faq: []
 cta: book
 claims:
-  - text: Repeated production recalculation failures left fund figures marked “recalculation pending.”
+  - text: At Black Mountain Fund, I used read-only production checks to investigate repeated recalculation failures while fund figures were showing “recalculation pending.”
     kind: outcome
     evidence:
       - E1
-  - text: After each recalculation, an investor cost-basis update searched investor records across every fund instead of restricting its search to the fund being recalculated.
+  - text: After each recalculation, a supporting investor cost-basis update searched investor share records across every fund instead of restricting its search to the fund being recalculated.
     kind: capability
     evidence:
       - E4
@@ -35,15 +31,15 @@ claims:
     kind: metric
     evidence:
       - E4
-  - text: The production account attributed 26 of the 31 runs that reached the 15-minute limit to the supporting update.
+  - text: The production account attributed 26 of the 31 runs that reached the 15-minute limit to that update.
     kind: metric
     evidence:
       - E4
-  - text: The requested correction was to restrict the investor cost-basis update to the fund being recalculated.
+  - text: The correction I requested was to restrict the investor cost-basis update to the fund being recalculated.
     kind: capability
     evidence:
       - E3
-  - text: Following the fix, production recalculations were reported as more than 50% faster on every measured performance measure.
+  - text: After the fix, production recalculations were reported as more than 50% faster.
     kind: metric
     evidence:
       - E4
@@ -86,42 +82,36 @@ evidence:
     ref: wl-2026-10-29-black-mountain-fund-61
 ---
 
-## Why were the figures still pending?
+## Why were fund figures still pending?
 
-Repeated production recalculation failures left fund figures marked “recalculation pending.”[^E1] For a fund executive or operator, that raises an immediate question: can this calculation be treated as finished? That question belongs at the centre of the brief, ahead of any discussion about technical performance.
+At Black Mountain Fund, I used read-only production checks to investigate repeated recalculation failures while fund figures were showing “recalculation pending.”[^E1]
 
-I start with the business object: the fund whose figures need recalculating. Then I ask what must happen before that request counts as complete. The distinction matters when commissioning work. A calculation request has a purpose, and the acceptance criteria should describe that purpose in language the operations team recognises.
+That status was the business problem. The investigation needed to explain what stood between requesting a recalculation and getting a completed result. Calling the issue “slow calculations” would have named a symptom without identifying the work responsible.
 
-“Make the system faster” is too loose a brief. Which operation needs attention? What marks its completion? Which figures must remain consistent? These questions give the builder a concrete target and give the executive a way to judge the answer without inspecting the implementation.
+For this case, the useful distinction is between the calculation an operator requests and the supporting activities attached to it. The business request concerns a particular fund. That gives the investigation a concrete boundary: examine what happens for that fund, including the work that follows the calculation.
 
-In this case, the useful investigation concerned the work attached to a fund recalculation. I wanted the explanation to account for the supporting activities as well as the calculation itself. The name of an operation should never substitute for examining what it actually asks the system to do.
+## Why did the supporting update reach across every fund?
 
-## Why did the search extend beyond the relevant fund?
+After each recalculation, a supporting investor cost-basis update searched investor share records across every fund instead of restricting its search to the fund being recalculated.[^E4]
 
-After each recalculation, an investor cost-basis update searched investor records across every fund instead of restricting its search to the fund being recalculated.[^E4] The business request supplied the natural boundary for examining that step: which fund was this request about, and why should the search reach beyond it?
+The important finding was the mismatch between the requested operation and the reach of its supporting work. “Recalculate this fund” describes a bounded business task. The update attached to that task had a much wider scope.
 
-The supporting update added about 2.5 minutes to every run, including small funds.[^E4] The diagnostic question was therefore more specific than whether a large fund required substantial processing. It was whether the supporting work had a justified relationship to the requested calculation.
+The supporting update added about 2.5 minutes to every run, including small funds.[^E4] Fund size therefore belonged in the explanation: the delay was attached to the supporting activity even when the requested fund was small.
 
-The production account attributed 26 of the 31 runs that reached the 15-minute limit to this step.[^E4] That finding gave the correction a concrete target. I would ask for that connection before approving a broad performance project: identify the activity, explain why it belongs in the operation, and connect it to the observed failure.
+The production account attributed 26 of the 31 runs that reached the 15-minute limit to that update.[^E4] That connected the excessive scope to observed failures to finish within the limit. It supplied a specific target for the correction, beyond a general request to improve performance.
 
-The requested correction was to restrict the investor cost-basis update to the fund being recalculated.[^E3] This was a narrowly stated change request. Its acceptance criteria should preserve the meaning of the investor update while checking the effect of its revised scope. Restricting work requires a business reason for the boundary, just as extending work does.
+## What correction did I request?
 
-## What changed in production?
+The correction I requested was to restrict the investor cost-basis update to the fund being recalculated.[^E3]
 
-Following the fix, production recalculations were reported as more than 50% faster on every measured performance measure.[^E4] The calculated figures were unchanged.[^E4] No recalculations had timed out after the fix during the reported observation period.[^E4] These observations came from a quiet evening; confirmation during the busiest period remained outstanding.[^E4]
+I framed the request around the business object already named by the operation. The fund provided the boundary; the supporting update was the activity to examine against it. That is a concrete decision an operator can understand without reviewing the implementation.
 
-I judge that combination against the original operation. Duration answers how long the request takes. Completion answers whether it finishes. Output consistency answers whether the performance work preserves the required calculation. An acceptance review should address each question explicitly, with the operating conditions beside the findings.
+The distinction also keeps the change accountable. There is a particular activity under review and a particular reason for narrowing its reach. The question becomes whether its scope matches the recalculation it supports.
 
-The remaining validation request is straightforward: repeat the comparison during representative demand. Agree what constitutes that demand with the people responsible for operations before selecting the observation window. Their busiest period should be part of the brief, rather than an assumption left to the builder.
+## What changed in production, and what should an executive take from it?
 
-For a fund executive, the review need not become a technical demonstration. Ask for the operation being assessed, the conditions of the comparison and the resulting figures. Keep the discussion attached to the original business request. A performance percentage is useful evidence, but it should sit within that account of the operation.
+After the fix, production recalculations were reported as more than 50% faster.[^E4] The calculated figures were unchanged.[^E4] No recalculations had timed out after the fix during the reported observation period.[^E4] The production measurements covered a quiet evening, and confirmation during the busiest period remained outstanding.[^E4]
 
-## What should you ask your builder to demonstrate?
+Read those findings together: elapsed time, calculated output, observed timeouts and the conditions of observation. Each answers a different part of the operational question. Keep the outstanding busiest-period check attached to the result when assessing the work.
 
-My concrete request is this: identify which records each supporting step touches, then demonstrate completion, duration and output consistency under representative load.
-
-Ask for the explanation around a business object your team already understands: a fund, an investor or a calculation request. For each supporting activity, require a reason for its reach. If it touches records outside the requested operation, ask what business rule requires that wider scope. Keep the answer specific enough for an operator to challenge.
-
-Then make the demonstration part of acceptance. Name the workload with your operations team, agree how completion will be recognised, and specify which outputs will be compared. Ask the builder to present the findings together, so the decision rests on the whole operation.
-
-That is the request I bring to this kind of review. Start with the records the business request concerns. Require an explanation for every extension beyond them. Finish with an observed comparison under conditions your team recognises. The executive’s role is to make those boundaries and acceptance questions explicit.
+My executive takeaway is specific: require supporting work to match the fund your team requested. When a vendor proposes a performance correction, ask them to explain that boundary in business terms and show why any work beyond it belongs.
