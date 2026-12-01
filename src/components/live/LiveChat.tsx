@@ -334,6 +334,14 @@ export function LiveChat({
                     </div>
                   </>
                 )}
+                {s.kind === 'said' && (
+                  <>
+                    <p className={styles.stepTitle}>Drafted before checking</p>
+                    <div className={styles.thinking}>
+                      <Markdown text={s.text} />
+                    </div>
+                  </>
+                )}
                 {s.kind === 'tool' && (
                   <>
                     <p className={styles.stepTitle}>

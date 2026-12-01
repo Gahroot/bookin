@@ -88,3 +88,20 @@ describe('Markdown', () => {
     expect(container.querySelector('td strong')?.textContent).toBe('Mirage')
   })
 })
+
+describe('pre-tool text', () => {
+  it('moves text written before a tool call out of the answer bubble', () => {
+    const evs: LiveEvent[] = [
+      { event: 'text', data: { delta: 'Sounds good. How big is the team?' } },
+      { event: 'tool_call', data: { id: 'c1', name: 'q', label: 'Scoring', args: {} } },
+      {
+        event: 'tool_result',
+        data: { id: 'c1', name: 'q', ok: true, ms: 1, result: {}, citations: [] },
+      },
+      { event: 'text', data: { delta: 'Sounds good. How big is the team?' } },
+    ]
+    const t = evs.reduce(applyEvent, newTurn(1, 'q'))
+    expect(t.text).toBe('Sounds good. How big is the team?')
+    expect(t.steps[0]).toEqual({ kind: 'said', text: 'Sounds good. How big is the team?' })
+  })
+})

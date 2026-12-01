@@ -2,6 +2,8 @@ import type { Citation, LiveEvent } from './stream'
 
 export type Step =
   | { kind: 'thinking'; text: string }
+  /** Text the model wrote before deciding to use a tool; the bubble keeps only the final answer. */
+  | { kind: 'said'; text: string }
   | {
       kind: 'tool'
       id: string
@@ -69,8 +71,10 @@ export function applyEvent(turn: Turn, ev: LiveEvent): Turn {
     case 'tool_call':
       return {
         ...turn,
+        text: '',
         steps: [
           ...turn.steps,
+          ...(turn.text.trim() ? [{ kind: 'said' as const, text: turn.text }] : []),
           {
             kind: 'tool',
             id: ev.data.id,
