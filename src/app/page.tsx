@@ -4,6 +4,7 @@ import { ArticleCard } from '@/components/cards'
 import { JsonLd } from '@/components/JsonLd'
 import { BookLink } from '@/components/links'
 import { getArticles, getProjects } from '@/lib/content'
+import { Reel } from '@/components/Reel'
 import { BUILT, FREE_TOOLS, LIVE_DEMOS } from '@/lib/showcase'
 import { PERSON_ID, graph } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
@@ -422,6 +423,20 @@ export default function HomePage() {
         <Link href="/work" className={styles.inlineLink}>
           All case studies <Arrow />
         </Link>
+      </section>
+
+      <section className={styles.section} id="reel" aria-labelledby="reel-title">
+        <header className={styles.sectionHead}>
+          <p className={styles.kicker}>See it working</p>
+          <h2 id="reel-title">
+            Video, ads and studios, <em>made by my tools.</em>
+          </h2>
+          <p>
+            Real output from the creative products: ads from Komendly and EZ Motion, a video edited
+            by Creative Director, and Media Master’s studio.
+          </p>
+        </header>
+        <Reel />
       </section>
 
       <section
