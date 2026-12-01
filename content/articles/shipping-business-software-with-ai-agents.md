@@ -1,8 +1,8 @@
 ---
-title: Why I Let AI Agents Build Client Systems, and What I Never Let Them Skip
+title: Why I let AI agents build client systems, and what I never let them skip
 slug: shipping-business-software-with-ai-agents
 type: field-note
-description: How Nolan Grout ships enterprise systems with AI coding agents. A second agent reviews every job, gates block bad changes, and owners keep the decisions.
+description: How I ship business systems for clients with AI coding agents. A second agent reviews every job, gates block bad changes, and owners keep the decisions.
 date: 2026-10-27
 updated: 2026-10-27
 status: approved

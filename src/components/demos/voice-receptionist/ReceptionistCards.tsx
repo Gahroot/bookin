@@ -119,7 +119,7 @@ export function HandoffCard({ ui }: { ui: HandoffUi }) {
         {rows.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
-            <dd>{v ?? 'Not shared'}</dd>
+            <dd>{v ? v.charAt(0).toUpperCase() + v.slice(1) : 'Not shared'}</dd>
           </div>
         ))}
       </dl>

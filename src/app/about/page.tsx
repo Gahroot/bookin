@@ -19,6 +19,8 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   const projects = getProjects()
+  // Prestyj and EZ Coder are my own products, not clients.
+  const clients = CLIENTS.filter((c) => c.name !== 'Prestyj' && c.name !== 'EZ Coder')
   return (
     <>
       <div className="rail grid max-w-5xl items-start gap-10 md:grid-cols-[1fr_14rem]">
@@ -63,10 +65,7 @@ export default function AboutPage() {
             On September 15, 2026, I led a private AI workshop for dozens of small-business
             operators through the U.S. Chamber of Commerce Small Business Council. I made the
             presentation, led the session, and took their questions.{' '}
-            <Link
-              className="text-action underline"
-              href="/writing/us-chamber-small-business-ai-workshop"
-            >
+            <Link className="text-action" href="/writing/us-chamber-small-business-ai-workshop">
               Read my account of the session
             </Link>
             .
@@ -79,9 +78,9 @@ export default function AboutPage() {
           <p className="mt-3">
             Asset managers, COOs and owners who need answers across Yardi, Monday.com, SharePoint,
             CRMs and spreadsheets without hiring a data team. Clients include{' '}
-            {CLIENTS.map((c, i) => (
+            {clients.map((c, i) => (
               <span key={c.name}>
-                {i > 0 && (i === CLIENTS.length - 1 ? ' and ' : ', ')}
+                {i > 0 && (i === clients.length - 1 ? ' and ' : ', ')}
                 {c.url ? (
                   <a href={c.url} rel="noopener" target="_blank" className="text-action">
                     {c.name}
@@ -101,7 +100,7 @@ export default function AboutPage() {
           <p className="mt-3">
             You work with me directly. We start from one decision or one repeated job, ship to
             production early, and keep checks in CI so the system stays honest. I also build{' '}
-            <PrestyjLink campaign="about" className="text-action underline">
+            <PrestyjLink campaign="about" className="text-action">
               Prestyj
             </PrestyjLink>
             , AI voice agents for businesses that live on the phone.
@@ -118,7 +117,9 @@ export default function AboutPage() {
                   <Link href={`/work/${p.slug}`} className="text-action">
                     {p.title}
                   </Link>
-                  <span className="text-ink-muted">, {p.client}</span>
+                  {!p.title.includes(p.client) && (
+                    <span className="text-ink-muted">, {p.client}</span>
+                  )}
                 </li>
               ))}
             </ul>

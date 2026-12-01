@@ -67,7 +67,8 @@ export async function runChat(demo, { items, message }, emit, { env = process.en
   const added = [userItem(String(message).slice(0, MAX_MESSAGE))];
   const model = demo.model || DEFAULT_MODEL(env);
   const maxSteps = demo.maxSteps || 6;
-  const ctx = { env, db, slug: demo.slug };
+  // `message` lets tools read the visitor's latest message directly instead of the model copying it out.
+  const ctx = { env, db, slug: demo.slug, message: String(message).slice(0, MAX_MESSAGE) };
   emit('meta', { model, demo: demo.slug, runtime: 'Codex subscription' });
   for (let step = 0; step < maxSteps; step++) {
     const calls = [];
@@ -86,7 +87,7 @@ export async function runChat(demo, { items, message }, emit, { env = process.en
         recordUsage(db, { job: `demo:${demo.slug}`, provider: 'codex', model, inputTokens: u.input_tokens || 0, outputTokens: u.output_tokens || 0 }).catch(() => {});
       }
     }
-    if (text) added.push({ role: 'assistant', content: text });
+    if (text) added.push({ role: 'assistant', content: collapseDouble(text) });
     if (!calls.length) break;
     for (const c of calls) {
       const tool = byName.get(c.name);
@@ -103,6 +104,17 @@ export async function runChat(demo, { items, message }, emit, { env = process.en
     if (step === maxSteps - 1) emit('text', { delta: '\n\n(Stopped after the maximum number of steps for this demo.)' });
   }
   emit('done', { items: [...history, ...added] });
+}
+
+/** Models occasionally write the same reply twice in one message; keep one copy in the history. */
+export function collapseDouble(text) {
+  const t = text.trim();
+  for (let i = Math.floor(t.length / 2) - 2; i <= Math.ceil(t.length / 2) + 2; i++) {
+    if (i <= 0 || i >= t.length) continue;
+    const a = t.slice(0, i).trim();
+    if (a.length >= 20 && a === t.slice(i).trim()) return a;
+  }
+  return text;
 }
 
 function safeLabel(tool, args) { try { return String(tool.label(args)).slice(0, 160); } catch { return tool.name; } }

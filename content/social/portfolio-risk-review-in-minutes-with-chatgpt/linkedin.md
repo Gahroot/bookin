@@ -19,5 +19,5 @@ So the answer comes back ranked, cited, and with the asset managers named. Somet
 
 The lesson for fund leaders: connecting ChatGPT to your data is easy. Making its answers trustworthy is the real work.
 
-Try it on synthetic data: nolangrout.com/demos/portfolio-risk
+Try it on synthetic data: nolangrout.com/demos/ask-the-business
 Full case study: nolangrout.com/writing/portfolio-risk-review-in-minutes-with-chatgpt

@@ -8,7 +8,7 @@ import { CreditDeskCard } from './CreditDeskCards'
 import styles from './credit-desk.module.css'
 
 const GREETING =
-  'I’m the deal desk at Northgate Bridge Lending, a fictional bridge and mezzanine lender. Send me a broker email and I’ll pull out the deal, screen it against our illustrative credit box, run the numbers on a deterministic engine, check comps and write a cited credit memo. Pick a sample email above or paste your own (made-up numbers only).'
+  'I’m the deal desk at Northgate Bridge Lending, a fictional bridge and mezzanine lender. Send me a broker email and I’ll pull out the deal, screen it against our illustrative credit box, run the numbers in plain code (the AI does no math), check comps and write a credit memo that cites its sources. A full run takes about half a minute, and each step’s card appears as it finishes. Pick a sample email above or paste your own (made-up numbers only).'
 
 const SUGGESTIONS = [
   'What do you check on a deal?',
@@ -37,7 +37,10 @@ export function CreditDeskDemo() {
   return (
     <div ref={host}>
       <section className={styles.picker} aria-label="Sample broker emails">
-        <p className={styles.pickerHead}>Pick a sample broker email</p>
+        <p className={styles.pickerHead}>
+          Pick a sample broker email{' '}
+          <span className={styles.pickerNote}>· about 30 seconds, live</span>
+        </p>
         <div className={styles.pickerGrid}>
           {SAMPLE_EMAILS.map((e) => (
             <button

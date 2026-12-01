@@ -96,26 +96,4 @@ export const REEL: readonly ReelProduct[] = [
       },
     ],
   },
-  {
-    product: 'Media Master',
-    summary: 'A desktop marketing studio that writes, designs and schedules a business’s posts.',
-    assets: [
-      {
-        kind: 'image',
-        src: '/reel/media-master-assistant.webp',
-        width: 1600,
-        height: 1059,
-        caption: 'Ask for a campaign and the assistant builds the posts in your brand.',
-        alt: 'Media Master assistant chat for a demo roofing company, listing five Instagram and LinkedIn carousels it wrote and designed, with options to publish, schedule or save as drafts.',
-      },
-      {
-        kind: 'image',
-        src: '/reel/media-master-offers.webp',
-        width: 1600,
-        height: 1059,
-        caption: 'Offers are saved once and reused across every post and ad.',
-        alt: 'Media Master offers screen for a demo roofing company with three saved offers: a free roof inspection, same-day storm response and roof financing.',
-      },
-    ],
-  },
 ]

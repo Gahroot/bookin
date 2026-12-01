@@ -157,3 +157,10 @@ test('data: every listing is labeled synthetic-safe (no real-looking contact det
     assert.ok(!/\d{3}-\d{3}-\d{4}|@/.test(JSON.stringify(l)));
   }
 });
+
+test('handoff treats placeholder area and budget as not shared', () => {
+  const h = buildHandoff({ intent: 'sell', area: 'Old Town', budget: 'not discussed', timeline: 'unknown' });
+  assert.equal(h.area, 'Old Town');
+  assert.equal(h.budget, null);
+  assert.equal(buildHandoff({ intent: 'buy', area: 'Unknown', budget: 'up to $650k', timeline: 'now' }).area, null);
+});

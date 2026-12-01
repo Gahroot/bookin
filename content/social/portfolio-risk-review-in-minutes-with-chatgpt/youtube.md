@@ -5,7 +5,7 @@ hook: This question used to cost a full day of someone's time. Watch ChatGPT ans
 ---
 # How a full day of portfolio risk review became 10 minutes
 
-Target length: 5-7 minutes. All screen recordings use the synthetic demo at nolangrout.com/demos/portfolio-risk. Never show real Triten data, names or internal screens.
+Target length: 5-7 minutes. All screen recordings use the synthetic demo at nolangrout.com/demos/ask-the-business. Never show real Triten data, names or internal screens.
 
 ## Hook (0:00-0:30)
 
@@ -45,6 +45,6 @@ VOICE: When a review costs a day, it happens on a schedule. When it costs about 
 
 ## CTA (6:15-6:45)
 
-ON SCREEN: nolangrout.com/demos/portfolio-risk and nolangrout.com/book.
+ON SCREEN: nolangrout.com/demos/ask-the-business and nolangrout.com/book.
 
 VOICE: Try the demo yourself at nolangrout.com. If your portfolio data lives in more than one system, book a call and we will look at what your version would need.

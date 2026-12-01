@@ -130,3 +130,23 @@ export function applyEvent(turn: Turn, ev: LiveEvent): Turn {
 export function toolCount(turn: Turn): number {
   return turn.steps.filter((s) => s.kind === 'tool').length
 }
+
+/** A reasoning summary worth showing: more than a lone bold title like "**Waiting for input**". */
+export function hasSubstance(text: string): boolean {
+  const body = text
+    .replace(/^\s*(\*\*[^*\n]+\*\*|#{1,4}\s+.*)\s*$/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return body.length >= 24
+}
+
+/** Models occasionally emit the same answer twice in one message ("…today?An AI…today?"): keep one copy. */
+export function dedupeText(text: string): string {
+  const s = text.trim()
+  const norm = (x: string) => x.replace(/\s+/g, ' ').trim()
+  for (let k = Math.floor(s.length / 2) - 8; k <= Math.ceil(s.length / 2) + 8; k++) {
+    if (k < 20 || k >= s.length || !/[.!?)]/.test(s[k - 1] ?? '')) continue
+    if (norm(s.slice(0, k)) === norm(s.slice(k))) return s.slice(0, k)
+  }
+  return text
+}

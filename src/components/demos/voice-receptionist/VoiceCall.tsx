@@ -184,7 +184,9 @@ export function VoiceCall() {
       a.getFloatTimeDomainData(buf)
       let sum = 0
       for (const v of buf) sum += v * v
-      return Math.min(1, Math.sqrt(sum / buf.length) * 4)
+      const v = Math.sqrt(sum / buf.length) * 4
+      // Gate room noise so a silent line reads as an empty bar, not a sliver.
+      return v < 0.04 ? 0 : Math.min(1, v)
     }
     const tick = () => {
       meter.current?.style.setProperty('--you', level(a1).toFixed(3))
@@ -337,12 +339,14 @@ export function VoiceCall() {
           </div>
         </div>
 
-        <div className={styles.meter} ref={meter} aria-hidden="true">
-          <span className={styles.meterLabel}>You</span>
-          <span className={styles.bar} data-who="you" />
-          <span className={styles.meterLabel}>Ava</span>
-          <span className={styles.bar} data-who="ava" />
-        </div>
+        {inCall && (
+          <div className={styles.meter} ref={meter} aria-hidden="true">
+            <span className={styles.meterLabel}>You</span>
+            <span className={styles.bar} data-who="you" />
+            <span className={styles.meterLabel}>Ava</span>
+            <span className={styles.bar} data-who="ava" />
+          </div>
+        )}
 
         {inCall ? (
           <button type="button" className={styles.hangup} onClick={() => void hangUp()}>
@@ -350,7 +354,7 @@ export function VoiceCall() {
           </button>
         ) : (
           <button type="button" className={styles.dial} onClick={() => void start()}>
-            {phase === 'ended' ? 'Call again' : 'Call Ava'}
+            {phase === 'ended' ? 'Call again' : phase === 'error' ? 'Try again' : 'Call Ava'}
           </button>
         )}
       </div>
@@ -363,7 +367,7 @@ export function VoiceCall() {
 
       <div className={styles.callBody}>
         <div className={styles.transcript}>
-          <p className={styles.kicker}>Live transcript</p>
+          <p className={styles.kicker}>{inCall ? 'Live transcript' : 'Transcript'}</p>
           <ol ref={logEl} className={styles.lines} aria-live="polite">
             {lines.length === 0 && (
               <li className={styles.hint}>
@@ -390,16 +394,19 @@ export function VoiceCall() {
           )}
         </div>
         <div className={styles.side}>
+          <p className={styles.kicker}>On Ava’s screen</p>
           {handoff ? (
             <HandoffCard ui={handoff} />
           ) : summarizing ? (
-            <p className={styles.hint}>Writing the agent handoff from the call…</p>
+            <p className={styles.empty} role="status">
+              Writing the agent handoff from the call…
+            </p>
           ) : cards.length > 0 ? (
             cards.map((ui, i) => <ReceptionistCard key={i} ui={ui} />)
           ) : (
-            <p className={styles.hint}>
-              Listings, open times and bookings Ava looks up appear here. When the call ends you’ll
-              see the handoff card the human agent would get.
+            <p className={styles.empty}>
+              Listings, open times and bookings Ava looks up show here. When the call ends, you’ll
+              see the handoff note the human agent gets.
             </p>
           )}
         </div>

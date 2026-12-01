@@ -5,7 +5,7 @@
 }
 .track {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: clamp(0.85rem, 2vw, 1.35rem);
   margin: 0;
   padding: 0.25rem 0.25rem 1.1rem;
@@ -65,17 +65,60 @@
 }
 .link {
   color: var(--action);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
   transition: color var(--duration-fast) var(--ease-productive);
 }
 .link:hover {
   color: var(--action-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* Edge fade on the side with more to scroll to, so the overflow reads as a reel. Only the trailing edge:
+   a slide snapped to the leading edge must stay fully visible. */
+.reel[data-end='false'] .track {
+  mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+}
+/* Prev/next buttons for mouse users; touch users swipe. */
+.controls {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+}
+.nav {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--glass-control);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-productive),
+    opacity var(--duration-fast) var(--ease-productive);
+}
+.nav:hover:not(:disabled) {
+  background: var(--glass-hover);
+}
+.nav:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nav [data-flip='true'] {
+  transform: scaleX(-1);
 }
 @media (prefers-reduced-motion: no-preference) {
   .track {

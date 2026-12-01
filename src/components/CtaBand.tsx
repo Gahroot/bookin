@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { BookLink, PrestyjLink } from './links'
 
 export function CtaBand({
@@ -27,14 +28,16 @@ export function CtaBand({
       <p className="mx-auto mt-3 max-w-xl text-ink-muted">
         {body ??
           (isBook
-            ? 'A focused 30-minute call with Nolan. You leave with a clear view of what to build first and what it will take.'
+            ? 'A focused 30-minute call. You leave with a clear view of what to build first and what it will take.'
             : 'Prestyj runs voice agents that answer, qualify and book for you, around the clock.')}
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         {isBook ? (
           <>
             <BookLink source={source} />
-            <PrestyjLink campaign={source} />
+            <Link href="/demos" className="btn btn-quiet">
+              Try a live demo
+            </Link>
           </>
         ) : (
           <>

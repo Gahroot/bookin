@@ -267,7 +267,7 @@ export function QualificationForm({
 
       {failed && (
         <p role="alert" className="mt-4 text-sm text-danger">
-          Something went wrong sending your details. Please try again, or email SOLD@NolanGrout.com.
+          Something went wrong sending your details. Please try again, or email sold@nolangrout.com.
         </p>
       )}
       <div className="mt-6 flex justify-end">

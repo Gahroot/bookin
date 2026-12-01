@@ -5,7 +5,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createHandler } from '../src/api.js';
-import { sanitizeItems, createDemoLimits } from '../src/demos/runtime.js';
+import { sanitizeItems, createDemoLimits, collapseDouble } from '../src/demos/runtime.js';
 import { DEMOS } from '../src/demos/registry.js';
 
 const quiet = { log() {}, error() {} };
@@ -130,4 +130,12 @@ test('limits: per-visitor hourly caps and global concurrency', () => {
   assert.equal(l.chat('a'), true); assert.equal(l.chat('a'), true); assert.equal(l.chat('a'), false); assert.equal(l.chat('b'), true);
   t = 3_600_001; assert.equal(l.chat('a'), true);
   assert.equal(l.acquire(), true); assert.equal(l.acquire(), false); l.release(); assert.equal(l.acquire(), true);
+});
+
+test('collapseDouble keeps one copy of a doubled reply only', () => {
+  const x = 'What tools do you use today for scheduling?';
+  assert.equal(collapseDouble(x + x), x);
+  assert.equal(collapseDouble(x + ' ' + x), x);
+  assert.equal(collapseDouble(x), x);
+  assert.equal(collapseDouble('Yes. Yes.'), 'Yes. Yes.');
 });

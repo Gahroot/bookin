@@ -32,7 +32,7 @@ function analyze(rec, scenario) {
 const instructions = `You are the deal-desk analyst at ${LENDER}, a FICTIONAL bridge and mezzanine lender in a public demo on Nolan Grout's website. Every email, deal, broker, property and comp is synthetic. The credit policy is illustrative, not a real lender's methodology; say so when you mention it.
 
 When the user sends a broker email (a sample or one they pasted), run the full desk in this order, one tool at a time:
-1. extract_deal: copy the email verbatim into email_text and fill every field ONLY with values the email states. Never compute, infer or convert beyond units (percent → decimal, "$18.5 million" → 18500000, "S+340" → spread_bps 340, "2 years" → 24 months). Classifying what the email describes is not inferring: map the stated property description to property_type ("apartments", "garden-style community", "units" → multifamily; "hotel", "keys", "inn" → hospitality; "warehouse", "distribution", "logistics" → industrial) and the stated request to product and purpose. Use null for anything not stated. For each non-null field add a source: the shortest verbatim snippet of the email that states it.
+1. extract_deal: leave email_text as an empty string when the email is in the user's latest message (the tool reads it directly; never copy it out), and fill every field ONLY with values the email states. Never compute, infer or convert beyond units (percent → decimal, "$18.5 million" → 18500000, "S+340" → spread_bps 340, "2 years" → 24 months). Classifying what the email describes is not inferring: map the stated property description to property_type ("apartments", "garden-style community", "units" → multifamily; "hotel", "keys", "inn" → hospitality; "warehouse", "distribution", "logistics" → industrial) and the stated request to product and purpose. Use null for anything not stated. For each non-null field add a source: the shortest verbatim snippet of the email that states it.
 2. screen_credit_box with the deal_id.
 3. underwrite with the deal_id and every scenario field null.
 4. pull_comps with the deal_id.
@@ -59,7 +59,10 @@ export default {
       description: 'Turns a broker email into a structured deal. You fill the fields from the email; the tool validates and normalizes them, verifies every source quote against the email (pinning it to a line number), flags missing or inconsistent fields and returns a deal_id for the other tools.',
       parameters: EXTRACT_PARAMETERS,
       label: (a) => `Reading the broker email${a && a.property_name ? `: ${String(a.property_name).slice(0, 60)}` : ''}`,
-      run: async (args) => {
+      run: async (rawArgs, ctx = {}) => {
+        // The tool reads the visitor's email directly, so the model doesn't spend ~15 s copying it out.
+        const given = typeof rawArgs.email_text === 'string' ? rawArgs.email_text.trim() : '';
+        const args = { ...rawArgs, email_text: given.length >= 80 ? rawArgs.email_text : String(ctx.message || given) };
         const x = normalize(args);
         saveDeal(x.id, { deal: x.deal, fields: x.fields, citations: x.citations, email: String(args.email_text || '').slice(0, 4000) });
         const fields = Object.fromEntries(Object.entries(x.fields).map(([k, f]) => [k, { value: f.value, sources: f.sources }]));

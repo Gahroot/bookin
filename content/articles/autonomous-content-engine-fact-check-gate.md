@@ -1,5 +1,5 @@
 ---
-title: Running Marketing With a Gate Instead of a Team
+title: Running marketing with a gate instead of a team
 slug: autonomous-content-engine-fact-check-gate
 type: article
 description: Back2SleepNow's content engine researches, writes, fact-checks and publishes on its own. What changes when an automated gate replaces the editorial team.

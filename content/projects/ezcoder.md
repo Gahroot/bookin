@@ -5,9 +5,9 @@ client: Co-built with Ken Kai
 status: live
 started: 2026-03-04
 updated: 2026-11-30
-summary: EZ Coder is an AI coding agent co-built with Ken Kai, whose open-source agent framework it is based on. Nolan built Fleet, background test runs and the desktop app's goal workflows.
+summary: EZ Coder is an AI coding agent co-built with Ken Kai, whose open-source agent framework it is based on. I built Fleet, background test runs and the desktop app's goal workflows.
 problem: Coding agents tie up the one machine you're working on, and their work isn't trusted until someone runs the tests. Long jobs stall whenever the person watching steps away.
-role: Co-builder with Ken Kai, who wrote most of the agent framework. Nolan built Fleet (running builds, tests and agents on your other machines), background test runs on local or GitHub Actions workers, the desktop app's interface and Goals, and the rebrand and release pipeline.
+role: Co-builder with Ken Kai, who wrote most of the agent framework. I built Fleet (running builds, tests and agents on your other machines), background test runs on local or GitHub Actions workers, the desktop app's interface and Goals, and the rebrand and release pipeline.
 capabilities: [ai-agents, automation, internal-tools]
 stack: [TypeScript, Tauri, Node.js]
 links:

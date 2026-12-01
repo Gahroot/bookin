@@ -664,11 +664,12 @@
   gap: 0.25rem;
   height: 100%;
   padding: 0.9rem 1.1rem;
-  border: 1px dashed var(--periwinkle);
+  border: 1px solid var(--soft-line);
   border-radius: 0.8rem;
+  background: var(--panel);
 }
 .freeTools a:hover {
-  background: var(--panel);
+  border-color: var(--periwinkle);
 }
 .freeTools span {
   color: var(--ink-muted);

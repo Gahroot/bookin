@@ -23,7 +23,7 @@ export function FrontDeskDemo() {
       greeting={GREETING}
       suggestions={SUGGESTIONS}
       recorded={RECORDED}
-      renderUi={(_name, ui) => <FrontDeskCard ui={ui} />}
+      renderUi={(_name, ui, { latest }) => <FrontDeskCard ui={ui} latest={latest} />}
       placeholder="Tell me about your business…"
       dataNote="Real calendar"
     />

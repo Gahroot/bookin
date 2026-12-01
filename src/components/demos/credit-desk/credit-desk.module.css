@@ -165,10 +165,22 @@
   color: var(--attention);
 }
 .refs {
-  margin-left: 0.3rem;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-left: 0.35rem;
+  vertical-align: 0.1em;
+}
+.ref {
+  padding: 0.05rem 0.32rem;
+  border-radius: 999px;
   color: var(--action);
-  font-size: 0.7rem;
+  background: color-mix(in oklab, var(--action) 14%, transparent);
   font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 .unverified {
   font-size: 0.72rem;
@@ -414,4 +426,9 @@
   .actions {
     display: none;
   }
+}
+
+.pickerNote {
+  color: var(--ink-muted);
+  font-weight: 400;
 }

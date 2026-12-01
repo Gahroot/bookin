@@ -123,3 +123,23 @@ describe('citation markers', () => {
     expect(container.querySelector('a')?.getAttribute('href')).toBe('/demos')
   })
 })
+
+describe('reasoning summaries', () => {
+  it('hides summaries that are only a bold title', async () => {
+    const { hasSubstance } = await import('./turns')
+    expect(hasSubstance('**Waiting for further input**')).toBe(false)
+    expect(hasSubstance('**Waiting**\n\n')).toBe(false)
+    expect(hasSubstance('**Plan**\n\nCheck the calendar before offering any times.')).toBe(true)
+  })
+})
+
+describe('dedupeText', () => {
+  it('collapses an answer the model wrote twice in a row', async () => {
+    const { dedupeText } = await import('./turns')
+    const a = 'An AI receptionist could answer calls. What phone system do you use today?'
+    expect(dedupeText(a + a)).toBe(a)
+    expect(dedupeText(`${a}\n\n${a}`)).toBe(a)
+    expect(dedupeText(a)).toBe(a)
+    expect(dedupeText('Yes. Yes.')).toBe('Yes. Yes.')
+  })
+})

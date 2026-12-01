@@ -1,5 +1,5 @@
 ---
-title: How a Full Day of Portfolio Risk Review Became 10 Minutes
+title: How a full day of portfolio risk review became 10 minutes
 slug: portfolio-risk-review-in-minutes-with-chatgpt
 type: case-study
 description: An asset manager asks ChatGPT for the top 20 assets to worry about. A read-only MCP server answers from governed Yardi, Monday.com and SharePoint data.

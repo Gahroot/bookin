@@ -2,7 +2,7 @@
 slug: us-chamber-small-business-ai-workshop
 title: Teaching practical AI to small-business operators
 type: field-note
-description: Nolan Grout led a private workshop for the U.S. Chamber of Commerce Small Business Council, preparing and presenting a practical AI session and leading Q&A.
+description: I led a private workshop for the U.S. Chamber of Commerce Small Business Council, preparing and presenting a practical AI session and leading the Q&A.
 date: 2026-09-15
 updated: 2026-09-15
 status: approved

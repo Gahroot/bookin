@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 const POINTS = [
   { t: '30 minutes', d: 'A focused conversation about one problem.' },
-  { t: 'Direct', d: 'You talk to Nolan, the person who builds it.' },
+  { t: 'Direct', d: 'You talk to me, the person who builds it.' },
   { t: 'Clear next step', d: 'What to build first and what it would take.' },
 ]
 

@@ -6,7 +6,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
   { href: '/demos', label: 'Live demos' },
-  { href: '/work', label: 'Projects' },
+  { href: '/work', label: 'Work' },
   { href: '/#teaching', label: 'Workshops' },
   { href: '/writing', label: 'Writing' },
 ] as const

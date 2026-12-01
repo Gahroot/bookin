@@ -7,35 +7,38 @@ import {
 } from '@/lib/demos/front-desk/ui'
 import styles from './front-desk.module.css'
 
-function LeadCard({ ui }: { ui: LeadUi }) {
+function LeadCard({ ui, latest }: { ui: LeadUi; latest: boolean }) {
   const known = ui.signals.filter((s) => s.value).length
   return (
-    <div className={styles.card} data-card="lead">
+    <div className={styles.card} data-card="lead" data-latest={latest}>
       <div className={styles.head}>
-        <p className={styles.kicker}>Lead profile</p>
+        <p className={styles.kicker}>Your project so far</p>
         <span className={styles.pill} data-tone={ui.qualified ? 'ok' : undefined}>
           {ui.qualified ? 'Ready for a call' : 'Still learning'}
         </span>
       </div>
-      <div className={styles.meter} aria-hidden="true">
-        <div className={styles.meterFill} style={{ width: `${ui.score}%` }} />
-        <span className={styles.meterMark} style={{ left: `${ui.threshold}%` }} />
+      <div className={styles.progress}>
+        <ol className={styles.segments} aria-hidden="true">
+          {ui.signals.map((s) => (
+            <li key={s.key} data-known={s.value ? 'true' : 'false'} />
+          ))}
+        </ol>
+        <p className={styles.meterText}>
+          {known} of {ui.signals.length} answered
+          {latest ? '' : ' · updated below'}
+        </p>
       </div>
-      <p className={styles.meterText}>
-        Fit score {ui.score} of 100 · a call makes sense from {ui.threshold} · {known} of{' '}
-        {ui.signals.length} answers so far
-      </p>
-      <dl className={styles.signals}>
-        {ui.signals.map((s) => (
-          <div key={s.key} data-known={s.value ? 'true' : 'false'}>
-            <dt>{s.label}</dt>
-            <dd title={s.value ? signalText(s.value) : undefined}>
-              {s.value ? signalText(s.value) : 'Not yet'}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      {ui.matches.length > 0 && (
+      {latest && (
+        <dl className={styles.signals}>
+          {ui.signals.map((s) => (
+            <div key={s.key} data-known={s.value ? 'true' : 'false'} data-key={s.key}>
+              <dt>{s.label}</dt>
+              <dd>{s.value ? signalText(s.value) : 'Not yet'}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {latest && ui.matches.length > 0 && (
         <>
           <p className={styles.sub}>What Nolan could build</p>
           <ul className={styles.matches}>
@@ -148,10 +151,10 @@ function BookingCard({ ui }: { ui: BookingUi }) {
   )
 }
 
-export function FrontDeskCard({ ui }: { ui: unknown }) {
+export function FrontDeskCard({ ui, latest = true }: { ui: unknown; latest?: boolean }) {
   const parsed = parseUi(ui)
   if (!parsed) return null
-  if (parsed.kind === 'lead') return <LeadCard ui={parsed} />
+  if (parsed.kind === 'lead') return <LeadCard ui={parsed} latest={latest} />
   if (parsed.kind === 'slots') return <SlotsCard ui={parsed} />
   return <BookingCard ui={parsed} />
 }

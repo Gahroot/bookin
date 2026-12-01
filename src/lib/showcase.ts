@@ -204,7 +204,7 @@ export const BUILT: readonly Built[] = [
     links: [],
   },
   {
-    name: 'script-gen',
+    name: 'Script generator',
     kind: 'My product',
     sector: 'Ad copywriting',
     what: 'Turns one business’s intake form into a batch of video ad scripts by mixing hooks, middles and calls to action.',
@@ -230,7 +230,7 @@ export const BUILT: readonly Built[] = [
     sector: 'Coding agent · co-built',
     what: 'An AI coding agent co-built with Ken Kai, with a video mode (EZ Motion) that makes short animated ads. I built Fleet, background test runs and the desktop app’s Goals.',
     links: [
-      { label: 'Project', href: '/work/ezcoder' },
+      { label: 'Case study', href: '/work/ezcoder' },
       { label: 'Code', href: `${GH}/ezcoder` },
     ],
   },

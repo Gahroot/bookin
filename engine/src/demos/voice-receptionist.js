@@ -192,13 +192,15 @@ export function buildHandoff(args, now = new Date()) {
   const urgency = scoreUrgency({ intent, timeline, pre_approval, appointment, requested_human });
   const agent = routeAgent({ intent, area: args.area, listings, requested_human, appointmentAgent: appointment && appointment.agent });
   const clip = (s, n) => (typeof s === 'string' && s.trim() ? s.trim().slice(0, n) : null);
+  // Models often write "unknown" or "not discussed" instead of null: show those as not shared.
+  const known = (s, n) => { const v = clip(s, n); return v && !/^(unknown|n\/?a|none|not (discussed|given|provided|mentioned|shared|asked|specified)|unspecified|tbd)\.?$/i.test(v) ? v : null; };
   return {
     kind: 'handoff', synthetic: true,
     ref: `LEAD-${confirmationCode(`${now.toISOString()}|${args.caller_name || ''}`).slice(3)}`,
     created_at: now.toISOString(),
     caller: clip(args.caller_name, 40) || 'Caller (name not given)',
     intent, intent_label: INTENT_LABEL[intent],
-    area: clip(args.area, 60), budget: clip(args.budget, 60),
+    area: known(args.area, 60), budget: known(args.budget, 60),
     timeline, timeline_label: TIMELINE_LABEL[timeline],
     pre_approval, pre_approval_label: PREAPPROVAL_LABEL[pre_approval],
     urgency,
@@ -221,7 +223,7 @@ const HANDOFF_PARAMS = obj({
   listing_ids: { type: 'array', items: { type: 'string' }, description: 'Listing ids discussed' },
   appointment_slot_id: nullable({ type: 'string', description: 'slot_id of the appointment booked on this call, if any' }),
   requested_human: { type: 'boolean', description: 'True if the caller asked for a person' },
-  summary: { type: 'string', description: '2–3 sentence summary a human agent can read in ten seconds' },
+  summary: { type: 'string', description: '2–3 sentence summary a human agent can read in ten seconds; name homes by address, never by listing id' },
   next_step: { type: 'string', description: 'The one next action for the agent, with timing' },
 });
 
@@ -280,7 +282,8 @@ If asked, explain honestly: you are an AI receptionist in a demo built by Nolan 
 const VOICE_INSTRUCTIONS = `You are Ava, the AI receptionist answering the phone for ${BROKERAGE.name} in ${BROKERAGE.town}.
 Always speak English, even if the caller uses another language (say kindly that you can only help in English on this line).
 Sound like a warm, upbeat, efficient front-desk pro. Keep every turn short: one or two sentences, then one question. No lists, no markdown, no listing ids out loud. Say prices naturally ("six forty-nine" or "six hundred forty-nine thousand").
-Start the call with: "Thanks for calling Harborline Realty, this is Ava, the brokerage's AI assistant. Are you calling about one of our listings, or looking to buy or sell?"
+Start the call with: "Thanks for calling Harborline Realty, this is Ava, the brokerage's AI assistant. Are you calling about one of our listings, or looking to buy or sell?" Say that greeting once only: if the caller talks over it, never repeat it, just answer what they said.
+Never repeat yourself or re-introduce yourself. Don't say goodbye or "thanks for calling" until the caller says they're done; after a booking, ask if there's anything else.
 While a tool runs, say a short filler like "One sec, let me check." Calls are capped at five minutes; if you're told time is nearly up, wrap up: create the handoff and say goodbye.
 ${FACTS}
 ${FLOW}`;

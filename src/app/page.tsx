@@ -78,7 +78,10 @@ const CASES = [
     url: '/demos/ask-the-business',
     outcomeEvidence: 'E4',
     mark: '02',
-    visual: ['8+ hours → about 10 minutes', 'Time reported by Nolan; demo uses synthetic data'],
+    visual: [
+      '8+ hours → about 10 minutes',
+      'My before-and-after timing; the demo uses synthetic data',
+    ],
   },
   {
     slug: 'prestyj',
@@ -429,11 +432,11 @@ export default function HomePage() {
         <header className={styles.sectionHead}>
           <p className={styles.kicker}>See it working</p>
           <h2 id="reel-title">
-            Video, ads and studios, <em>made by my tools.</em>
+            Video and ads, <em>made by my tools.</em>
           </h2>
           <p>
-            Real output from the creative products: ads from Komendly and EZ Motion, a video edited
-            by Creative Director, and Media Master’s studio.
+            Real output from the creative products: ads from Komendly and EZ Motion, and a video
+            planned and edited by Creative Director.
           </p>
         </header>
         <Reel />
@@ -471,7 +474,7 @@ export default function HomePage() {
           </p>
           {workshop && (
             <Link href={WORKSHOP} className={styles.inlineLink}>
-              Read my account of the private session <Arrow />
+              Read my account of the session <Arrow />
             </Link>
           )}
         </div>

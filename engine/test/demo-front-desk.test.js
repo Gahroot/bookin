@@ -138,3 +138,20 @@ test('book_call: books on Cal.com when live writes are on; rejects a slot that i
     assert.ok(calls.every((c) => !c.url.includes('/bookings')));
   });
 });
+
+test('matchWork: a second idea needs more than one stray keyword', () => {
+  const ids = matchWork('HVAC company; missed incoming calls while technicians are out on jobs; wants an AI receptionist; ServiceTitan; callers have questions').map((w) => w.id);
+  assert.deepEqual(ids, ['ai-receptionist']);
+  assert.equal(matchWork('our spreadsheet crm is scattered across inbox and excel, and we miss calls and follow up late on leads').length, 2);
+});
+
+test('qualify_lead: identical details twice in one reply do not stack a second card', async () => {
+  const ctx = {};
+  const args = { need: 'missed calls', business: 'HVAC', interest_level: 'high', pain_points: [] };
+  const first = await tool('qualify_lead').run(args, ctx);
+  assert.equal(first.ui.kind, 'lead');
+  const again = await tool('qualify_lead').run({ ...args }, ctx);
+  assert.equal(again.ui, undefined);
+  assert.equal(again.result.unchanged, true);
+  assert.equal((await tool('qualify_lead').run({ ...args, budget: 'not-sure' }, ctx)).ui.kind, 'lead');
+});

@@ -25,6 +25,15 @@ const TAG_LABEL: Record<string, string> = {
   done: 'Done',
 }
 
+const TYPE_LABEL: Record<string, string> = {
+  client: 'Client call',
+  internal: 'Team meeting',
+  sales: 'Sales call',
+  vendor: 'Vendor call',
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
 function Tags({ tags }: { tags: string[] }) {
   if (tags.length === 0) return null
   return (
@@ -42,13 +51,14 @@ function SearchCard({ ui }: { ui: SearchUi }) {
   return (
     <div className={styles.card} data-card="search">
       <div className={styles.head}>
-        <p className={styles.kicker}>Search · “{ui.query || 'everything'}”</p>
+        <p className={styles.kicker}>Transcript search</p>
         <span className={styles.pill}>
-          {ui.found} moments · {ui.scope} meetings searched
+          {plural(ui.found, 'moment')} · {plural(ui.scope, 'meeting')} searched
         </span>
       </div>
+      <p className={styles.title}>{ui.query ? `“${ui.query}”` : 'All moments'}</p>
       {ui.hits.length === 0 ? (
-        <p className={styles.muted}>No moments matched.</p>
+        <p className={styles.muted}>No moment in these meetings matches this search.</p>
       ) : (
         <ol className={styles.hits}>
           {ui.hits.map((h) => (
@@ -77,7 +87,7 @@ function MeetingCard({ ui }: { ui: MeetingUi }) {
     <div className={styles.card} data-card="meeting">
       <div className={styles.head}>
         <p className={styles.kicker}>Meeting</p>
-        <span className={styles.pill}>{ui.type}</span>
+        <span className={styles.pill}>{TYPE_LABEL[ui.type] ?? ui.type}</span>
       </div>
       <div>
         <p className={styles.title}>{ui.title}</p>

@@ -27,7 +27,11 @@ function Pill({ status }: { status: Status }) {
 }
 
 function Cite({ id }: { id: string | null }) {
-  return id ? <span className={styles.cite}>{id}</span> : null
+  return id ? (
+    <span className={styles.cite} title={`Record ${id}`}>
+      {id}
+    </span>
+  ) : null
 }
 
 function AsOfLine({ at, role }: { at: AsOf; role: string }) {
@@ -70,7 +74,8 @@ function FactValue({ f }: { f: UiFact }) {
       {f.conflicts > 0 && (
         <span className={styles.meta}>
           {' '}
-          · {f.conflicts} source{f.conflicts === 1 ? '' : 's'} disagree
+          ·{' '}
+          {f.conflicts === 1 ? '1 other source disagrees' : `${f.conflicts} other sources disagree`}
         </span>
       )}
       {f.corrected && <span className={styles.meta}> · corrected</span>}
@@ -100,6 +105,7 @@ function RisksCard({ ui }: { ui: RisksUi }) {
                 Asset manager {r.asset_manager} · Property manager {r.property_manager}
               </p>
               <p className={styles.cites}>
+                <span className={styles.citesLabel}>Sources</span>
                 {[...new Set(r.drivers.filter((d) => d.points >= 3).flatMap((d) => d.fact_ids))]
                   .slice(0, 3)
                   .map((id) => (
@@ -124,7 +130,10 @@ function BriefCard({ ui }: { ui: BriefUi }) {
     <div className={styles.card} data-card="brief">
       <Head kicker="Property brief" title={p.name} />
       <p className={styles.meta}>
-        {p.market} · {p.type} · {p.size} · AM {p.asset_manager} · PM {p.property_manager}
+        {p.market} · {p.type} · {p.size}
+      </p>
+      <p className={styles.meta}>
+        Asset manager {p.asset_manager} · Property manager {p.property_manager}
       </p>
       <AsOfLine at={ui.as_of} role={ui.role} />
       <dl className={styles.facts}>
@@ -308,6 +317,19 @@ function LeasesCard({ ui }: { ui: LeasesUi }) {
   )
 }
 
+type DocResult = DocumentsUi['results'][number]
+
+/** One entry per document, its matching passages together, in first-hit order. */
+function groupByDoc(results: DocumentsUi['results']): [DocResult, string[]][] {
+  const groups = new Map<string, [DocResult, string[]]>()
+  for (const r of results) {
+    const g = groups.get(r.doc_id)
+    if (g) g[1].push(r.quote)
+    else groups.set(r.doc_id, [r, [r.quote]])
+  }
+  return [...groups.values()]
+}
+
 function DocumentsCard({ ui }: { ui: DocumentsUi }) {
   return (
     <div className={styles.card} data-card="documents">
@@ -317,8 +339,8 @@ function DocumentsCard({ ui }: { ui: DocumentsUi }) {
         <p className={styles.meta}>No document your role can open matches this.</p>
       )}
       <ul className={styles.rows}>
-        {ui.results.map((d, i) => (
-          <li key={`${d.doc_id}-${i}`}>
+        {groupByDoc(ui.results).map(([d, quotes]) => (
+          <li key={d.doc_id}>
             <div className={styles.rowHead}>
               <strong>{d.title}</strong>
               <Cite id={d.doc_id} />
@@ -326,7 +348,13 @@ function DocumentsCard({ ui }: { ui: DocumentsUi }) {
             <p className={styles.meta}>
               {d.property} · {d.kind} · {fmtDate(d.date)}
             </p>
-            <blockquote className={styles.quote}>{d.quote}</blockquote>
+            <ul className={styles.docQuotes}>
+              {quotes.map((q) => (
+                <li key={q}>
+                  <blockquote className={styles.quote}>{q}</blockquote>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>

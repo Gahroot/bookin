@@ -3,7 +3,7 @@ export const SITE_NAME = 'Nolan Grout'
 export const SITE_TITLE = 'Nolan Grout | Practical AI for small businesses'
 export const SITE_DESCRIPTION =
   'Nolan Grout builds practical AI tools with business owners and teaches their teams to use them. Explore real projects, public GitHub code, demos and workshop experience.'
-export const OWNER_EMAIL = 'SOLD@NolanGrout.com'
+export const OWNER_EMAIL = 'sold@nolangrout.com'
 export const CAL_URL = 'https://cal.com/nolan-grout-nolan-grout-real-estate-y2trgn/30min'
 export const PRESTYJ_URL = 'https://prestyj.com'
 

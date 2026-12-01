@@ -16,7 +16,7 @@ export const WORK = [
     what: 'Your team asks questions in plain English and gets answers drawn from your own documents and systems, with a citation for every fact.',
     proof: 'Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data.',
     source: 'https://nolangrout.com/work/easefolio',
-    keywords: ['question', 'answer', 'docs', 'document', 'sop', 'policy', 'policies', 'knowledge', 'search', 'sharepoint', 'drive', 'notion', 'onboard', 'training manual', 'spreadsheet', 'report', 'data', 'find', 'look up', 'lookup', 'yardi', 'monday'],
+    keywords: ['question', 'docs', 'document', 'sop', 'policy', 'policies', 'knowledge', 'search', 'sharepoint', 'drive', 'notion', 'onboard', 'training manual', 'spreadsheet', 'report', 'data', 'find', 'look up', 'lookup', 'yardi', 'monday'],
   },
   {
     id: 'content-engine', title: 'Content engine', projectType: 'automation',
@@ -60,11 +60,12 @@ export const THRESHOLD = 60;
 /** Ranks Nolan's work by keyword overlap with what the visitor said. */
 export function matchWork(text, limit = 2) {
   const t = String(text || '').toLowerCase();
-  return WORK.map((w, i) => ({ w, i, hits: w.keywords.filter((k) => t.includes(k)).length }))
+  const ranked = WORK.map((w, i) => ({ w, i, hits: w.keywords.filter((k) => t.includes(k)).length }))
     .filter((x) => x.hits > 0)
-    .sort((a, b) => b.hits - a.hits || a.i - b.i)
-    .slice(0, limit)
-    .map((x) => x.w);
+    .sort((a, b) => b.hits - a.hits || a.i - b.i);
+  // A second idea only when it's nearly as relevant: one stray keyword shouldn't put it on the card.
+  const top = ranked[0] ? ranked[0].hits : 0;
+  return ranked.filter((x, i) => i === 0 || x.hits >= Math.max(2, Math.ceil(top / 2))).slice(0, limit).map((x) => x.w);
 }
 
 const QUESTIONS = {

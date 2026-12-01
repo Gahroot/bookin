@@ -29,7 +29,7 @@ export const EXTRACT_PARAMETERS = {
   type: 'object', additionalProperties: false,
   required: ['email_text', ...FIELDS, 'sources'],
   properties: {
-    email_text: { type: 'string', description: 'The broker email exactly as the user sent it, every line, verbatim.' },
+    email_text: { type: 'string', description: 'Leave empty ("") when the email is in the user\'s latest message: the tool reads it directly. Only for an email from an earlier message, copy it verbatim.' },
     property_name: str('Property name as stated'), property_type: en(TYPES, 'Property type'), city: str('City'), state: str('US state, 2-letter code'),
     units: int('Residential units, hotel keys or storage units'), square_feet: int('Rentable square feet'), year_built: int('Year built'),
     occupancy: num('Occupancy as a decimal (91% → 0.91)'),

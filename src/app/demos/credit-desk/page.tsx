@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'Demo: turn a broker email into a credit memo',
   description:
-    'Live AI demo on synthetic deals: a broker email becomes a structured deal, is screened against an illustrative credit box, underwritten on a deterministic engine and written up as a cited credit memo.',
+    'Live AI demo on synthetic deals: a broker email becomes a structured deal, is screened against an illustrative credit box, underwritten in plain code and written up as a cited credit memo.',
   path: '/demos/credit-desk',
   ogKey: 'page/credit-desk',
 })
@@ -19,8 +19,8 @@ const STEPS = [
     body: 'The AI reads the broker email and fills in the deal: property, request, value, NOI, pricing and term. Each field carries a quote from the email, and the tool confirms the quote is really there. Anything missing or unconfirmed is flagged instead of guessed.',
   },
   {
-    title: 'A deterministic engine does every calculation',
-    body: 'LTV, LTC, DSCR, debt yield, loan sizing and the stress table come from plain code using exact decimal math. The AI never does the math. Run the same deal twice and you get the same numbers.',
+    title: 'Plain code does every calculation',
+    body: 'LTV, LTC, DSCR, debt yield, loan sizing and the stress table come from ordinary code using exact decimal math. The AI never does the math. Run the same deal twice and you get the same numbers.',
   },
   {
     title: 'A memo where every figure has a source',
@@ -45,8 +45,8 @@ export default function CreditDeskPage() {
           </h2>
           <p className="text-ink-muted mt-3 max-w-3xl">
             This is a smaller version of Credit Desk, a platform kit Nolan built for lenders. The
-            kit is private, so it’s described here rather than linked. The demo runs live on GPT,
-            and you can open “under the hood” to see every tool call.
+            kit is private, so it’s described here rather than linked. The demo runs live on an
+            OpenAI GPT model, and you can open “under the hood” to see every tool call.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {STEPS.map((s) => (

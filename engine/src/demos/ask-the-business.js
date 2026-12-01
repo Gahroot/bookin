@@ -19,6 +19,8 @@ const obj = (properties) => ({ type: 'object', properties, required: Object.keys
 
 const asOfOut = (at) => ({ valid_at: at.valid, known_at: at.known, ...(at.notes.length ? { notes: at.notes } : {}) });
 const roleName = (role) => ROLES[role] ? ROLES[role].name : role;
+/** Activity labels name the property, never its internal id. */
+const propLabel = (q) => (findProperty(q) || { name: q }).name;
 const noProperty = (q) => ({
   result: { status: 'no_evidence', reason: `No property called "${q}" in this portfolio.`, properties: PROPERTIES.map((p) => `${p.id} ${p.name}`) },
   citations: [],
@@ -50,7 +52,7 @@ const tools = [
     name: 'get_property_brief',
     description: 'One property\'s brief: key facts (occupancy, delinquency, rent, NOI, budget, loan, DSCR, work orders), managers, leases expiring within a year, and documents on file. Each fact has a status and fact id.',
     parameters: obj({ role: roleParam, property: propertyParam, valid_at: validParam, known_at: knownParam }),
-    label: (a) => `Building the ${a.property} brief as ${roleName(a.role)}`,
+    label: (a) => `Building the ${propLabel(a.property)} brief as ${roleName(a.role)}`,
     run: async (args) => {
       const role = roleOf(args.role);
       const at = asOf(args);
@@ -83,7 +85,7 @@ const tools = [
     name: 'query_facts',
     description: 'One metric for one property or "all", as of a valid time and a known time. Returns value, status (verified, conflicted, stale, unavailable, permission_restricted, no_evidence), source, fact id, conflicts and corrections.',
     parameters: obj({ role: roleParam, property: { type: 'string', description: 'Property id or name, or "all".' }, metric: { type: 'string', enum: METRICS }, valid_at: validParam, known_at: knownParam }),
-    label: (a) => `Looking up ${(PREDICATES[a.metric] || { label: 'open work orders' }).label.toLowerCase()} for ${a.property === 'all' ? 'all properties' : a.property}`,
+    label: (a) => `Looking up ${(PREDICATES[a.metric] || { label: 'open work orders' }).label.toLowerCase()} for ${String(a.property).trim().toLowerCase() === 'all' ? 'all properties' : propLabel(a.property)}`,
     run: async (args) => {
       const role = roleOf(args.role);
       const at = asOf(args);
@@ -105,7 +107,7 @@ const tools = [
     name: 'fact_history',
     description: 'How one metric for one property changed over time: each value with when it became true and when it was recorded, plus any value later corrected. Use for trends, "what changed" and "was it corrected".',
     parameters: obj({ role: roleParam, property: propertyParam, metric: { type: 'string', enum: HISTORY_METRICS } }),
-    label: (a) => `Tracing ${(PREDICATES[a.metric] || { label: a.metric }).label.toLowerCase()} history for ${a.property}`,
+    label: (a) => `Tracing ${(PREDICATES[a.metric] || { label: a.metric }).label.toLowerCase()} history for ${propLabel(a.property)}`,
     run: async (args) => {
       const role = roleOf(args.role);
       const p = findProperty(args.property);
@@ -132,16 +134,16 @@ const tools = [
   },
   {
     name: 'list_leases',
-    description: 'Commercial leases expiring within a window (default 365 days) from the valid date, for one property or all. Leases whose expiry the role cannot see are listed separately, never with a stale date.',
-    parameters: obj({ role: roleParam, property: { type: ['string', 'null'], description: 'Property id or name; null for all.' }, within_days: { type: ['integer', 'null'], description: 'Window in days, default 365.' }, valid_at: validParam, known_at: knownParam }),
-    label: (a) => `Checking lease expiries${a.property ? ` at ${a.property}` : ''}`,
+    description: 'Commercial leases expiring within a window (default 365 days) from the valid date, for one property or all; or one tenant\'s lease whatever its expiry. Leases whose expiry the role cannot see are listed separately, never with a stale date.',
+    parameters: obj({ role: roleParam, property: { type: ['string', 'null'], description: 'Property id or name; null for all.' }, tenant: { type: ['string', 'null'], description: 'Tenant name or part of it, e.g. "Greenleaf", to get that tenant\'s lease regardless of the window; null for all tenants.' }, within_days: { type: ['integer', 'null'], description: 'Window in days, default 365.' }, valid_at: validParam, known_at: knownParam }),
+    label: (a) => a.tenant ? `Checking the ${a.tenant} lease` : `Checking lease expiries${a.property ? ` at ${propLabel(a.property)}` : ''}`,
     run: async (args) => {
       const role = roleOf(args.role);
       const at = asOf(args);
       const p = args.property ? findProperty(args.property) : null;
       if (args.property && !p) return noProperty(args.property);
       const withinDays = Math.min(3650, Math.max(1, args.within_days || 365));
-      const r = listLeases({ property: p && p.id, withinDays }, at, role);
+      const r = listLeases({ property: p && p.id, withinDays, tenant: args.tenant || null }, at, role);
       return {
         result: forModel({ ...r, role: role.name, as_of: asOfOut(at) }),
         ui: { kind: 'leases', role: role.name, as_of: asOfOut(at), window: r.window, rows: r.rows, unavailable: r.unavailable },
@@ -153,7 +155,7 @@ const tools = [
     name: 'search_documents',
     description: 'Search the company\'s documents (lender letters, insurance renewal, board notes, lease amendments, memos, policies, inspection reports). Returns quoted passages with document ids. Documents the role cannot see are only counted.',
     parameters: obj({ role: roleParam, query: { type: 'string', description: 'Key words, e.g. "roof replacement board decision".' }, property: { type: ['string', 'null'], description: 'Property id or name to narrow to; null for all.' } }),
-    label: (a) => `Searching documents for “${String(a.query).slice(0, 60)}”`,
+    label: (a) => `Searching documents for “${String(a.query).slice(0, 60)}”${a.property ? ` at ${propLabel(a.property)}` : ''}`,
     run: async (args) => {
       const role = roleOf(args.role);
       const p = args.property ? findProperty(args.property) : null;
@@ -180,12 +182,12 @@ Role: every visitor message starts with a tag like [Role: asset_manager] set by 
 
 Rules:
 - Facts come only from tool results. Never guess, estimate or use outside knowledge. If a tool returns no_evidence, or nothing answers the question, say plainly that there is no record or document for it and what you checked.
-- Cite every fact inline with its id in square brackets, e.g. [F-P04-MAT-X] or [DOC-103]. Work order ids like [WO-1105] are fine too.
+- Cite each claim once, inline, with its id in square brackets, e.g. [F-P04-MAT-X] or [DOC-103]: one id per claim, at the end of the sentence, never a run of ids. Only fact, document and work order ids go in brackets; refer to properties, tenants and people by name, never by id (not "Quill Yards [P02]").
 - Say the as-of date of each figure (e.g. "31 Oct 2026 rent roll") and, for time-travel questions, the date you answered as of.
 - Status handling: conflicted = give the selected value, name the disagreeing source and the authority rule; stale = give the value with its date and say it is older than the freshness rule; corrected_from = mention the earlier reported value and when it was corrected; unavailable = say the record that governs it is not available to their role and you will not substitute a lower-authority copy; permission_restricted = say their role cannot see that kind of data and offer what they can see. Never reveal, hint at or estimate a hidden value.
 - Time: "what did we know/believe on X" or "before the letter" = known_at X (valid_at null). "What was it on X" / "next year" = valid_at X. Otherwise leave both null.
-- Pick tools: "worry about", risk, "who manages" = list_risks. One property overview = get_property_brief. Trends, changes, corrections = fact_history. A single figure or a figure across all properties = query_facts. Lease expiries = list_leases. Letters, board decisions, insurance, policies, inspections = search_documents. Use more than one tool when the question needs it.
-- Style: plain business English for owners and managers; no jargon like "bitemporal" or "assertion". Lead with the answer in 2–6 short sentences or a tight list. The page shows a card with the details, so don't repeat whole tables.
+- Pick tools: "worry about", risk, "who manages" = list_risks. One property overview = get_property_brief. Trends, changes, corrections = fact_history. A single figure or a figure across all properties = query_facts. Lease expiries = list_leases (one tenant's lease: pass tenant; it finds the lease whatever its date). Letters, board decisions, insurance, policies, inspections = search_documents. Use more than one tool when the question needs it.
+- Style: plain business English for owners and managers; no jargon like "bitemporal" or "assertion". The page shows a card under your reply with every row, figure, manager and source, so the reply is the takeaway, not a copy of the card. Lead with the answer in one sentence, then at most 3 short sentences or bullets (about 90 words max). For rankings and lists, name only the top two or three items and why, and point to the card for the rest. Bold at most one or two key figures; never bold whole sentences or labels. Plain prose, no headings.
 
 Properties: ${directory}.`;
 

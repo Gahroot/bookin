@@ -36,8 +36,8 @@ export default function PrivacyPage() {
         <p>
           The booking form asks for your name, email, phone, company and a few questions about your
           project. On submit, those answers and the attribution note are sent to my CRM and to my
-          site engine so I can prepare for the call and follow up. They are not sold or shared with
-          anyone else. Scheduling is handled by Cal.com under its own privacy policy.
+          website’s back end so I can prepare for the call and follow up. They are not sold or
+          shared with anyone else. Scheduling is handled by Cal.com under its own privacy policy.
         </p>
         <h2>Your choices</h2>
         <p>

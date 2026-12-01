@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from 'react'
 import {
   decisionTone,
   parseUi,
@@ -31,7 +32,41 @@ function Status({ status }: { status: RuleStatus }) {
 
 function Refs({ ids }: { ids: readonly string[] }) {
   if (ids.length === 0) return null
-  return <span className={styles.refs}>{ids.map((id) => `[${id}]`).join(' ')}</span>
+  return (
+    <span className={styles.refs}>
+      {[...new Set(ids)].map((id) => (
+        <span key={id} className={styles.ref} title={`Source ${id} (see Sources)`}>
+          {id}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+// Bracketed source ids the model writes into memo prose ("[E7]", "[C1, P9]") become the same small chips
+// as the Refs next to figures, instead of raw brackets.
+const CITE = /\s*\[([A-Z]{1,3}\d{1,3}(?:\s*[,;]\s*[A-Z]{1,3}\d{1,3})*)\]/g
+
+function Cited({ text }: { text: string }) {
+  const out: ReactNode[] = []
+  let last = 0
+  let ids: string[] = []
+  const flush = (key: number) => {
+    if (ids.length > 0) out.push(<Refs key={`r${String(key)}`} ids={ids} />)
+    ids = []
+  }
+  for (const m of text.matchAll(CITE)) {
+    const between = text.slice(last, m.index)
+    if (between.trim() !== '') {
+      flush(m.index)
+      out.push(<Fragment key={`t${String(m.index)}`}>{between}</Fragment>)
+    }
+    ids.push(...(m[1] ?? '').split(/\s*[,;]\s*/))
+    last = m.index + m[0].length
+  }
+  flush(text.length)
+  if (last < text.length) out.push(<Fragment key="end">{text.slice(last)}</Fragment>)
+  return <>{out}</>
 }
 
 function Actions({ actions }: { actions: readonly Action[] }) {
@@ -95,6 +130,9 @@ function SizingBlock({ sizing }: { sizing: Sizing }) {
           </li>
         ))}
       </ul>
+      <p className={styles.fine}>
+        The max loan is the lowest of these limits, rounded down to the nearest $1,000.
+      </p>
     </div>
   )
 }
@@ -289,7 +327,9 @@ function CompsCard({ ui }: { ui: CompsUi }) {
       </div>
       <ul className={styles.notes}>
         {ui.summary.map((x) => (
-          <li key={x}>{x}</li>
+          <li key={x}>
+            <Cited text={x} />
+          </li>
         ))}
       </ul>
       {ui.flag && <p className={styles.flag}>{ui.flag}</p>}
@@ -313,13 +353,17 @@ function MemoDoc({ ui }: { ui: MemoUi }) {
 
       <section className={styles.decision} data-tone={tone}>
         <p className={styles.decisionLabel}>Recommendation: {ui.recommendation.label}</p>
-        <p>{ui.recommendation.rationale}</p>
+        <p>
+          <Cited text={ui.recommendation.rationale} />
+        </p>
         {ui.recommendation.conditions.length > 0 && (
           <>
             <p className={styles.memoSub}>Conditions and next steps</p>
             <ol>
               {ui.recommendation.conditions.map((c) => (
-                <li key={c}>{c}</li>
+                <li key={c}>
+                  <Cited text={c} />
+                </li>
               ))}
             </ol>
           </>
@@ -328,7 +372,9 @@ function MemoDoc({ ui }: { ui: MemoUi }) {
 
       <section>
         <h4 className={styles.memoH}>Summary</h4>
-        <p>{ui.summary}</p>
+        <p>
+          <Cited text={ui.summary} />
+        </p>
       </section>
 
       <section>
@@ -368,7 +414,9 @@ function MemoDoc({ ui }: { ui: MemoUi }) {
               </li>
             ))}
           </ul>
-          <p>{ui.comps.summary}</p>
+          <p>
+            <Cited text={ui.comps.summary} />
+          </p>
           {ui.comps.flag && <p className={styles.flag}>{ui.comps.flag}</p>}
         </section>
       )}
@@ -379,8 +427,12 @@ function MemoDoc({ ui }: { ui: MemoUi }) {
           <ul className={styles.risks}>
             {ui.risks.map((r) => (
               <li key={r.risk}>
-                <p>{r.risk}</p>
-                <p className={styles.mitigant}>Mitigant: {r.mitigant}</p>
+                <p>
+                  <Cited text={r.risk} />
+                </p>
+                <p className={styles.mitigant}>
+                  Mitigant: <Cited text={r.mitigant} />
+                </p>
               </li>
             ))}
           </ul>

@@ -1,6 +1,6 @@
 [
   {
-    "message": "We're a 6-person HVAC company and we miss a lot of calls when the techs are out on jobs. Could an AI receptionist help us?",
+    "message": "I run a 6-person plumbing company and we miss calls while we’re on jobs.",
     "events": [
       {
         "event": "meta",
@@ -11,33 +11,27 @@
         }
       },
       {
-        "event": "thinking",
-        "data": {
-          "delta": "**Clarifying needed details**\n\n"
-        }
-      },
-      {
         "event": "usage",
         "data": {
           "step": 0,
-          "ms": 7018,
-          "inputTokens": 1487,
-          "outputTokens": 107
+          "ms": 2715,
+          "inputTokens": 1551,
+          "outputTokens": 79
         }
       },
       {
         "event": "tool_call",
         "data": {
-          "id": "call_8a62ab733a2d41c6a25e36489b5b5d36",
+          "id": "call_e639e53d8bb54d398b23805b4ef806e7",
           "name": "qualify_lead",
-          "label": "Scoring the lead (BANT)",
+          "label": "Checking the fit",
           "args": {
-            "business": "HVAC company",
+            "business": "Plumbing company",
             "business_type": "services",
             "team_size": "6",
             "tools": null,
-            "need": "Missed incoming calls while technicians are out on jobs; exploring an AI receptionist",
-            "pain_points": ["Calls go unanswered when technicians are on jobs"],
+            "need": "Missed calls while the team is on jobs",
+            "pain_points": ["Calls are missed when staff are working on jobs"],
             "budget": null,
             "timeline": null,
             "authority": null,
@@ -48,7 +42,7 @@
       {
         "event": "tool_result",
         "data": {
-          "id": "call_8a62ab733a2d41c6a25e36489b5b5d36",
+          "id": "call_e639e53d8bb54d398b23805b4ef806e7",
           "name": "qualify_lead",
           "ok": true,
           "ms": 0,
@@ -65,12 +59,6 @@
                 "title": "AI receptionist and follow-up",
                 "what_nolan_could_build": "Answers calls, texts and website chats around the clock, asks the qualifying questions, books the appointment on your calendar and hands off to a person when it should.",
                 "proof": "The Tribunal, Nolan’s AI CRM, captures leads, follows up by AI voice and SMS and books appointments. Prestyj runs AI voice agents for real estate teams."
-              },
-              {
-                "id": "knowledge-assistant",
-                "title": "Cited internal knowledge assistant",
-                "what_nolan_could_build": "Your team asks questions in plain English and gets answers drawn from your own documents and systems, with a citation for every fact.",
-                "proof": "Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data."
               }
             ]
           },
@@ -80,12 +68,6 @@
               "title": "AI receptionist and follow-up",
               "quote": "The Tribunal, Nolan’s AI CRM, captures leads, follows up by AI voice and SMS and books appointments. Prestyj runs AI voice agents for real estate teams.",
               "source": "https://github.com/Gahroot/the-tribunal"
-            },
-            {
-              "id": "knowledge-assistant",
-              "title": "Cited internal knowledge assistant",
-              "quote": "Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data.",
-              "source": "https://nolangrout.com/work/easefolio"
             }
           ]
         }
@@ -93,7 +75,7 @@
       {
         "event": "ui",
         "data": {
-          "id": "call_8a62ab733a2d41c6a25e36489b5b5d36",
+          "id": "call_e639e53d8bb54d398b23805b4ef806e7",
           "name": "qualify_lead",
           "ui": {
             "kind": "lead",
@@ -104,7 +86,7 @@
               {
                 "key": "need",
                 "label": "Need",
-                "value": "Missed incoming calls while technicians are out on jobs; exploring an AI receptionist"
+                "value": "Missed calls while the team is on jobs"
               },
               {
                 "key": "team_size",
@@ -138,7 +120,174 @@
                 "title": "AI receptionist and follow-up",
                 "what": "Answers calls, texts and website chats around the clock, asks the qualifying questions, books the appointment on your calendar and hands off to a person when it should.",
                 "source": "https://github.com/Gahroot/the-tribunal"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "That’s a common challenge when everyone’s"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " out on jobs. Nolan could build an AI receptionist"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " to answer calls, ask what the caller needs"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ", and book appointments or hand off to someone"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " when needed; what phone system or booking"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " tools do you use today?"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 2919,
+          "inputTokens": 1803,
+          "outputTokens": 54
+        }
+      }
+    ]
+  },
+  {
+    "message": "My team keeps asking me the same questions about how we do things.",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6-luna",
+          "demo": "front-desk",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 3427,
+          "inputTokens": 1547,
+          "outputTokens": 94
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_a4558ad70c584e0b81ea4988cefb8b10",
+          "name": "qualify_lead",
+          "label": "Checking the fit",
+          "args": {
+            "business": null,
+            "business_type": null,
+            "team_size": null,
+            "tools": null,
+            "need": "Team repeatedly asks the same questions about how work is done; likely need for a searchable internal knowledge base or assistant.",
+            "pain_points": ["Repeated internal questions", "Processes or SOPs may be hard to find"],
+            "budget": null,
+            "timeline": null,
+            "authority": null,
+            "interest_level": "unknown"
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_a4558ad70c584e0b81ea4988cefb8b10",
+          "name": "qualify_lead",
+          "ok": true,
+          "ms": 0,
+          "result": {
+            "lead_score": 26,
+            "threshold": 60,
+            "qualified": false,
+            "still_unknown": ["team_size", "tools", "timeline", "budget", "authority"],
+            "next_step": "Ask next, in one short question: how many people are on the team.",
+            "suggested_project_type": "data-platform",
+            "relevant_work": [
+              {
+                "id": "knowledge-assistant",
+                "title": "Cited internal knowledge assistant",
+                "what_nolan_could_build": "Your team asks questions in plain English and gets answers drawn from your own documents and systems, with a citation for every fact.",
+                "proof": "Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data."
+              }
+            ]
+          },
+          "citations": [
+            {
+              "id": "knowledge-assistant",
+              "title": "Cited internal knowledge assistant",
+              "quote": "Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data.",
+              "source": "https://nolangrout.com/work/easefolio"
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_a4558ad70c584e0b81ea4988cefb8b10",
+          "name": "qualify_lead",
+          "ui": {
+            "kind": "lead",
+            "score": 26,
+            "threshold": 60,
+            "qualified": false,
+            "signals": [
+              {
+                "key": "need",
+                "label": "Need",
+                "value": "Team repeatedly asks the same questions about how work is done; likely need for a searchable internal knowledge base or assistant."
               },
+              {
+                "key": "team_size",
+                "label": "Team",
+                "value": null
+              },
+              {
+                "key": "tools",
+                "label": "Tools today",
+                "value": null
+              },
+              {
+                "key": "timeline",
+                "label": "Timeline",
+                "value": null
+              },
+              {
+                "key": "budget",
+                "label": "Budget",
+                "value": null
+              },
+              {
+                "key": "authority",
+                "label": "Decision maker",
+                "value": null
+              }
+            ],
+            "matches": [
               {
                 "id": "knowledge-assistant",
                 "title": "Cited internal knowledge assistant",
@@ -152,52 +301,46 @@
       {
         "event": "text",
         "data": {
-          "delta": "Yes—an AI receptionist could answer calls"
+          "delta": "That sounds frustrating. Nolan could build"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " when your techs are busy, ask callers what"
+          "delta": " a knowledge assistant that answers from"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " they need, help book appointments, and pass"
+          "delta": " your own documents and systems, with citations"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " urgent or unusual calls to a person. What"
+          "delta": " so your team can check the source. How many"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " phone system or booking tools do you use"
-        }
-      },
-      {
-        "event": "text",
-        "data": {
-          "delta": " today?"
+          "delta": " people are on your team?"
         }
       },
       {
         "event": "usage",
         "data": {
           "step": 1,
-          "ms": 1688,
-          "inputTokens": 1836,
-          "outputTokens": 50
+          "ms": 2189,
+          "inputTokens": 1808,
+          "outputTokens": 41
         }
       }
     ]
   },
   {
-    "message": "How would you get my team actually using ChatGPT in their day-to-day work?",
+    "message": "I want my staff using ChatGPT but don’t know where to start.",
     "events": [
       {
         "event": "meta",
@@ -208,48 +351,157 @@
         }
       },
       {
-        "event": "text",
+        "event": "usage",
         "data": {
-          "delta": "I’d start by finding a few everyday tasks"
+          "step": 0,
+          "ms": 2544,
+          "inputTokens": 1548,
+          "outputTokens": 87
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_d15f90c00e9049d1aa11a9108954ff7a",
+          "name": "qualify_lead",
+          "label": "Checking the fit",
+          "args": {
+            "business": null,
+            "business_type": null,
+            "team_size": null,
+            "tools": null,
+            "need": "Wants staff using ChatGPT but doesn't know where to start; needs practical guidance and team adoption.",
+            "pain_points": ["Unclear how to introduce ChatGPT to staff"],
+            "budget": null,
+            "timeline": null,
+            "authority": null,
+            "interest_level": "medium"
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_d15f90c00e9049d1aa11a9108954ff7a",
+          "name": "qualify_lead",
+          "ok": true,
+          "ms": 0,
+          "result": {
+            "lead_score": 31,
+            "threshold": 60,
+            "qualified": false,
+            "still_unknown": ["team_size", "tools", "timeline", "budget", "authority"],
+            "next_step": "Ask next, in one short question: how many people are on the team.",
+            "suggested_project_type": "consulting",
+            "relevant_work": [
+              {
+                "id": "chatgpt-workshop",
+                "title": "ChatGPT rollout workshop",
+                "what_nolan_could_build": "A hands-on session that gets your team using ChatGPT on one real task each, with simple rules for what stays private.",
+                "proof": "Nolan led a practical AI workshop for the U.S. Chamber of Commerce Small Business Council."
+              }
+            ]
+          },
+          "citations": [
+            {
+              "id": "chatgpt-workshop",
+              "title": "ChatGPT rollout workshop",
+              "quote": "Nolan led a practical AI workshop for the U.S. Chamber of Commerce Small Business Council.",
+              "source": "https://nolangrout.com/writing/us-chamber-small-business-ai-workshop"
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_d15f90c00e9049d1aa11a9108954ff7a",
+          "name": "qualify_lead",
+          "ui": {
+            "kind": "lead",
+            "score": 31,
+            "threshold": 60,
+            "qualified": false,
+            "signals": [
+              {
+                "key": "need",
+                "label": "Need",
+                "value": "Wants staff using ChatGPT but doesn't know where to start; needs practical guidance and team adoption."
+              },
+              {
+                "key": "team_size",
+                "label": "Team",
+                "value": null
+              },
+              {
+                "key": "tools",
+                "label": "Tools today",
+                "value": null
+              },
+              {
+                "key": "timeline",
+                "label": "Timeline",
+                "value": null
+              },
+              {
+                "key": "budget",
+                "label": "Budget",
+                "value": null
+              },
+              {
+                "key": "authority",
+                "label": "Decision maker",
+                "value": null
+              }
+            ],
+            "matches": [
+              {
+                "id": "chatgpt-workshop",
+                "title": "ChatGPT rollout workshop",
+                "what": "A hands-on session that gets your team using ChatGPT on one real task each, with simple rules for what stays private.",
+                "source": "https://nolangrout.com/writing/us-chamber-small-business-ai-workshop"
+              }
+            ]
+          }
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " where ChatGPT could save your team time"
+          "delta": "A practical starting point is a hands-on"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": ", then build simple examples and workflows"
+          "delta": " session where staff try ChatGPT on real"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " around those tasks and help the team practice"
+          "delta": " tasks and learn simple rules for what to"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " using them. What kind of business is your"
+          "delta": " keep private. How many people are on your"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " team in?"
+          "delta": " team?"
         }
       },
       {
         "event": "usage",
         "data": {
-          "step": 0,
-          "ms": 1626,
-          "inputTokens": 1474,
-          "outputTokens": 48
+          "step": 1,
+          "ms": 1918,
+          "inputTokens": 1779,
+          "outputTokens": 39
         }
       }
     ]

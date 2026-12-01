@@ -9,7 +9,15 @@ import {
   type LiveEvent,
   type RecordedTurn,
 } from '@/lib/live/stream'
-import { applyEvent, newTurn, toolCount, type Step, type Turn } from '@/lib/live/turns'
+import {
+  applyEvent,
+  dedupeText,
+  hasSubstance,
+  newTurn,
+  toolCount,
+  type Step,
+  type Turn,
+} from '@/lib/live/turns'
 import { Markdown } from './Markdown'
 import styles from './live.module.css'
 
@@ -24,7 +32,7 @@ export interface LiveChatProps {
   recorded?: readonly RecordedTurn[]
   /** Renders `ui` payloads from tools (cards, documents, booking widgets) inside the conversation.
    *  Any element inside with `data-live-send="…"` sends that text as the visitor's next message when clicked. */
-  renderUi?: (name: string, ui: unknown) => ReactNode
+  renderUi?: (name: string, ui: unknown, meta: { latest: boolean }) => ReactNode
   placeholder?: string
   dataNote?: string
   /** Rewrites what is sent to the agent (e.g. adds a role tag); the visitor still sees what they typed. */
@@ -39,6 +47,20 @@ const ERRORS: Record<string, string> = {
 }
 const ERROR_FALLBACK = 'The live AI didn’t answer. Here’s a recorded real run instead.'
 const NO_RECORDING = 'The live AI didn’t answer. Please try again in a minute.'
+
+type ToolStep = Extract<Step, { kind: 'tool' }>
+function stateOf(s: ToolStep, t: Turn): 'ok' | 'fail' | 'run' | 'stop' {
+  if (s.done) return s.ok ? 'ok' : 'fail'
+  return t.status === 'streaming' ? 'run' : 'stop'
+}
+
+function duration(ms: number): string {
+  if (ms < 1) return '<1 ms'
+  return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`
+}
+
+const compact = (n: number) =>
+  n >= 10_000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n)
 
 function pretty(v: unknown): string {
   try {
@@ -72,11 +94,14 @@ export function LiveChat({
   const abort = useRef<AbortController | null>(null)
   const started = useRef(false)
   const scroller = useRef<HTMLDivElement>(null)
+  const hood = useRef<HTMLElement>(null)
+  /** Follow new output only while the visitor is at the bottom; reading back up isn't interrupted. */
+  const stick = useRef(true)
   const inputId = useId()
 
   useEffect(() => {
     const el = scroller.current
-    if (el) el.scrollTop = el.scrollHeight
+    if (el && stick.current) el.scrollTop = el.scrollHeight
   }, [turns])
   useEffect(() => () => abort.current?.abort(), [])
 
@@ -99,6 +124,7 @@ export function LiveChat({
       setNotice('')
       setDraft('')
       setSelected(id)
+      stick.current = true
       setTurns((all) => [...all, newTurn(id, message)])
       const wire = transformMessage ? transformMessage(message) : message
       const outcome = await sendTurn(
@@ -114,16 +140,21 @@ export function LiveChat({
         setItems(outcome.items)
         setTurns((all) => all.map((t) => (t.id === id ? { ...t, status: 'done' } : t)))
       } else if (outcome.code === 'aborted') {
-        setTurns((all) => all.map((t) => (t.id === id ? { ...t, status: 'done' } : t)))
+        setTurns((all) =>
+          all.map((t) => (t.id === id ? { ...t, status: 'error', error: 'stopped' } : t))
+        )
       } else {
         const exact = recorded.find((r) => r.message === wire)
-        const take = exact ?? recorded[0]
+        // A recorded opener only stands in for an opener: mid-conversation it would answer a different question.
+        const take = exact ?? (items.length === 0 ? recorded[0] : undefined)
         setTurns((all) => all.filter((t) => t.id !== id))
         if (take) {
           setNotice(ERRORS[outcome.code] ?? ERROR_FALLBACK)
           const rid = nextId.current++
           setSelected(rid)
-          setTurns((all) => [...all, newTurn(rid, exact ? message : take.message, true)])
+          // Recorded messages may carry wire-only tags (e.g. "[Role: asset_manager] "); never show them.
+          const shown = exact ? message : take.message.replace(/^\s*\[[^\]]{1,40}\]\s*/, '')
+          setTurns((all) => [...all, newTurn(rid, shown, true)])
           await replayTurn(
             take,
             (ev) => {
@@ -154,6 +185,23 @@ export function LiveChat({
   }
 
   const hoodTurn = turns.find((t) => t.id === selected) ?? turns.at(-1)
+  const hoodSteps = (hoodTurn?.steps ?? []).filter(
+    (s) => s.kind !== 'thinking' || hasSubstance(s.text)
+  )
+  // Cards a later tool call has replaced (e.g. an updated lead profile) can render compactly.
+  const lastUi = new Map<string, string>()
+  for (const t of turns) for (const u of t.uis) lastUi.set(u.name, `${t.id}:${u.id}`)
+
+  const openHood = (id: number) => {
+    setSelected(id)
+    setHoodOpen(true)
+    // On narrow screens the panel sits below the chat: bring it into view.
+    requestAnimationFrame(() => {
+      const el = hood.current
+      if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6)
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
 
   return (
     <div className={styles.shell} data-live-demo={slug}>
@@ -172,7 +220,16 @@ export function LiveChat({
           <span className={styles.badge}>{dataNote}</span>
         </header>
 
-        <div className={styles.log} ref={scroller} aria-live="polite" aria-busy={busy}>
+        <div
+          className={styles.log}
+          ref={scroller}
+          aria-live="polite"
+          aria-busy={busy}
+          onScroll={(e) => {
+            const el = e.currentTarget
+            stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80
+          }}
+        >
           <div className={styles.agentMsg}>
             <Markdown text={greeting} />
           </div>
@@ -185,31 +242,30 @@ export function LiveChat({
                   type="button"
                   className={styles.activity}
                   onClick={() => {
-                    setSelected(t.id)
-                    setHoodOpen(true)
+                    openHood(t.id)
                   }}
                   aria-label="Show what the AI did for this answer"
                 >
                   {t.steps
-                    .filter((s): s is Extract<Step, { kind: 'tool' }> => s.kind === 'tool')
+                    .filter((s): s is ToolStep => s.kind === 'tool')
                     .map((s) => (
-                      <span
-                        key={s.id}
-                        className={styles.chip}
-                        data-state={s.done ? (s.ok ? 'ok' : 'fail') : 'run'}
-                      >
+                      <span key={s.id} className={styles.chip} data-state={stateOf(s, t)}>
                         {s.label}
                       </span>
                     ))}
                   {toolCount(t) === 0 && (
                     <span
                       className={styles.chip}
-                      data-state={t.status === 'streaming' ? 'run' : 'ok'}
+                      data-state={
+                        t.status === 'streaming' ? 'run' : t.status === 'error' ? 'stop' : 'ok'
+                      }
                     >
                       Thinking
                     </span>
                   )}
-                  <span className={styles.hoodLink}>Under the hood →</span>
+                  <span className={styles.hoodLink}>
+                    Under the hood <span aria-hidden="true">→</span>
+                  </span>
                 </button>
               )}
               {renderUi &&
@@ -224,13 +280,16 @@ export function LiveChat({
                       if (msg) void send(msg)
                     }}
                   >
-                    {renderUi(u.name, u.ui)}
+                    {renderUi(u.name, u.ui, { latest: lastUi.get(u.name) === `${t.id}:${u.id}` })}
                   </div>
                 ))}
+              {t.error === 'stopped' && !t.text && (
+                <p className={styles.stopped}>Stopped before an answer.</p>
+              )}
               {(t.text || t.status === 'streaming') && (
                 <div className={styles.agentMsg}>
                   {t.text ? (
-                    <Markdown text={t.text} />
+                    <Markdown text={dedupeText(t.text)} />
                   ) : (
                     <span className={styles.typing} aria-label="Working" />
                   )}
@@ -276,7 +335,7 @@ export function LiveChat({
               setDraft(e.target.value)
             }}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault()
                 void send(draft)
               }
@@ -312,7 +371,13 @@ export function LiveChat({
         </div>
       </section>
 
-      <aside className={styles.hood} data-open={hoodOpen} aria-label="Under the hood">
+      <aside
+        className={styles.hood}
+        data-open={hoodOpen}
+        aria-label="Under the hood"
+        ref={hood}
+        tabIndex={-1}
+      >
         <header className={styles.hoodHead}>
           <p className={styles.kicker}>Under the hood</p>
           <p className={styles.hoodSub}>
@@ -324,7 +389,7 @@ export function LiveChat({
         {!hoodTurn && <p className={styles.empty}>Ask a question to watch the agent work.</p>}
         {hoodTurn && (
           <ol className={styles.steps}>
-            {hoodTurn.steps.map((s, i) => (
+            {hoodSteps.map((s, i) => (
               <li key={i} className={styles.step} data-kind={s.kind}>
                 {s.kind === 'thinking' && (
                   <>
@@ -345,28 +410,28 @@ export function LiveChat({
                 {s.kind === 'tool' && (
                   <>
                     <p className={styles.stepTitle}>
-                      <span
-                        className={styles.dot}
-                        data-state={s.done ? (s.ok ? 'ok' : 'fail') : 'run'}
-                      />
+                      <span className={styles.dot} data-state={stateOf(s, hoodTurn)} />
                       {s.label}
-                      {s.done && <span className={styles.ms}>{s.ms} ms</span>}
+                      {s.done && <span className={styles.ms}>{duration(s.ms)}</span>}
                     </p>
                     <p className={styles.toolName}>
-                      tool: <code>{s.name}</code>
+                      Tool <code>{s.name}</code>
+                      {stateOf(s, hoodTurn) === 'stop' && ' · stopped'}
                     </p>
-                    <details>
-                      <summary>Input</summary>
-                      <pre>{pretty(s.args)}</pre>
-                    </details>
-                    {s.done && (
+                    <div className={styles.io}>
                       <details>
-                        <summary>Output</summary>
-                        <pre>{pretty(s.result)}</pre>
+                        <summary>What it sent</summary>
+                        <pre>{pretty(s.args)}</pre>
                       </details>
-                    )}
+                      {s.done && (
+                        <details>
+                          <summary>What came back</summary>
+                          <pre>{pretty(s.result)}</pre>
+                        </details>
+                      )}
+                    </div>
                     {s.citations.length > 0 && (
-                      <ul className={styles.cites}>
+                      <ul className={styles.cites} aria-label="Sources">
                         {s.citations.map((c) => (
                           <li key={c.id}>
                             <span className={styles.citeId}>{c.id}</span> {c.title}
@@ -379,13 +444,27 @@ export function LiveChat({
                 )}
                 {s.kind === 'usage' && (
                   <p className={styles.usage}>
-                    Model call · {(s.ms / 1000).toFixed(1)} s · {s.inputTokens.toLocaleString()}{' '}
-                    tokens in · {s.outputTokens.toLocaleString()} out
+                    <span>Model call</span>
+                    <span>
+                      {(s.ms / 1000).toFixed(1)} s · {compact(s.inputTokens)} tokens read ·{' '}
+                      {compact(s.outputTokens)} written
+                    </span>
                   </p>
                 )}
               </li>
             ))}
-            {hoodTurn.status === 'streaming' && <li className={styles.step}>Working…</li>}
+            {hoodTurn.status === 'streaming' && (
+              <li className={styles.step} data-kind="working">
+                <span className={styles.typing} aria-hidden="true" /> Working…
+              </li>
+            )}
+            {hoodTurn.status !== 'streaming' && hoodSteps.length === 0 && (
+              <li className={styles.empty}>
+                {hoodTurn.error === 'stopped'
+                  ? 'Stopped before the agent did anything.'
+                  : 'No tools were needed for this answer.'}
+              </li>
+            )}
           </ol>
         )}
       </aside>

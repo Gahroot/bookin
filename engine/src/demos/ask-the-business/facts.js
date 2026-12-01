@@ -207,24 +207,26 @@ export function rankRisks(at, role, limit = 10) {
 }
 
 // ---------------------------------------------------------------------------------------------
-export function listLeases({ property, withinDays }, at, role) {
+export function listLeases({ property, withinDays, tenant = null }, at, role) {
   if (!role.labels.includes('leasing')) return { status: 'permission_restricted', reason: RESTRICTED_REASON(role, 'leasing'), rows: [], unavailable: [], citations: [] };
   const end = addDays(at.valid, withinDays);
   const rows = [];
   const unavailable = [];
   const citations = [];
-  for (const l of LEASES.filter((x) => !property || x.property === property)) {
+  const who = tenant ? String(tenant).trim().toLowerCase() : '';
+  for (const l of LEASES.filter((x) => (!property || x.property === property) && (!who || x.tenant.toLowerCase().includes(who)))) {
     const exp = project(l.id, 'lease_expiry', at, role);
     const rent = project(l.id, 'lease_rent', at, role);
     const base = { lease_id: l.id, property: propName(l.property), tenant: l.tenant, suite: l.suite, sqft: l.sqft };
     if (exp.status === 'unavailable' || exp.status === 'no_evidence') { unavailable.push({ ...base, expiry_status: exp.status, reason: exp.reason }); continue; }
-    if (exp.value < at.valid || exp.value > end) continue;
+    if (!who && (exp.value < at.valid || exp.value > end)) continue;
     rows.push({ ...base, expiry: exp.value, expiry_display: exp.display, expiry_status: exp.status, fact_id: exp.fact_id,
-      monthly_rent: usable(rent) ? rent.display : null, days_left: Math.round(days(at.valid, exp.value)) });
+      monthly_rent: usable(rent) ? rent.display : null, days_left: Math.round(days(at.valid, exp.value)),
+      ...(exp.conflicts ? { conflicts: exp.conflicts.map(({ value, source }) => ({ value, source })), policy: exp.policy } : {}) });
     citations.push(...exp.citations.slice(0, 1));
   }
   rows.sort((a, b) => a.expiry.localeCompare(b.expiry));
-  return { status: 'verified', window: `${fmtDate(at.valid)} to ${fmtDate(end)}`, rows, unavailable, citations: dedupe(citations) };
+  return { status: 'verified', window: who ? `Leases matching “${tenant}”` : `${fmtDate(at.valid)} to ${fmtDate(end)}`, rows, unavailable, citations: dedupe(citations) };
 }
 
 // ---------------------------------------------------------------------------------------------
