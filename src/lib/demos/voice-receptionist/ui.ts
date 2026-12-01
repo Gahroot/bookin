@@ -182,6 +182,7 @@ export interface Line {
 }
 
 export type TranscriptEvent =
+  | { type: 'caller_slot'; key: string }
   | { type: 'caller'; key: string; text: string }
   | { type: 'ava_delta'; key: string; delta: string }
   | { type: 'ava_done'; key: string; text: string }
@@ -189,9 +190,15 @@ export type TranscriptEvent =
 /** Pure reducer for the two-sided live transcript. */
 export function reduceTranscript(lines: readonly Line[], ev: TranscriptEvent): Line[] {
   const i = lines.findIndex((l) => l.key === ev.key)
+  if (ev.type === 'caller_slot') {
+    // The caller stopped speaking: hold their place now, because the speech-to-text
+    // usually finishes after Ava has already started answering.
+    if (i >= 0) return [...lines]
+    return [...lines, { key: ev.key, who: 'caller', text: '', final: false }]
+  }
   if (ev.type === 'caller') {
     const text = ev.text.trim()
-    if (!text) return [...lines]
+    if (!text) return lines.filter((l) => l.key !== ev.key)
     const line: Line = { key: ev.key, who: 'caller', text, final: true }
     return i >= 0 ? lines.map((l, j) => (j === i ? line : l)) : [...lines, line]
   }
@@ -212,6 +219,8 @@ export function transcriptEvent(msg: unknown): TranscriptEvent | null {
   const key = s(msg.item_id) || s(msg.response_id)
   if (!key) return null
   switch (msg.type) {
+    case 'input_audio_buffer.committed':
+      return { type: 'caller_slot', key }
     case 'conversation.item.input_audio_transcription.completed':
       return { type: 'caller', key, text: s(msg.transcript) }
     case 'response.output_audio_transcript.delta':

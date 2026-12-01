@@ -4,7 +4,7 @@ import { ArticleCard } from '@/components/cards'
 import { JsonLd } from '@/components/JsonLd'
 import { BookLink } from '@/components/links'
 import { getArticles, getProjects } from '@/lib/content'
-import { BUILT, LIVE_DEMOS } from '@/lib/showcase'
+import { BUILT, FREE_TOOLS, LIVE_DEMOS } from '@/lib/showcase'
 import { PERSON_ID, graph } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
 import {
@@ -282,6 +282,21 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        <div className={styles.freeTools}>
+          <p className={styles.wallKind}>Free tools from my products, open to anyone</p>
+          <ul>
+            {FREE_TOOLS.map((t) => (
+              <li key={t.href}>
+                <a href={t.href}>
+                  <strong>
+                    {t.name} <Arrow external />
+                  </strong>
+                  <span>{t.what}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className={styles.section} id="how" aria-labelledby="how-title">

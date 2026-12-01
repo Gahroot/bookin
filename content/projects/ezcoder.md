@@ -1,23 +1,23 @@
 ---
 slug: ezcoder
 title: EZ Coder
-client: Personal project
+client: Co-built with Ken Kai
 status: live
 started: 2026-03-04
-updated: 2026-10-25
-summary: EZ Coder is the AI coding agent Nolan builds and ships with. It takes work by text or voice note, and a second agent reviews every finished job before it counts as done.
-problem: Most coding agents need someone watching every step, approving and correcting. That makes the person the bottleneck and stops work the moment they step away.
-role: Designed and builds the product, including the desktop app for macOS and Windows, CLI, phone control through Telegram and the autopilot review loop.
+updated: 2026-11-30
+summary: EZ Coder is an AI coding agent co-built with Ken Kai, whose open-source agent framework it is based on. Nolan built Fleet, background test runs and the desktop app's goal workflows.
+problem: Coding agents tie up the one machine you're working on, and their work isn't trusted until someone runs the tests. Long jobs stall whenever the person watching steps away.
+role: Co-builder with Ken Kai, who wrote most of the agent framework. Nolan built Fleet (running builds, tests and agents on your other machines), background test runs on local or GitHub Actions workers, the desktop app's interface and Goals, and the rebrand and release pipeline.
 capabilities: [ai-agents, automation, internal-tools]
 stack: [TypeScript, Tauri, Node.js]
 links:
   - label: Source code
     url: https://github.com/Gahroot/ezcoder
 outcomes:
-  - text: A second agent reviews every finished job and sends it back with what is wrong until it passes.
-    evidence: [E1]
-  - text: Work can be sent from a phone through Telegram, including voice notes transcribed on the user's own machine.
-    evidence: [E1, E2]
+  - text: Fleet runs builds, renders, deploys, services and agents on the user's other machines.
+    evidence: [E2]
+  - text: Tests run in the background on local or GitHub Actions workers while the agent keeps working.
+    evidence: [E3]
 evidence:
   - id: E1
     kind: github-repo
@@ -28,11 +28,18 @@ evidence:
     url: https://github.com/Gahroot/ezcoder/blob/ed46ffbd/README.md
   - id: E2
     kind: github-commit
-    title: Add Telegram remote control
-    date: 2026-03-14
+    title: 'Fleet: run builds, renders, deploys, services and agents on your other machines'
+    date: 2026-11-24
     public: true
-    ref: Gahroot/ezcoder@997e5ca0
-    url: https://github.com/Gahroot/ezcoder/commit/997e5ca0
+    ref: Gahroot/ezcoder@f47e363d
+    url: https://github.com/Gahroot/ezcoder/commit/f47e363d
+  - id: E3
+    kind: github-commit
+    title: 'Add async validation: background test jobs on local or GitHub Actions workers'
+    date: 2026-11-23
+    public: true
+    ref: Gahroot/ezcoder@98bbf147
+    url: https://github.com/Gahroot/ezcoder/commit/98bbf147
 featured: false
 order: 6
 ---

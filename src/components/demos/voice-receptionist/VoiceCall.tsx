@@ -375,7 +375,7 @@ export function VoiceCall() {
             {lines.map((l) => (
               <li key={l.key} className={styles.line} data-who={l.who}>
                 <span className={styles.who}>{l.who === 'ava' ? 'Ava' : 'You'}</span>
-                {l.text}
+                {l.text || <span aria-label="Transcribing">…</span>}
               </li>
             ))}
           </ol>

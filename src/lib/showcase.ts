@@ -87,7 +87,7 @@ export const BUILT: readonly Built[] = [
     what: 'Fund accounting, investor reporting and an AI assistant for fund managers and their investors.',
     links: [
       { label: 'Case study', href: '/work/easefolio' },
-      { label: 'easefolio.com', href: 'https://easefolio.com' },
+      { label: 'Free LPA Reader', href: 'https://easefolio.com/lpa' },
     ],
   },
   {
@@ -110,6 +110,20 @@ export const BUILT: readonly Built[] = [
     sector: 'Lending',
     what: 'Broker emails become structured deals, policy checks, deterministic underwriting and cited credit memos.',
     links: [{ label: 'Live demo', href: '/demos/credit-desk' }],
+  },
+  {
+    name: 'Fingertips',
+    kind: 'Client system',
+    sector: 'Real estate fund',
+    what: 'Pulls a fund’s Monday.com, Yardi and SharePoint data into one database every night, so AI can answer from it and flag where sources disagree.',
+    links: [{ label: 'Case study', href: '/work/triten-os' }],
+  },
+  {
+    name: 'Loan lifecycle demo',
+    kind: 'Client system',
+    sector: 'Commercial lending',
+    what: 'A working demo for a commercial real estate lender that takes a loan from application through approval, closing and servicing.',
+    links: [],
   },
   {
     name: 'Back2SleepNow',
@@ -147,7 +161,7 @@ export const BUILT: readonly Built[] = [
     sector: 'Local business · Ads',
     what: 'An AI marketing team for local service businesses: it makes Meta lead ads from your website, runs them inside your budget and reports in plain words.',
     links: [
-      { label: 'komendly.com', href: 'https://www.komendly.com' },
+      { label: 'Free ad maker', href: 'https://www.komendly.com/tools/ad-maker' },
       { label: 'Code', href: `${GH}/Komendly` },
     ],
   },
@@ -182,4 +196,55 @@ export const BUILT: readonly Built[] = [
     what: 'Plans each video from real work, interviews me on camera, edits the long video and Shorts, and writes titles and descriptions.',
     links: [{ label: 'Code', href: `${GH}/creative-director` }],
   },
+  {
+    name: 'Intellygents',
+    kind: 'My product',
+    sector: 'Commercial real estate',
+    what: 'A 90-day setup for real estate investment firms: connect Yardi, SharePoint and the rest, then ask portfolio questions and get cited answers.',
+    links: [],
+  },
+  {
+    name: 'script-gen',
+    kind: 'My product',
+    sector: 'Ad copywriting',
+    what: 'Turns one business’s intake form into a batch of video ad scripts by mixing hooks, middles and calls to action.',
+    links: [],
+  },
+  {
+    name: 'YouTube research',
+    kind: 'My product',
+    sector: 'Content strategy',
+    what: 'Compares my channel with competitors’ to decide which topics and titles to make next.',
+    links: [],
+  },
+  {
+    name: 'New Horizons',
+    kind: 'My product',
+    sector: 'AI research tools',
+    what: 'Runs on your own machine: proposes ideas, tests them in a locked-down sandbox and remembers what worked, on a ChatGPT or Claude plan.',
+    links: [{ label: 'Code', href: `${GH}/new-horizons` }],
+  },
+  {
+    name: 'EZ Coder · EZ Motion',
+    kind: 'My product',
+    sector: 'Coding agent · co-built',
+    what: 'An AI coding agent co-built with Ken Kai, with a video mode (EZ Motion) that makes short animated ads. I built Fleet, background test runs and the desktop app’s Goals.',
+    links: [
+      { label: 'Project', href: '/work/ezcoder' },
+      { label: 'Code', href: `${GH}/ezcoder` },
+    ],
+  },
 ]
+
+export const FREE_TOOLS = [
+  {
+    name: 'Komendly ad maker',
+    what: 'Paste your website and get your brand colors and three ad drafts, no sign-up.',
+    href: 'https://www.komendly.com/tools/ad-maker',
+  },
+  {
+    name: 'Easefolio LPA Reader',
+    what: 'Upload a fund’s LPA and get fees, carry and hurdle terms with page citations.',
+    href: 'https://easefolio.com/lpa',
+  },
+] as const

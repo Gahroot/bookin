@@ -104,3 +104,33 @@ it('formats the call clock', () => {
   expect(clock(299.4)).toBe('4:59')
   expect(clock(-3)).toBe('0:00')
 })
+
+describe('transcript order', () => {
+  it('keeps the caller line before Ava’s reply even when transcription arrives late', () => {
+    const msgs = [
+      { type: 'input_audio_buffer.committed', item_id: 'u1' },
+      { type: 'response.output_audio_transcript.delta', item_id: 'a1', delta: 'Got it.' },
+      {
+        type: 'conversation.item.input_audio_transcription.completed',
+        item_id: 'u1',
+        transcript: 'I want to sell.',
+      },
+      { type: 'response.output_audio_transcript.done', item_id: 'a1', transcript: 'Got it.' },
+      { type: 'input_audio_buffer.committed', item_id: 'u2' },
+      {
+        type: 'conversation.item.input_audio_transcription.completed',
+        item_id: 'u2',
+        transcript: ' ',
+      },
+    ]
+    let lines: Line[] = []
+    for (const m of msgs) {
+      const ev = transcriptEvent(m)
+      if (ev) lines = reduceTranscript(lines, ev)
+    }
+    expect(lines.map((l) => `${l.who}:${l.text}`)).toEqual([
+      'caller:I want to sell.',
+      'ava:Got it.',
+    ])
+  })
+})
