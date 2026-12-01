@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 
-/* Tokens ported from the triten-os "glass and light" system: a cool canvas (light) or deep navy
-   (dark) under an ambient glow, solid content surfaces, and see-through chrome. Each colour is a
-   light-dark() pair resolved by the root color-scheme; data-theme pins one. */
+/* Midnight indigo and periwinkle palette. Each token is a light-dark() pair; the theme control can pin a mode. */
 
 @theme inline {
   --font-sans: var(--font-instrument), 'Avenir Next', system-ui, sans-serif;
@@ -29,22 +27,22 @@
 }
 
 :root {
-  color-scheme: light dark;
-  --brand-blue: #2d6c95;
-  --brand-blue-deep: #25597c;
-  --brand-ink: #25353d;
-  --canvas: light-dark(#f3f6f9, #0b1117);
-  --surface: light-dark(#ffffff, #121b22);
-  --surface-muted: light-dark(#e9eef2, #1a252e);
-  --ink: light-dark(var(--brand-ink), #e6edf1);
-  --ink-muted: light-dark(#56636c, #9badb8);
-  --line: light-dark(rgb(29 43 51 / 0.11), rgb(255 255 255 / 0.09));
-  --line-strong: light-dark(rgb(29 43 51 / 0.3), rgb(255 255 255 / 0.24));
-  --control-line: light-dark(#7d878e, #6b7a85);
-  --action: light-dark(var(--brand-blue), #7cb8e4);
-  --action-hover: light-dark(var(--brand-blue-deep), #9ccbee);
-  --action-ink: light-dark(#ffffff, #06141d);
-  --focus: light-dark(#0b62d6, #66adff);
+  color-scheme: dark;
+  --brand-indigo: #3f4abd;
+  --brand-indigo-deep: #30388f;
+  --brand-ink: #20233c;
+  --canvas: light-dark(#f4f5ff, #0c1021);
+  --surface: light-dark(#fdfdff, #161b31);
+  --surface-muted: light-dark(#e9edff, #202845);
+  --ink: light-dark(var(--brand-ink), #f0f2ff);
+  --ink-muted: light-dark(#4c526f, #b9c1de);
+  --line: light-dark(rgb(39 46 85 / 0.11), rgb(255 255 255 / 0.09));
+  --line-strong: light-dark(rgb(39 46 85 / 0.3), rgb(255 255 255 / 0.24));
+  --control-line: light-dark(#6f7693, #7984ad);
+  --action: light-dark(var(--brand-indigo), #adb7ff);
+  --action-hover: light-dark(var(--brand-indigo-deep), #c4ccff);
+  --action-ink: light-dark(#ffffff, #141b3f);
+  --focus: light-dark(#3f4abd, #c3ceff);
   --attention: light-dark(#a55d00, #f0a54a);
   --danger: light-dark(#b42318, #f2877b);
   --status-success: light-dark(#1f6b4f, #4cc38a);
@@ -52,29 +50,29 @@
   --radius-panel: 0.875rem;
   --radius-region: 1.25rem;
   --radius-card: 1.5rem;
-  --glass: light-dark(rgb(255 255 255 / 0.58), rgb(20 30 38 / 0.56));
-  --glass-strong: light-dark(rgb(255 255 255 / 0.88), rgb(18 27 34 / 0.9));
+  --glass: light-dark(rgb(247 248 255 / 0.78), rgb(16 20 43 / 0.76));
+  --glass-strong: light-dark(rgb(250 250 255 / 0.97), rgb(23 28 53 / 0.97));
   --glass-control: light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.06));
-  --glass-hover: light-dark(rgb(29 43 51 / 0.06), rgb(255 255 255 / 0.07));
+  --glass-hover: light-dark(rgb(39 46 85 / 0.06), rgb(255 255 255 / 0.07));
   --glass-selected: light-dark(rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.1));
   --glass-blur: blur(22px) saturate(160%);
   --glass-rim:
     inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.09)),
     inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.05)),
-    0 0 0 1px light-dark(rgb(16 32 44 / 0.07), rgb(0 0 0 / 0.4)),
-    0 12px 32px -16px light-dark(rgb(16 32 44 / 0.22), rgb(0 0 0 / 0.65));
+    0 0 0 1px light-dark(rgb(32 42 80 / 0.07), rgb(0 0 0 / 0.4)),
+    0 12px 32px -16px light-dark(rgb(32 42 80 / 0.22), rgb(0 0 0 / 0.65));
   --glass-rim-small:
     inset 0 1px 0 light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.1)),
-    0 0 0 1px light-dark(rgb(16 32 44 / 0.08), rgb(255 255 255 / 0.07)),
-    0 2px 6px -2px light-dark(rgb(16 32 44 / 0.16), rgb(0 0 0 / 0.5));
+    0 0 0 1px light-dark(rgb(32 42 80 / 0.08), rgb(255 255 255 / 0.07)),
+    0 2px 6px -2px light-dark(rgb(32 42 80 / 0.16), rgb(0 0 0 / 0.5));
   --card-shadow:
-    0 0 0 1px light-dark(rgb(16 32 44 / 0.07), rgb(255 255 255 / 0.07)),
-    0 1px 2px light-dark(rgb(16 32 44 / 0.04), rgb(0 0 0 / 0.3)),
-    0 10px 28px -18px light-dark(rgb(16 32 44 / 0.24), rgb(0 0 0 / 0.6));
-  --glow-a: light-dark(rgb(45 108 149 / 0.2), rgb(54 128 186 / 0.34));
-  --glow-b: light-dark(rgb(92 170 196 / 0.16), rgb(45 108 149 / 0.24));
-  --glow-c: light-dark(rgb(249 198 18 / 0.07), rgb(249 198 18 / 0.05));
-  --rail: min(100% - 2.5rem, 72rem);
+    0 0 0 1px light-dark(rgb(32 42 80 / 0.07), rgb(255 255 255 / 0.07)),
+    0 1px 2px light-dark(rgb(32 42 80 / 0.04), rgb(0 0 0 / 0.3)),
+    0 10px 28px -18px light-dark(rgb(32 42 80 / 0.24), rgb(0 0 0 / 0.6));
+  --glow-a: light-dark(rgb(133 145 255 / 0.27), rgb(125 123 255 / 0.39));
+  --glow-b: light-dark(rgb(92 143 240 / 0.16), rgb(48 83 202 / 0.52));
+  --glow-c: light-dark(rgb(129 124 229 / 0.16), rgb(89 82 177 / 0.2));
+  --rail: min(100% - 2.5rem, 75rem);
   --duration-fast: 100ms;
   --duration-standard: 170ms;
   --ease-productive: cubic-bezier(0.2, 0, 0.38, 0.9);
@@ -184,19 +182,20 @@ p {
   box-shadow: var(--card-shadow);
 }
 
-/* The ambient glow: brand blue from the top right, a cooler wash bottom left, a whisper of gold. */
+/* A softly lit canvas at the top; the body drops to a calm surface as you read. */
 .atmosphere {
   position: relative;
   isolation: isolate;
 }
 .atmosphere::before {
-  position: fixed;
+  position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 0 auto;
+  height: min(100vh, 58rem);
   background:
-    radial-gradient(62% 52% at 92% -8%, var(--glow-a), transparent 72%),
-    radial-gradient(50% 48% at -6% 106%, var(--glow-b), transparent 74%),
-    radial-gradient(34% 30% at 100% 100%, var(--glow-c), transparent 80%);
+    radial-gradient(55% 78% at 93% 4%, var(--glow-a), transparent 72%),
+    radial-gradient(61% 78% at 92% 43%, var(--glow-b), transparent 72%),
+    radial-gradient(43% 55% at 0% 20%, var(--glow-c), transparent 74%);
   content: '';
   pointer-events: none;
 }
@@ -260,15 +259,8 @@ p {
 :root[data-theme='dark'] .theme-light-only {
   display: none;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .theme-dark-only {
-    display: none;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-light-only {
-    display: none;
-  }
+:root:not([data-theme]) .theme-light-only {
+  display: none;
 }
 
 /* Long-form article body */

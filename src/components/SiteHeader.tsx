@@ -1,13 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { BookLink } from './links'
+import { GITHUB_URL, OWNER_ICON } from '@/lib/site'
+import { MobileMenu } from './MobileMenu'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
-  { href: '/work', label: 'Work' },
+  { href: '/#how', label: 'How I work' },
+  { href: '/work', label: 'Projects' },
+  { href: '/#teaching', label: 'Workshops' },
   { href: '/writing', label: 'Writing' },
-  { href: '/demos/portfolio-risk', label: 'Demo' },
-  { href: '/about', label: 'About' },
 ] as const
 
 export function SiteHeader() {
@@ -18,8 +19,15 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2.5 rounded-full font-semibold tracking-tight text-ink no-underline"
         >
-          <Image src="/ng.png" alt="" width={32} height={32} className="rounded-full" priority />
-          <span className="whitespace-nowrap max-[420px]:sr-only">Nolan Grout</span>
+          <Image
+            src={OWNER_ICON}
+            alt=""
+            width={36}
+            height={36}
+            className="rounded-full ring-1 ring-line-strong"
+            unoptimized
+          />
+          <span className="whitespace-nowrap">Nolan Grout</span>
         </Link>
         <nav aria-label="Primary" className="ml-auto hidden md:block">
           <ul className="flex items-center gap-1">
@@ -37,8 +45,10 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-2">
           <ThemeToggle />
-          <BookLink source="header" className="btn btn-primary hidden sm:inline-flex" />
-          <details className="relative md:hidden">
+          <a href={GITHUB_URL} className="btn btn-primary max-sm:hidden!">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <MobileMenu>
             <summary
               className="glass-control inline-flex size-11 items-center justify-center rounded-full"
               aria-label="Menu"
@@ -70,11 +80,13 @@ export function SiteHeader() {
                   </li>
                 ))}
                 <li className="mt-1">
-                  <BookLink source="mobile-menu" className="btn btn-primary w-full" />
+                  <a href={GITHUB_URL} className="btn btn-primary w-full">
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
                 </li>
               </ul>
             </nav>
-          </details>
+          </MobileMenu>
         </div>
       </div>
     </header>

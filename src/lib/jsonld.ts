@@ -2,6 +2,7 @@ import type { Article, Project } from './content'
 import {
   CLIENTS,
   OWNER_EMAIL,
+  OWNER_HEADSHOT,
   SAME_AS,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -18,7 +19,7 @@ export function personLd(): Record<string, unknown> {
     '@id': PERSON_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    image: absoluteUrl('/ng.png'),
+    image: absoluteUrl(OWNER_HEADSHOT),
     email: `mailto:${OWNER_EMAIL}`,
     jobTitle: 'Builder of AI business systems and AI agents',
     description: SITE_DESCRIPTION,

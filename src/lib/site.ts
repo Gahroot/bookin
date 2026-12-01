@@ -1,13 +1,17 @@
 export const SITE_URL = 'https://nolangrout.com'
 export const SITE_NAME = 'Nolan Grout'
-export const SITE_TITLE = 'Nolan Grout: AI business systems and AI agents for enterprises'
+export const SITE_TITLE = 'Nolan Grout | Practical AI for small businesses'
 export const SITE_DESCRIPTION =
-  'Nolan Grout builds AI-powered business systems and AI agents for real estate funds, operators and enterprise teams: governed data, agents executives can query, and automation that holds up.'
+  'Nolan Grout builds practical AI tools with business owners and teaches their teams to use them. Explore real projects, public GitHub code, demos and workshop experience.'
 export const OWNER_EMAIL = 'SOLD@NolanGrout.com'
 export const CAL_URL = 'https://cal.com/nolan-grout-nolan-grout-real-estate-y2trgn/30min'
 export const PRESTYJ_URL = 'https://prestyj.com'
 
-export const SAME_AS = ['https://github.com/Gahroot', 'https://prestyj.com'] as const
+export const GITHUB_URL = 'https://github.com/Gahroot'
+export const OWNER_HEADSHOT = '/brand/nolan-headshot.webp'
+export const OWNER_ICON = '/brand/nolan-headshot-icon.png'
+
+export const SAME_AS = [GITHUB_URL, PRESTYJ_URL] as const
 
 export interface Client {
   name: string

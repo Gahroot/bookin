@@ -6,12 +6,12 @@ import { PrestyjLink } from '@/components/links'
 import { getProjects } from '@/lib/content'
 import { PERSON_ID, breadcrumbLd, graph } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
-import { CLIENTS, absoluteUrl } from '@/lib/site'
+import { CLIENTS, OWNER_HEADSHOT, absoluteUrl } from '@/lib/site'
 
 export const metadata = pageMetadata({
   title: 'About Nolan Grout',
   description:
-    'Nolan Grout builds AI-powered business systems and AI agents for real estate funds, operators and enterprise teams. Background, approach and clients.',
+    'Nolan Grout builds practical AI tools with business owners and teaches their teams to use them. See his approach, workshop experience and clients.',
   path: '/about',
   ogKey: 'page/about',
   type: 'profile',
@@ -25,16 +25,16 @@ export default function AboutPage() {
         <header>
           <p className="eyebrow">About</p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.08] sm:text-5xl">
-            I build AI systems that hold up in front of executives.
+            I build AI tools, then teach teams how to use them.
           </h1>
           <p className="mt-5 text-lg text-ink-muted sm:text-xl">
-            I’m Nolan Grout. I design and build AI-powered business systems and AI agents for real
-            estate funds, operators and enterprise teams, from the governed data layer up to the
-            agent your COO talks to.
+            I’m Nolan Grout. I work with business owners and operators, from small brands to real
+            estate funds. I start with one task people already do and build a tool around their
+            work.
           </p>
         </header>
         <Image
-          src="/ng.png"
+          src={OWNER_HEADSHOT}
           alt="Nolan Grout"
           width={224}
           height={224}
@@ -46,13 +46,30 @@ export default function AboutPage() {
       <div className="rail mt-14 max-w-3xl space-y-10 text-lg">
         <section aria-labelledby="believe">
           <h2 id="believe" className="text-2xl font-semibold">
-            What I believe about enterprise AI
+            What makes AI useful
           </h2>
           <p className="mt-3">
             AI is only as useful as the data it can trust. Most failed AI projects skip the boring
             part: a governed model of the business with permissions, lineage and evidence on every
             fact. I build that first, then put agents and ChatGPT or Claude connections on top, read
             only by default, citing their sources.
+          </p>
+        </section>
+        <section aria-labelledby="teaching">
+          <h2 id="teaching" className="text-2xl font-semibold">
+            Teaching small-business operators
+          </h2>
+          <p className="mt-3">
+            On September 15, 2026, I led a private AI workshop for dozens of small-business
+            operators through the U.S. Chamber of Commerce Small Business Council. I made the
+            presentation, led the session, and took their questions.{' '}
+            <Link
+              className="text-action underline"
+              href="/writing/us-chamber-small-business-ai-workshop"
+            >
+              Read my account of the session
+            </Link>
+            .
           </p>
         </section>
         <section aria-labelledby="work-with">

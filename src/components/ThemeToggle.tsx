@@ -8,8 +8,7 @@ export const themeScript = `try{var t=localStorage.getItem('${THEME_KEY}');if(t=
 export function ThemeToggle() {
   function toggle() {
     const root = document.documentElement
-    const current =
-      root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    const current = root.dataset.theme ?? 'dark'
     const next = current === 'dark' ? 'light' : 'dark'
     root.dataset.theme = next
     try {

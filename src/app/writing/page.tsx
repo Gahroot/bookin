@@ -8,9 +8,9 @@ import { breadcrumbLd, graph } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'Writing: case studies and field notes on enterprise AI',
+  title: 'Writing: case studies and field notes on practical AI',
   description:
-    'Evidence-backed case studies, articles and field notes on AI agents, MCP servers and governed data for real estate and enterprise operators.',
+    'Case studies and practical guides on using AI at work, from a small business’s first workflow to source-backed tools for real estate.',
   path: '/writing',
   ogKey: 'page/writing',
 })
@@ -25,7 +25,7 @@ export default function WritingPage() {
       <PageHeader
         eyebrow="Writing"
         title="Case studies and field notes"
-        intro="What changed for the business, and the evidence behind it. Written for executives deciding where AI is worth it."
+        intro="What I built, what changed, and what to try in your own business."
       />
       <div className="rail mt-12">
         {articles.length === 0 ? (

@@ -1,14 +1,14 @@
 import { ImageResponse } from 'next/og'
 import { ARTICLE_TYPE_LABEL, getArticles, getProjects } from '@/lib/content'
-import { SITE_DESCRIPTION } from '@/lib/site'
+import { SITE_NAME } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
 const PAGES: Record<string, { eyebrow: string; title: string }> = {
-  home: { eyebrow: 'nolangrout.com', title: 'AI business systems and AI agents for enterprises' },
+  home: { eyebrow: 'nolangrout.com', title: 'Practical AI for the way your business works' },
   work: { eyebrow: 'Work', title: 'Systems in production for real estate funds and operators' },
   writing: { eyebrow: 'Writing', title: 'Case studies and field notes on enterprise AI' },
-  about: { eyebrow: 'About', title: 'Nolan Grout builds AI systems executives can trust' },
+  about: { eyebrow: 'About', title: 'Nolan Grout builds AI tools and teaches teams to use them' },
   book: { eyebrow: 'Book a call', title: 'Scope your AI system in 30 minutes' },
   demo: { eyebrow: 'Interactive demo', title: 'Rank my top 20 riskiest assets' },
   privacy: { eyebrow: 'Privacy', title: 'Cookieless analytics and lead handling' },
@@ -49,8 +49,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ key: string[] 
         display: 'flex',
         padding: 64,
         background:
-          'radial-gradient(70% 70% at 95% 0%, rgba(54,128,186,0.55), transparent 70%), radial-gradient(60% 60% at 0% 100%, rgba(45,108,149,0.4), transparent 70%), #0b1117',
-        color: '#e6edf1',
+          'radial-gradient(70% 70% at 95% 0%, rgba(125,123,255,0.47), transparent 70%), radial-gradient(60% 60% at 0% 100%, rgba(48,83,202,0.44), transparent 70%), #0c1021',
+        color: '#f0f2ff',
         fontFamily: 'sans-serif',
       }}
     >
@@ -62,13 +62,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ key: string[] 
           justifyContent: 'space-between',
           padding: 56,
           borderRadius: 40,
-          background: 'rgba(20,30,38,0.62)',
+          background: 'rgba(19,26,53,0.72)',
           border: '1px solid rgba(255,255,255,0.12)',
           boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)',
         }}
       >
         <div
-          style={{ fontSize: 28, color: '#7cb8e4', textTransform: 'uppercase', letterSpacing: 3 }}
+          style={{ fontSize: 28, color: '#adb7ff', textTransform: 'uppercase', letterSpacing: 3 }}
         >
           {page.eyebrow}
         </div>
@@ -87,11 +87,11 @@ export async function GET(_req: Request, ctx: { params: Promise<{ key: string[] 
             display: 'flex',
             justifyContent: 'space-between',
             fontSize: 26,
-            color: '#9badb8',
+            color: '#b9c1de',
           }}
         >
-          <span>Nolan Grout</span>
-          <span>{SITE_DESCRIPTION.length > 0 ? 'nolangrout.com' : ''}</span>
+          <span>{SITE_NAME}</span>
+          <span>nolangrout.com</span>
         </div>
       </div>
     </div>,

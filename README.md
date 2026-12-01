@@ -1,6 +1,6 @@
 # nolangrout.com
 
-Personal authority site for Nolan Grout: AI business systems and AI agents for enterprises.
+Portfolio for Nolan Grout: practical AI tools, case studies and hands-on workshops for business owners and their teams.
 Next.js 16 App Router, fully statically generated, deployed on Vercel from `master`.
 
 ## Quick start
@@ -51,7 +51,4 @@ src/test/           Vitest setup and content fixtures
 
 ## Design
 
-Glass system ported from triten-os (`src/app/globals.css`): `light-dark()` tokens, ambient glow
-behind the page, glass for floating chrome (header, CTAs, answer box), solid `surface-card` for
-content. Light/dark follows the system; the header toggle saves a choice in localStorage `ng_theme`.
-Respects reduced motion, reduced transparency and forced colours.
+Midnight indigo and periwinkle palette (`src/app/globals.css`) with a dedicated portfolio layout (`src/app/portfolio.module.css`). The dark theme is the default; the header toggle saves a choice in localStorage `ng_theme`. The site respects reduced motion, reduced transparency and forced colours.

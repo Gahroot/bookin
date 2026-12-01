@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { themeScript } from '@/components/ThemeToggle'
 import { graph, personLd, websiteLd } from '@/lib/jsonld'
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
+import { OWNER_ICON, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const instrument = Instrument_Sans({
@@ -23,7 +23,10 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
-  icons: { icon: '/ng.png', apple: '/ng.png' },
+  icons: {
+    icon: { url: OWNER_ICON, type: 'image/png', sizes: '48x48' },
+    apple: OWNER_ICON,
+  },
   alternates: {
     canonical: SITE_URL,
     types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Nolan Grout: Writing' }] },
@@ -32,10 +35,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f3f6f9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b1117' },
-  ],
+  themeColor: [{ color: '#0c1021' }],
   width: 'device-width',
   initialScale: 1,
 }

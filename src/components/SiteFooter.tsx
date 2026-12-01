@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { OWNER_EMAIL } from '@/lib/site'
+import { GITHUB_URL, OWNER_EMAIL } from '@/lib/site'
 import { PrestyjLink } from './links'
 
 export function SiteFooter() {
@@ -10,7 +10,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <p className="font-semibold">Nolan Grout</p>
             <p className="mt-2 text-sm text-ink-muted">
-              AI business systems and AI agents for enterprise teams.
+              AI tools and hands-on workshops for business owners and their teams.
             </p>
             <p className="mt-3 text-sm">
               <a href={`mailto:${OWNER_EMAIL}`} className="text-action">
@@ -28,6 +28,12 @@ export function SiteFooter() {
             <Link href="/demos/portfolio-risk" className="text-ink-muted hover:text-ink">
               Portfolio risk demo
             </Link>
+            <Link href="/#teaching" className="text-ink-muted hover:text-ink">
+              Workshops
+            </Link>
+            <a href={GITHUB_URL} className="text-ink-muted hover:text-ink">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
             <Link href="/about" className="text-ink-muted hover:text-ink">
               About
             </Link>
