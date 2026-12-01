@@ -50,7 +50,7 @@ const BUILT = [
   },
   {
     title: 'Live AI, six tools',
-    body: 'A live GPT model running on Nolan’s Codex setup chooses among six read-only tools: risk ranking, property brief, fact lookup, history, lease expiries and document search. Open “Under the hood” to see each call and its sources.',
+    body: 'A live GPT model chooses among six read-only tools: risk ranking, property brief, fact lookup, history, lease expiries and document search. Open “Under the hood” to see each call and its sources.',
   },
 ] as const
 

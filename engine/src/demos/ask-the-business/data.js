@@ -41,9 +41,9 @@ export const PREDICATES = {
 
 // ---------------------------------------------------------------------------------------------
 export const PEOPLE = {
-  'Avery Placeholder': 'Asset Manager', 'Jordan Sample': 'Asset Manager', 'Morgan Fictus': 'Asset Manager',
-  'Casey Demo': 'Asset Manager', 'Riley Mockwell': 'Asset Manager',
-  'Sam Exemplar': 'Property Manager', 'Taylor Notreal': 'Property Manager', 'Drew Synthwell': 'Property Manager', 'Jamie Proxy': 'Property Manager',
+  'Avery Collins': 'Asset Manager', 'Jordan Price': 'Asset Manager', 'Morgan Hale': 'Asset Manager',
+  'Casey Brennan': 'Asset Manager', 'Riley Okafor': 'Asset Manager',
+  'Sam Torres': 'Property Manager', 'Taylor Nguyen': 'Property Manager', 'Drew Patel': 'Property Manager', 'Jamie Lindqvist': 'Property Manager',
 };
 
 const SNAPSHOTS = ['2026-05-31', '2026-06-30', '2026-07-31', '2026-08-31', '2026-09-30', '2026-10-31'];
@@ -52,47 +52,47 @@ const QUARTERS = [{ q: 'Q2', valid: '2026-06-30', known: '2026-07-20' }, { q: 'Q
 
 // occ/dq: six month-end rent rolls (May–Oct 2026). Financials: [Q2, Q3]; null = not posted.
 const SPEC = [
-  { id: 'P01', name: 'Lumen Court', market: 'Northvale', type: 'Multifamily', units: 148, unitWord: 'units', am: 'Avery Placeholder', pm: 'Sam Exemplar',
+  { id: 'P01', name: 'Lumen Court', market: 'Northvale', type: 'Multifamily', units: 148, unitWord: 'units', am: 'Avery Collins', pm: 'Sam Torres',
     occ: [95.3, 95.9, 96.6, 95.9, 96.6, 97.3], dq: [1.8, 1.6, 1.9, 1.7, 1.5, 1.4], fullRent: 251600,
     noi: [2410000, 2460000], opex: [-1.2, 0.8], dscr: [1.62, 1.65], ins: [148000, 166000],
     loan: { lender: 'Riverbend Mutual (fictional)', balance: 21400000, maturity: '2028-05-31', from: '2021-05-31' } },
-  { id: 'P02', name: 'Quill Yards', market: 'Port Ember', type: 'Industrial', units: 12, unitWord: 'suites', sqft: 184000, am: 'Jordan Sample', pm: 'Drew Synthwell',
+  { id: 'P02', name: 'Quill Yards', market: 'Port Ember', type: 'Industrial', units: 12, unitWord: 'suites', sqft: 184000, am: 'Jordan Price', pm: 'Drew Patel',
     occ: [100, 100, 100, 91.7, 91.7, 91.7], dq: [0.4, 0.3, 0.5, 0.6, 0.9, 0.8], fullRent: 168700,
     noi: [1710000, 1660000], opex: [2.1, 3.4], dscr: [1.88, 1.81], ins: [102000, 114000],
     loan: { lender: 'Harborview Life (fictional)', balance: 11800000, maturity: '2027-11-30', from: '2017-11-30' } },
-  { id: 'P03', name: 'Fable Commons', market: 'Glass Harbor', type: 'Multifamily', units: 212, mondayUnits: 214, unitWord: 'units', am: 'Morgan Fictus', pm: 'Taylor Notreal',
+  { id: 'P03', name: 'Fable Commons', market: 'Glass Harbor', type: 'Multifamily', units: 212, mondayUnits: 214, unitWord: 'units', am: 'Morgan Hale', pm: 'Taylor Nguyen',
     occ: [94.8, 93.4, 92.0, 86.9, 85.8, 84.4], dq: [3.1, 3.6, 4.4, 5.2, 5.9, 6.4], fullRent: 318000,
     // The August rent roll first reported 91.2% (8 down units counted twice); corrected 18 Sep.
     firstReport: { month: 3, occ: 91.2, known: '2026-09-04', correctedKnown: '2026-09-18' },
     noi: [2880000, 2710000], opex: [4.0, 6.2], dscr: [1.34, 1.24], ins: [198000, 231000],
     loan: { lender: 'Riverbend Mutual (fictional)', balance: 26500000, maturity: '2028-02-29', from: '2021-02-28' } },
-  { id: 'P04', name: 'Mirage Works', market: 'Cedar Mesa', type: 'Office', units: 18, unitWord: 'suites', sqft: 96000, am: 'Avery Placeholder', pm: 'Drew Synthwell',
+  { id: 'P04', name: 'Mirage Works', market: 'Cedar Mesa', type: 'Office', units: 18, unitWord: 'suites', sqft: 96000, am: 'Avery Collins', pm: 'Drew Patel',
     occ: [88.0, 88.0, 82.5, 82.5, 79.1, 76.4], dq: [2.2, 2.0, 2.8, 3.4, 3.1, 3.9], fullRent: 232000,
     noi: [1420000, 1310000], opex: [9.4, 12.8], dscr: [1.12, 1.06], ins: [121000, 139000],
     // Extended by lender letter DOC-101 (signed 12 Sep, received 15 Sep). Monday still shows the old date.
     loan: { lender: 'First Harbor Bank (fictional)', balance: 14200000, maturity: '2026-12-31', from: '2019-12-31',
       extension: { maturity: '2027-06-30', valid: '2026-09-12', known: '2026-09-15' } } },
-  { id: 'P05', name: 'Parable Terrace', market: 'Riverford', type: 'Multifamily', units: 96, unitWord: 'units', am: 'Casey Demo', pm: 'Sam Exemplar',
+  { id: 'P05', name: 'Parable Terrace', market: 'Riverford', type: 'Multifamily', units: 96, unitWord: 'units', am: 'Casey Brennan', pm: 'Sam Torres',
     occ: [96.9, 97.9, 96.9, 97.9, 96.9, 97.9], dq: [1.2, 1.1, 1.3, 1.0, 1.2, 1.1], fullRent: 153600,
     noi: [1580000, 1610000], opex: [-0.6, 0.4], dscr: [1.71, 1.74], ins: [96000, 108000],
     loan: { lender: 'Riverbend Mutual (fictional)', balance: 13100000, maturity: '2030-08-31', from: '2023-08-31' } },
-  { id: 'P06', name: 'Sprocket Exchange', market: 'Northvale', type: 'Retail', units: 22, unitWord: 'suites', sqft: 118000, am: 'Jordan Sample', pm: 'Taylor Notreal',
+  { id: 'P06', name: 'Sprocket Exchange', market: 'Northvale', type: 'Retail', units: 22, unitWord: 'suites', sqft: 118000, am: 'Jordan Price', pm: 'Taylor Nguyen',
     occ: [90.9, 90.9, 90.9, 90.9, 95.5, 95.5], dq: [1.9, 2.3, 2.0, 1.8, 1.6, 1.7], fullRent: 196000,
     noi: [1940000, 1980000], opex: [1.1, 0.9], dscr: [1.45, 1.49], ins: [134000, 149000],
     loan: { lender: 'Harborview Life (fictional)', balance: 15600000, maturity: '2029-06-30', from: '2019-06-30' } },
-  { id: 'P07', name: 'Nimbus Row', market: 'Port Ember', type: 'Multifamily', units: 176, unitWord: 'units', am: 'Morgan Fictus', pm: 'Jamie Proxy',
+  { id: 'P07', name: 'Nimbus Row', market: 'Port Ember', type: 'Multifamily', units: 176, unitWord: 'units', am: 'Morgan Hale', pm: 'Jamie Lindqvist',
     occ: [95.5, 95.5, 94.9, 94.3, 93.8, 93.2], dq: [2.1, 2.2, 2.3, 2.4, 2.3, 2.4], fullRent: 290400,
     noi: [2620000, 2440000], opex: [8.7, 14.1], dscr: [1.41, 1.31], ins: [150000, 212000],
     loan: { lender: 'Riverbend Mutual (fictional)', balance: 24900000, maturity: '2029-03-31', from: '2022-03-31' } },
-  { id: 'P08', name: 'Tinsel Point', market: 'Glass Harbor', type: 'Retail', units: 14, unitWord: 'suites', sqft: 64000, am: 'Casey Demo', pm: 'Taylor Notreal',
+  { id: 'P08', name: 'Tinsel Point', market: 'Glass Harbor', type: 'Retail', units: 14, unitWord: 'suites', sqft: 64000, am: 'Casey Brennan', pm: 'Taylor Nguyen',
     occ: [85.7, 85.7, 85.7, 78.6, 78.6, 78.6], dq: [3.2, 3.5, 3.9, 4.4, 4.6, 4.8], fullRent: 98000,
     noi: [860000, 790000], opex: [2.4, 3.0], dscr: [1.22, 1.15], ins: [61000, 70000],
     loan: { lender: 'First Harbor Bank (fictional)', balance: 7400000, maturity: '2027-10-31', from: '2020-10-31' } },
-  { id: 'P09', name: 'Willow Yards', market: 'Cedar Mesa', type: 'Industrial', units: 9, unitWord: 'suites', sqft: 210000, am: 'Riley Mockwell', pm: 'Drew Synthwell',
+  { id: 'P09', name: 'Willow Yards', market: 'Cedar Mesa', type: 'Industrial', units: 9, unitWord: 'suites', sqft: 210000, am: 'Riley Okafor', pm: 'Drew Patel',
     occ: [100, 100, 100, 100, 100, 100], dq: [0.2, 0.2, 0.3, 0.2, 0.1, 0.2], fullRent: 162000,
     noi: [1660000, 1690000], opex: [-2.3, -1.8], dscr: [2.05, 2.09], ins: [88000, 99000],
     loan: { lender: 'Harborview Life (fictional)', balance: 9900000, maturity: '2031-09-30', from: '2021-09-30' } },
-  { id: 'P10', name: 'Ember Terrace', market: 'Riverford', type: 'Multifamily', units: 64, unitWord: 'units', am: 'Riley Mockwell', pm: 'Jamie Proxy',
+  { id: 'P10', name: 'Ember Terrace', market: 'Riverford', type: 'Multifamily', units: 64, unitWord: 'units', am: 'Riley Okafor', pm: 'Jamie Lindqvist',
     occ: [93.8, 93.8, 95.3, 95.3, 96.9, 96.9], dq: [1.5, 1.6, 1.4, 1.3, 1.2, 1.2], fullRent: 99200,
     // Q3 financials not posted yet: the Q2 figures go stale under the 120-day freshness rule.
     noi: [940000, null], opex: [1.6, null], dscr: [1.52, null], ins: [52000, 59000],
@@ -142,7 +142,7 @@ export const DOCUMENTS = [
   { id: 'DOC-103', title: 'Board meeting notes, Q3 2026', property: null, date: '2026-10-22', known_at: '2026-10-23', labels: ['board'], kind: 'Board notes',
     passages: [
       'Nimbus Row: the board approved a full roof replacement, budget $640,000, starting March 2027, to meet the insurer deadline.',
-      'Mirage Works: management to fund the $1.5M lender paydown from the Quill Yards refinancing proceeds; Avery Placeholder to report monthly.',
+      'Mirage Works: management to fund the $1.5M lender paydown from the Quill Yards refinancing proceeds; Avery Collins to report monthly.',
       'Quill Yards: proceed with the early refinancing; target close February 2027.',
       'Tinsel Point: engage a broker to market the asset for sale in Q1 2027.',
       'Fable Commons: approve a 60-day collections push and pause renewal rent increases until occupancy recovers above 90%.',

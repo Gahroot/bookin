@@ -471,3 +471,19 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+.agentMsg :global(.live-cite) {
+  display: inline-block;
+  min-width: 1.1rem;
+  margin-left: 0.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  color: var(--action);
+  background: color-mix(in oklab, var(--action) 16%, transparent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  vertical-align: super;
+  cursor: help;
+}

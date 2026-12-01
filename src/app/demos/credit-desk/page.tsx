@@ -45,8 +45,8 @@ export default function CreditDeskPage() {
           </h2>
           <p className="text-ink-muted mt-3 max-w-3xl">
             This is a smaller version of Credit Desk, a platform kit Nolan built for lenders. The
-            kit is private, so it’s described here rather than linked. The demo runs live on GPT
-            through Nolan’s Codex runtime, and you can open “under the hood” to see every tool call.
+            kit is private, so it’s described here rather than linked. The demo runs live on GPT,
+            and you can open “under the hood” to see every tool call.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {STEPS.map((s) => (

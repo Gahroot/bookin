@@ -38,7 +38,7 @@ export default function DemosPage() {
         title="Try the AI I build for businesses"
         intro="Each demo is rebuilt from an app I’ve shipped. Ask it anything; it’s running live."
       />
-      <div className="rail mt-10 max-w-6xl">
+      <div className={`rail mt-10 max-w-6xl ${styles.tokens}`}>
         <ul className={styles.demoGrid}>
           {LIVE_DEMOS.map((d, i) => (
             <li key={d.slug}>

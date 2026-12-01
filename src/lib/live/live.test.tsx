@@ -105,3 +105,21 @@ describe('pre-tool text', () => {
     expect(t.steps[0]).toEqual({ kind: 'said', text: 'Sounds good. How big is the team?' })
   })
 })
+
+describe('citation markers', () => {
+  it('turns evidence ids into numbered markers and keeps links', async () => {
+    const { render } = await import('@testing-library/react')
+    const { Markdown } = await import('@/components/live/Markdown')
+    const { container } = render(
+      <Markdown
+        text={
+          'Occupancy fell to 76.4% [F-P04-OCC-2610] [F-P04-OCC-2607]. Loan extended [DOC-101]. Again [F-P04-OCC-2610]. See [memo](/demos) and [E1, C2] or [harbor-kickoff@11:20].'
+        }
+      />
+    )
+    const sups = [...container.querySelectorAll('sup.live-cite')].map((e) => e.textContent)
+    expect(sups).toEqual(['1,2', '3', '1', '4,5', '6'])
+    expect(container.textContent).not.toContain('[F-P04')
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('/demos')
+  })
+})

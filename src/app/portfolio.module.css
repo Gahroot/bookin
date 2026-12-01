@@ -1,10 +1,13 @@
-.portfolio {
+.portfolio,
+.tokens {
   --edge: clamp(1rem, 3.2vw, 2.75rem);
   --periwinkle: var(--action);
   --soft-line: light-dark(#d5dbf3, #2e385a);
   --panel: light-dark(#fafbff, #12182d);
   --panel-inset: light-dark(#e8ecff, #1a2340);
   --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}
+.portfolio {
   width: var(--rail);
   margin-inline: auto;
   border-inline: 1px solid var(--soft-line);

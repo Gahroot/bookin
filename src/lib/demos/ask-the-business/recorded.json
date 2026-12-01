@@ -89,8 +89,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 76.4%, down 6.1 pts in 3 months; Loan matures 30 Jun 2027 (7 months)",
-                "asset_manager": "Avery Placeholder",
-                "property_manager": "Drew Synthwell"
+                "asset_manager": "Avery Collins",
+                "property_manager": "Drew Patel"
               },
               {
                 "rank": 2,
@@ -138,8 +138,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 84.4%, down 7.6 pts in 3 months; 6.4% of billed rent over 30 days late",
-                "asset_manager": "Morgan Fictus",
-                "property_manager": "Taylor Notreal"
+                "asset_manager": "Morgan Hale",
+                "property_manager": "Taylor Nguyen"
               },
               {
                 "rank": 3,
@@ -187,8 +187,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 78.6%, down 7.1 pts in 3 months; Loan matures 31 Oct 2027 (11 months)",
-                "asset_manager": "Casey Demo",
-                "property_manager": "Taylor Notreal"
+                "asset_manager": "Casey Brennan",
+                "property_manager": "Taylor Nguyen"
               },
               {
                 "rank": 4,
@@ -236,8 +236,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 91.7%, down 8.3 pts in 3 months; Loan matures 30 Nov 2027 (12 months)",
-                "asset_manager": "Jordan Sample",
-                "property_manager": "Drew Synthwell"
+                "asset_manager": "Jordan Price",
+                "property_manager": "Drew Patel"
               },
               {
                 "rank": 5,
@@ -285,8 +285,8 @@
                 ],
                 "flags": [],
                 "reason": "Operating costs 14.1% over budget; 9 open work orders (3 urgent)",
-                "asset_manager": "Morgan Fictus",
-                "property_manager": "Jamie Proxy"
+                "asset_manager": "Morgan Hale",
+                "property_manager": "Jamie Lindqvist"
               }
             ],
             "as_of": {
@@ -508,8 +508,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 76.4%, down 6.1 pts in 3 months; Loan matures 30 Jun 2027 (7 months)",
-                "asset_manager": "Avery Placeholder",
-                "property_manager": "Drew Synthwell"
+                "asset_manager": "Avery Collins",
+                "property_manager": "Drew Patel"
               },
               {
                 "rank": 2,
@@ -557,8 +557,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 84.4%, down 7.6 pts in 3 months; 6.4% of billed rent over 30 days late",
-                "asset_manager": "Morgan Fictus",
-                "property_manager": "Taylor Notreal"
+                "asset_manager": "Morgan Hale",
+                "property_manager": "Taylor Nguyen"
               },
               {
                 "rank": 3,
@@ -606,8 +606,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 78.6%, down 7.1 pts in 3 months; Loan matures 31 Oct 2027 (11 months)",
-                "asset_manager": "Casey Demo",
-                "property_manager": "Taylor Notreal"
+                "asset_manager": "Casey Brennan",
+                "property_manager": "Taylor Nguyen"
               },
               {
                 "rank": 4,
@@ -655,8 +655,8 @@
                 ],
                 "flags": [],
                 "reason": "Occupancy 91.7%, down 8.3 pts in 3 months; Loan matures 30 Nov 2027 (12 months)",
-                "asset_manager": "Jordan Sample",
-                "property_manager": "Drew Synthwell"
+                "asset_manager": "Jordan Price",
+                "property_manager": "Drew Patel"
               },
               {
                 "rank": 5,
@@ -704,8 +704,8 @@
                 ],
                 "flags": [],
                 "reason": "Operating costs 14.1% over budget; 9 open work orders (3 urgent)",
-                "asset_manager": "Morgan Fictus",
-                "property_manager": "Jamie Proxy"
+                "asset_manager": "Morgan Hale",
+                "property_manager": "Jamie Lindqvist"
               }
             ]
           }
@@ -744,13 +744,13 @@
       {
         "event": "text",
         "data": {
-          "delta": " second.\n\n1. **Mirage Works — Avery Placeholder"
+          "delta": " second.\n\n1. **Mirage Works — Avery Collins"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " / Drew Synthwell.** October occupancy was"
+          "delta": " / Drew Patel.** October occupancy was"
         }
       },
       {
@@ -774,13 +774,13 @@
       {
         "event": "text",
         "data": {
-          "delta": "AT-X].\n2. **Fable Commons — Morgan Fictus"
+          "delta": "AT-X].\n2. **Fable Commons — Morgan Hale"
         }
       },
       {
         "event": "text",
         "data": {
-          "delta": " / Taylor Notreal.** October occupancy was"
+          "delta": " / Taylor Nguyen.** October occupancy was"
         }
       },
       {
@@ -810,7 +810,7 @@
       {
         "event": "text",
         "data": {
-          "delta": " Demo / Taylor Notreal.** October occupancy"
+          "delta": " Demo / Taylor Nguyen.** October occupancy"
         }
       },
       {
@@ -834,7 +834,7 @@
       {
         "event": "text",
         "data": {
-          "delta": "4. **Quill Yards — Jordan Sample / Drew Synth"
+          "delta": "4. **Quill Yards — Jordan Price / Drew Synth"
         }
       },
       {
@@ -864,7 +864,7 @@
       {
         "event": "text",
         "data": {
-          "delta": "5. **Nimbus Row — Morgan Fictus / Jamie Proxy"
+          "delta": "5. **Nimbus Row — Morgan Hale / Jamie Lindqvist"
         }
       },
       {

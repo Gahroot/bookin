@@ -24,7 +24,7 @@ const BUILT = [
   },
   {
     title: 'Real-time voice AI',
-    body: 'Your voice goes straight to a realtime GPT voice model running on Nolan’s own Codex setup, so Ava hears you, answers out loud and can be interrupted like a person. If the voice line is busy, the text chat below uses the same assistant and the same tools.',
+    body: 'Your voice goes straight to a realtime GPT voice model, so Ava hears you, answers out loud and can be interrupted like a person. If the voice line is busy, the text chat below uses the same assistant and the same tools.',
   },
   {
     title: 'Tools you can inspect',

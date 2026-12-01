@@ -293,7 +293,7 @@ export function LiveChat({
           )}
         </form>
         <div className={styles.foot}>
-          <span>{hoodTurn?.model ? `${hoodTurn.model} · ` : ''}runs on Nolan’s Codex runtime</span>
+          <span>{hoodTurn?.model ? `${hoodTurn.model} · live` : 'Live AI'}</span>
           {turns.length > 0 && (
             <button type="button" onClick={reset} className={styles.resetBtn}>
               Start over
