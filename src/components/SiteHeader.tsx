@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { GITHUB_URL, OWNER_ICON } from '@/lib/site'
+import { OWNER_ICON } from '@/lib/site'
 import { MobileMenu } from './MobileMenu'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
-  { href: '/#how', label: 'How I work' },
+  { href: '/demos', label: 'Live demos' },
   { href: '/work', label: 'Projects' },
   { href: '/#teaching', label: 'Workshops' },
   { href: '/writing', label: 'Writing' },
@@ -45,9 +45,9 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-2">
           <ThemeToggle />
-          <a href={GITHUB_URL} className="btn btn-primary max-sm:hidden!">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
+          <Link href="/book" className="btn btn-primary max-sm:hidden!">
+            Book a call
+          </Link>
           <MobileMenu>
             <summary
               className="glass-control inline-flex size-11 items-center justify-center rounded-full"
@@ -80,9 +80,9 @@ export function SiteHeader() {
                   </li>
                 ))}
                 <li className="mt-1">
-                  <a href={GITHUB_URL} className="btn btn-primary w-full">
-                    GitHub <span aria-hidden="true">↗</span>
-                  </a>
+                  <Link href="/book" className="btn btn-primary w-full">
+                    Book a call
+                  </Link>
                 </li>
               </ul>
             </nav>

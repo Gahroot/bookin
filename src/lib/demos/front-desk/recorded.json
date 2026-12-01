@@ -1,0 +1,257 @@
+[
+  {
+    "message": "We're a 6-person HVAC company and we miss a lot of calls when the techs are out on jobs. Could an AI receptionist help us?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6-luna",
+          "demo": "front-desk",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "thinking",
+        "data": {
+          "delta": "**Clarifying needed details**\n\n"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 7018,
+          "inputTokens": 1487,
+          "outputTokens": 107
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_8a62ab733a2d41c6a25e36489b5b5d36",
+          "name": "qualify_lead",
+          "label": "Scoring the lead (BANT)",
+          "args": {
+            "business": "HVAC company",
+            "business_type": "services",
+            "team_size": "6",
+            "tools": null,
+            "need": "Missed incoming calls while technicians are out on jobs; exploring an AI receptionist",
+            "pain_points": ["Calls go unanswered when technicians are on jobs"],
+            "budget": null,
+            "timeline": null,
+            "authority": null,
+            "interest_level": "medium"
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_8a62ab733a2d41c6a25e36489b5b5d36",
+          "name": "qualify_lead",
+          "ok": true,
+          "ms": 0,
+          "result": {
+            "lead_score": 31,
+            "threshold": 60,
+            "qualified": false,
+            "still_unknown": ["tools", "timeline", "budget", "authority"],
+            "next_step": "Ask next, in one short question: which tools they use today (phone system, CRM, spreadsheets, booking app).",
+            "suggested_project_type": "ai-agents",
+            "relevant_work": [
+              {
+                "id": "ai-receptionist",
+                "title": "AI receptionist and follow-up",
+                "what_nolan_could_build": "Answers calls, texts and website chats around the clock, asks the qualifying questions, books the appointment on your calendar and hands off to a person when it should.",
+                "proof": "The Tribunal, Nolan’s AI CRM, captures leads, follows up by AI voice and SMS and books appointments. Prestyj runs AI voice agents for real estate teams."
+              },
+              {
+                "id": "knowledge-assistant",
+                "title": "Cited internal knowledge assistant",
+                "what_nolan_could_build": "Your team asks questions in plain English and gets answers drawn from your own documents and systems, with a citation for every fact.",
+                "proof": "Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data."
+              }
+            ]
+          },
+          "citations": [
+            {
+              "id": "ai-receptionist",
+              "title": "AI receptionist and follow-up",
+              "quote": "The Tribunal, Nolan’s AI CRM, captures leads, follows up by AI voice and SMS and books appointments. Prestyj runs AI voice agents for real estate teams.",
+              "source": "https://github.com/Gahroot/the-tribunal"
+            },
+            {
+              "id": "knowledge-assistant",
+              "title": "Cited internal knowledge assistant",
+              "quote": "Black Mountain Fund runs an AI assistant on Easefolio. A real estate investment firm’s executives ask ChatGPT or Claude about their portfolio and get ranked, cited answers from Yardi, Monday.com and SharePoint data.",
+              "source": "https://nolangrout.com/work/easefolio"
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_8a62ab733a2d41c6a25e36489b5b5d36",
+          "name": "qualify_lead",
+          "ui": {
+            "kind": "lead",
+            "score": 31,
+            "threshold": 60,
+            "qualified": false,
+            "signals": [
+              {
+                "key": "need",
+                "label": "Need",
+                "value": "Missed incoming calls while technicians are out on jobs; exploring an AI receptionist"
+              },
+              {
+                "key": "team_size",
+                "label": "Team",
+                "value": "6"
+              },
+              {
+                "key": "tools",
+                "label": "Tools today",
+                "value": null
+              },
+              {
+                "key": "timeline",
+                "label": "Timeline",
+                "value": null
+              },
+              {
+                "key": "budget",
+                "label": "Budget",
+                "value": null
+              },
+              {
+                "key": "authority",
+                "label": "Decision maker",
+                "value": null
+              }
+            ],
+            "matches": [
+              {
+                "id": "ai-receptionist",
+                "title": "AI receptionist and follow-up",
+                "what": "Answers calls, texts and website chats around the clock, asks the qualifying questions, books the appointment on your calendar and hands off to a person when it should.",
+                "source": "https://github.com/Gahroot/the-tribunal"
+              },
+              {
+                "id": "knowledge-assistant",
+                "title": "Cited internal knowledge assistant",
+                "what": "Your team asks questions in plain English and gets answers drawn from your own documents and systems, with a citation for every fact.",
+                "source": "https://nolangrout.com/work/easefolio"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Yes—an AI receptionist could answer calls"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " when your techs are busy, ask callers what"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " they need, help book appointments, and pass"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " urgent or unusual calls to a person. What"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " phone system or booking tools do you use"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " today?"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 1688,
+          "inputTokens": 1836,
+          "outputTokens": 50
+        }
+      }
+    ]
+  },
+  {
+    "message": "How would you get my team actually using ChatGPT in their day-to-day work?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6-luna",
+          "demo": "front-desk",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "I’d start by finding a few everyday tasks"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " where ChatGPT could save your team time"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ", then build simple examples and workflows"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " around those tasks and help the team practice"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " using them. What kind of business is your"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " team in?"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 1626,
+          "inputTokens": 1474,
+          "outputTokens": 48
+        }
+      }
+    ]
+  }
+]

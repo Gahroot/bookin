@@ -1,0 +1,330 @@
+.card {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 34rem);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--glass-rim-small);
+  font-size: 0.9rem;
+}
+.wide {
+  width: min(100%, 44rem);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+.kicker {
+  margin: 0;
+  color: var(--action);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.pill {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: var(--surface-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill[data-tone='ok'] {
+  color: var(--status-success);
+  background: color-mix(in oklab, var(--status-success) 14%, transparent);
+}
+.pill[data-tone='warn'] {
+  color: var(--attention);
+  background: color-mix(in oklab, var(--attention) 14%, transparent);
+}
+.title {
+  margin: 0;
+  font-weight: 650;
+}
+.sub {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.muted {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+}
+.hits {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hitMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin: 0 0 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--action);
+}
+.quote {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid color-mix(in oklab, var(--action) 45%, transparent);
+}
+.quote p {
+  margin: 0;
+}
+.quote footer {
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+.line {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--line-strong);
+}
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.tag {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.tag[data-tag='promise'],
+.tag[data-tag='decision'] {
+  color: var(--action);
+  background: color-mix(in oklab, var(--action) 13%, transparent);
+}
+.tag[data-tag='concern'],
+.tag[data-tag='risk'],
+.tag[data-tag='change'] {
+  color: var(--attention);
+  background: color-mix(in oklab, var(--attention) 13%, transparent);
+}
+.tag[data-tag='done'] {
+  color: var(--status-success);
+  background: color-mix(in oklab, var(--status-success) 13%, transparent);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+.people {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.people li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: var(--action-ink);
+  background: linear-gradient(135deg, var(--brand-indigo), var(--action));
+  font-weight: 650;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.table th {
+  padding: 0 0.5rem 0.4rem 0;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.table td {
+  padding: 0.55rem 0.5rem 0.55rem 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.table tr[data-overdue='true'] td:first-child {
+  box-shadow: inset 2px 0 0 var(--attention);
+  padding-left: 0.5rem;
+}
+.cell {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.body {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  overflow-wrap: anywhere;
+}
+.sources {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+.sources q {
+  display: block;
+  margin-top: 0.1rem;
+  font-style: italic;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.library {
+  margin-top: 3.5rem;
+}
+.libraryHead {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 48rem;
+}
+.libraryList {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .libraryList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.libraryList details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--glass);
+  font-size: 0.9rem;
+}
+.libraryList summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+  transition: background var(--duration-fast) var(--ease-productive);
+}
+.libraryList summary::-webkit-details-marker {
+  display: none;
+}
+.libraryList summary:hover {
+  background: var(--glass-hover);
+}
+.libraryList summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.libraryList details > p {
+  margin: 0;
+  padding: 0 0.9rem 0.6rem;
+}
+.libraryList details > p:first-of-type {
+  padding-top: 0.1rem;
+}
+.libDate {
+  flex: none;
+  width: 4.6rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.libTitle {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.pill[data-kind='client'] {
+  color: var(--action);
+  background: color-mix(in oklab, var(--action) 13%, transparent);
+}
+
+@media (max-width: 40rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .table td {
+    padding: 0;
+    border-top: 0;
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+  }
+  .table td:first-child {
+    flex-basis: 100%;
+    color: var(--ink);
+    font-size: 0.84rem;
+  }
+  .table tr[data-overdue='true'] td:first-child {
+    padding-left: 0.5rem;
+  }
+}

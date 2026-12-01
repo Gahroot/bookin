@@ -4,6 +4,7 @@ import { ArticleCard } from '@/components/cards'
 import { JsonLd } from '@/components/JsonLd'
 import { BookLink } from '@/components/links'
 import { getArticles, getProjects } from '@/lib/content'
+import { BUILT, LIVE_DEMOS } from '@/lib/showcase'
 import { PERSON_ID, graph } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
 import {
@@ -72,8 +73,8 @@ const CASES = [
     name: 'Triten OS',
     category: 'Real estate · ChatGPT & data',
     title: 'Turn scattered records into a cited risk review',
-    proof: 'Try the synthetic-data demo',
-    url: '/demos/portfolio-risk',
+    proof: 'Try the live demo',
+    url: '/demos/ask-the-business',
     outcomeEvidence: 'E4',
     mark: '02',
     visual: ['8+ hours → about 10 minutes', 'Time reported by Nolan; demo uses synthetic data'],
@@ -83,8 +84,8 @@ const CASES = [
     name: 'Prestyj',
     category: 'Real estate · AI voice',
     title: 'Let prospects talk to an AI agent before they buy',
-    proof: 'Visit the live Prestyj site',
-    url: 'https://prestyj.com/#voice-title',
+    proof: 'Talk to the voice agent',
+    url: '/demos/voice-receptionist',
     outcomeEvidence: 'E1',
     mark: '03',
     visual: ['Live brokerage agent', 'Voice AI · Lead intake'],
@@ -93,28 +94,51 @@ const CASES = [
 
 const PUBLIC_CODE = [
   {
-    slug: 'ezcoder',
-    repo: 'ezcoder',
-    title: 'EZ Coder',
-    badge: 'MIT licensed',
+    repo: 'the-tribunal',
+    title: 'The Tribunal',
+    badge: 'AI CRM',
     description:
-      'An AI coding tool I use to ship work. It can take jobs from a phone and sends completed work through a second-agent review.',
+      'Lead capture, AI voice and text follow-up, booking and a human-in-the-loop dashboard.',
   },
   {
-    slug: 'back2sleepnow-content-engine',
+    repo: 'Komendly',
+    title: 'Komendly',
+    badge: 'Paid SaaS',
+    description:
+      'An AI marketing team for local businesses: ads from your website, run inside your budget.',
+  },
+  {
+    repo: 'dave',
+    title: 'DAVE',
+    badge: 'Meetings',
+    description:
+      'Cited answers from a full library of meeting recordings, with findings and exports.',
+  },
+  {
+    repo: 'cliporous',
+    title: 'BatchClip',
+    badge: 'Desktop app',
+    description: 'Long-form video in, captioned short clips out, scored by AI.',
+  },
+  {
+    repo: 'creative-director',
+    title: 'Creative Director',
+    badge: 'Desktop app',
+    description:
+      'Plans, interviews, edits and publishes my YouTube videos on a ChatGPT subscription.',
+  },
+  {
     repo: 'mom317',
     title: 'Back2SleepNow',
-    badge: 'Public repository',
+    badge: 'Content engine',
     description:
-      'See the publishing pipeline, approval gate, and audit jobs behind a small brand’s site.',
+      'The publishing pipeline, fact-check gate and audit jobs behind a small brand’s site.',
   },
   {
-    slug: 'prestyj',
     repo: 'Prestyj-website',
     title: 'Prestyj',
-    badge: 'Public repository',
-    description:
-      'Explore the site behind the live brokerage agent and the ChatGPT/Codex-powered content workflow.',
+    badge: 'Website',
+    description: 'The site behind the live brokerage voice agent and its content workflow.',
   },
 ] as const
 
@@ -122,7 +146,12 @@ const FAQ = [
   {
     question: 'Does every workflow need AI?',
     answer:
-      'No. Start with what slows the business down. Sometimes a form, a spreadsheet or a simple rule is cheaper and easier to keep running.',
+      'No, and I’ll tell you when it doesn’t. Sometimes a form, a spreadsheet or a simple rule is the right fix. But AI is also how I build those simple tools fast: the form, the automation or the small internal app you need can be ready in days instead of months.',
+  },
+  {
+    question: 'Can I try what you build before we talk?',
+    answer:
+      'Yes. The live demos on this site run real AI on made-up data, rebuilt from apps I’ve shipped. Open “under the hood” on any answer to see every step the AI took.',
   },
   {
     question: 'Can my team use it without you?',
@@ -185,13 +214,15 @@ export default function HomePage() {
             workflow at a time.
           </p>
           <div className={styles.actions}>
-            <a className="btn btn-primary" href="#work">
-              See what I’ve built <Arrow />
+            <a className="btn btn-primary" href="#demos">
+              Try a live demo <Arrow />
             </a>
-            <a className="btn btn-quiet" href={GITHUB_URL}>
-              GitHub <Arrow external />
-            </a>
+            <BookLink source="home-hero" className="btn btn-quiet" />
           </div>
+          <p className={styles.proofLine}>
+            Led an AI session for the U.S. Chamber of Commerce Small Business Council ·{' '}
+            <a href={GITHUB_URL}>Code on GitHub</a>
+          </p>
         </div>
         <aside className={styles.spotlight} aria-labelledby="spotlight-title">
           <div className={styles.pass} aria-hidden="true">
@@ -200,20 +231,57 @@ export default function HomePage() {
           </div>
           <div className={styles.spotlightCopy}>
             <p className={styles.pill}>
-              <span className={styles.statusDot} /> Community teaching
+              <span className={styles.statusDot} /> Live AI · running now
             </p>
             <h2 id="spotlight-title">
-              From building to <em>teaching.</em>
+              Don’t take my word for it. <em>Try it.</em>
             </h2>
-            <p>
-              On September 15, 2026, I led a private AI workshop and Q&amp;A for dozens of
-              small-business operators through the U.S. Chamber of Commerce Small Business Council.
-            </p>
-            <a className={styles.spotlightLink} href="#teaching">
-              See the workshop recap <Arrow />
-            </a>
+            <p>Five working demos rebuilt from apps I’ve shipped. Real AI, made-up data.</p>
+            <ul className={styles.spotlightDemos}>
+              {LIVE_DEMOS.map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/demos/${d.slug}`}>
+                    <span>{d.title}</span>
+                    <span className={styles.modeTag}>{d.mode}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </aside>
+      </section>
+
+      <section className={styles.section} id="demos" aria-labelledby="demos-title">
+        <header className={styles.sectionHead}>
+          <p className={styles.kicker}>Live demos</p>
+          <h2 id="demos-title">
+            Real AI you can <em>talk to.</em>
+          </h2>
+          <p>
+            Each one is rebuilt from an app I’ve shipped, running on made-up data. Open “under the
+            hood” to see every question it asked the data, every tool it used and where each answer
+            came from.
+          </p>
+        </header>
+        <ul className={styles.demoGrid}>
+          {LIVE_DEMOS.map((d, i) => (
+            <li key={d.slug}>
+              <Link href={`/demos/${d.slug}`} className={styles.demoCard} data-first={i === 0}>
+                <span className={styles.demoTop}>
+                  <span className={styles.modeTag}>
+                    {d.mode === 'Voice' ? '◉ Voice' : '● Live chat'}
+                  </span>
+                  <span>From {d.from}</span>
+                </span>
+                <span className={styles.demoTitle}>{d.title}</span>
+                <span className={styles.demoBlurb}>{d.blurb}</span>
+                <span className={styles.demoCta}>
+                  {d.tryIt} <Arrow />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.section} id="how" aria-labelledby="how-title">
@@ -298,23 +366,47 @@ export default function HomePage() {
             )
           })}
         </div>
-        <div className={styles.moreWork}>
-          {projects
-            .filter((p) => !CASES.some((c) => c.slug === p.slug))
-            .map((p) => (
-              <Link key={p.slug} href={`/work/${p.slug}`}>
-                {p.slug === 'amg-portal'
-                  ? 'Anchor Mill Group'
-                  : p.slug === 'easefolio'
-                    ? 'Easefolio'
-                    : p.title}{' '}
-                <Arrow />
-              </Link>
-            ))}
-          <Link href="/work">
-            All projects <Arrow />
-          </Link>
-        </div>
+      </section>
+
+      <section className={styles.section} id="built" aria-labelledby="built-title">
+        <header className={styles.sectionHead}>
+          <p className={styles.kicker}>Everything I’ve built</p>
+          <h2 id="built-title">
+            Systems running <em>in real businesses.</em>
+          </h2>
+          <p>
+            Client systems I built for businesses, and products I built and run myself. Where code
+            is public, it’s linked. Where it isn’t, there’s a case study or a live demo instead.
+          </p>
+        </header>
+        {(['Client system', 'My product'] as const).map((kind) => (
+          <div key={kind} className={styles.wallGroup}>
+            <h3 className={styles.wallKind}>
+              {kind === 'Client system' ? 'Built for businesses' : 'My own products'}
+            </h3>
+            <ul className={styles.wall}>
+              {BUILT.filter((b) => b.kind === kind).map((b) => (
+                <li key={b.name} className={styles.wallCard}>
+                  <p className={styles.wallSector}>{b.sector}</p>
+                  <h4>{b.name}</h4>
+                  <p>{b.what}</p>
+                  {b.links.length > 0 && (
+                    <p className={styles.wallLinks}>
+                      {b.links.map((l) => (
+                        <Link key={l.href} href={l.href}>
+                          {l.label} <Arrow external={l.href.startsWith('https:')} />
+                        </Link>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <Link href="/work" className={styles.inlineLink}>
+          All case studies <Arrow />
+        </Link>
       </section>
 
       <section
@@ -344,9 +436,8 @@ export default function HomePage() {
             small-business operators, and answered their questions directly.
           </p>
           <p>
-            For a community workshop, I’d ask each business to bring one recurring task. Together
-            we’d try it on non-sensitive examples, test the results, and leave with a workflow the
-            team can run again.
+            I run the same kind of hands-on session for teams: everyone brings a task they repeat
+            every week, and you leave with workflows your team can keep running.
           </p>
           {workshop && (
             <Link href={WORKSHOP} className={styles.inlineLink}>
@@ -363,13 +454,13 @@ export default function HomePage() {
             Look under <em>the hood.</em>
           </h2>
           <p>
-            Inspect the code on GitHub. For private client projects, see the public case studies and
-            demos above instead.
+            Inspect the code on GitHub. Client systems stay private, so those have case studies and
+            live demos instead.
           </p>
         </header>
         <ul className={styles.repos}>
           {PUBLIC_CODE.map((item) => (
-            <li key={item.slug}>
+            <li key={item.repo}>
               <a className={styles.repo} href={`${GITHUB_URL}/${item.repo}`}>
                 <span className={styles.repoIcon} aria-hidden="true">
                   &lt;/&gt;
@@ -438,10 +529,13 @@ export default function HomePage() {
           What would you like <em>to make easier?</em>
         </h2>
         <div className={styles.actions}>
-          <a className="btn btn-primary" href={`mailto:${OWNER_EMAIL}`}>
-            Email Nolan <Arrow external />
+          <BookLink source="home-contact" className="btn btn-primary" />
+          <Link className="btn btn-quiet" href="/demos/front-desk">
+            Or talk to my AI front desk <Arrow />
+          </Link>
+          <a className="btn btn-quiet" href={`mailto:${OWNER_EMAIL}`}>
+            Email <Arrow external />
           </a>
-          <BookLink source="home-contact" className="btn btn-quiet" />
         </div>
       </section>
     </div>

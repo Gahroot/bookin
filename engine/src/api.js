@@ -3,6 +3,8 @@ import crypto from 'node:crypto';
 import { codexStatus as defaultCodexStatus } from './codex.js';
 import { qualify } from './qualify.js';
 import { todayNY } from './db.js';
+import { handleDemo, createDemoLimits } from './demos/runtime.js';
+import { DEMOS } from './demos/registry.js';
 
 const ALLOWED_ORIGINS = [
   /^https:\/\/nolangrout\.com$/,
@@ -115,7 +117,7 @@ async function counts(db) {
   };
 }
 
-export function createHandler({ db, scheduler = null, adminToken = process.env.ADMIN_TOKEN, siteSecret = process.env.SITE_INGEST_SECRET, limiter = createRateLimiter(), log = console, codexStatus = defaultCodexStatus, env = process.env }) {
+export function createHandler({ db, scheduler = null, adminToken = process.env.ADMIN_TOKEN, siteSecret = process.env.SITE_INGEST_SECRET, limiter = createRateLimiter(), log = console, codexStatus = defaultCodexStatus, env = process.env, demos = DEMOS, demoLimits = createDemoLimits(), fetchImpl = fetch, runCodexImpl }) {
   return async function handle(req, res) {
     const url = new URL(req.url, 'http://x');
     const origin = req.headers.origin;
@@ -177,6 +179,11 @@ export function createHandler({ db, scheduler = null, adminToken = process.env.A
            ON CONFLICT (day, type, path, source, utm_source, utm_medium, utm_campaign, referrer_host) DO UPDATE SET count = events.count + 1`,
           [todayNY(), v.type, v.path, v.source, v.utm_source, v.utm_medium, v.utm_campaign, v.referrerHost]);
         return send(204);
+      }
+      if (path.startsWith('/api/demo/')) {
+        if (origin && !isAllowedOrigin(origin)) return send(403, { error: 'origin_not_allowed' });
+        const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '';
+        if (await handleDemo(req, res, { path, headers, send, demos, limits: demoLimits, ip, env, fetchImpl, db, log, run: runCodexImpl })) return;
       }
       return send(404, { error: 'not_found' });
     } catch (e) {

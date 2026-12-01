@@ -10,7 +10,12 @@ const PAGES: Record<string, { eyebrow: string; title: string }> = {
   writing: { eyebrow: 'Writing', title: 'Case studies and field notes on enterprise AI' },
   about: { eyebrow: 'About', title: 'Nolan Grout builds AI tools and teaches teams to use them' },
   book: { eyebrow: 'Book a call', title: 'Scope your AI system in 30 minutes' },
-  demo: { eyebrow: 'Interactive demo', title: 'Rank my top 20 riskiest assets' },
+  'front-desk': { eyebrow: 'Live AI demo', title: 'An AI front desk that books real calls' },
+  'voice-receptionist': { eyebrow: 'Live AI demo', title: 'Talk to an AI receptionist' },
+  'ask-the-business': { eyebrow: 'Live AI demo', title: 'Ask the business, get cited answers' },
+  'meeting-memory': { eyebrow: 'Live AI demo', title: 'What did we promise the client?' },
+  'credit-desk': { eyebrow: 'Live AI demo', title: 'From broker email to credit memo' },
+  demos: { eyebrow: 'Live AI demos', title: 'Try the AI I build for businesses' },
   privacy: { eyebrow: 'Privacy', title: 'Cookieless analytics and lead handling' },
 }
 

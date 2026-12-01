@@ -1,0 +1,428 @@
+{
+  "company": "Fernwick Marketing",
+  "about": "A fictional 12-person marketing agency. Every company, person, meeting and quote in this library is invented for the demo.",
+  "meetings": [
+    {
+      "id": "harbor-kickoff-1019",
+      "title": "Harbor Dental website kickoff",
+      "date": "2026-10-19",
+      "start": "10:00",
+      "minutes": 45,
+      "kind": "client",
+      "client": "Harbor Dental",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Elena Voss",
+          "org": "Harbor Dental"
+        },
+        {
+          "name": "Mark Tan",
+          "org": "Harbor Dental"
+        }
+      ],
+      "summary": "Kickoff for the Harbor Dental website rebuild. Fernwick promised the new site with online booking by Monday 16 Nov. Elena named online booking and a tight budget as her top concerns.",
+      "moments": 12
+    },
+    {
+      "id": "standup-1020",
+      "title": "Team standup",
+      "date": "2026-10-20",
+      "start": "09:00",
+      "minutes": 20,
+      "kind": "internal",
+      "client": null,
+      "participants": [
+        {
+          "name": "Dana Ruiz",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Jordan Lee",
+          "org": "Fernwick Marketing"
+        }
+      ],
+      "summary": "Weekly standup. Harbor Dental kicked off with a 16 Nov launch including booking; Priya had not yet seen the booking integration docs. Juniper Hill holiday planning started.",
+      "moments": 8
+    },
+    {
+      "id": "juniper-review-1022",
+      "title": "Juniper Hill Bakery monthly review",
+      "date": "2026-10-22",
+      "start": "14:00",
+      "minutes": 30,
+      "kind": "client",
+      "client": "Juniper Hill Bakery",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Rosa Delgado",
+          "org": "Juniper Hill Bakery"
+        }
+      ],
+      "summary": "Monthly review. Rosa found the report hard to read and worried that ad spend was up while orders were flat. Fernwick promised Monday reports, a $1,500 November ad cap, and a 12 Nov preorder launch with postcards the same week.",
+      "moments": 10
+    },
+    {
+      "id": "standup-1027",
+      "title": "Team standup",
+      "date": "2026-10-27",
+      "start": "09:00",
+      "minutes": 20,
+      "kind": "internal",
+      "client": null,
+      "participants": [
+        {
+          "name": "Dana Ruiz",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        }
+      ],
+      "summary": "Priya found that Harbor's booking integration needs vendor approval (two to three weeks), putting booking on 16 Nov at risk. Dana chose to wait for confirmation before telling the client.",
+      "moments": 7
+    },
+    {
+      "id": "harbor-design-1029",
+      "title": "Harbor Dental design review",
+      "date": "2026-10-29",
+      "start": "11:00",
+      "minutes": 40,
+      "kind": "client",
+      "client": "Harbor Dental",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Elena Voss",
+          "org": "Harbor Dental"
+        },
+        {
+          "name": "Mark Tan",
+          "org": "Harbor Dental"
+        }
+      ],
+      "summary": "Elena approved the homepage design. Mark raised online booking again and Maria said the 16 Nov date, booking included, was still on track (two days after the team learned booking was at risk). Mark owes team photos by 4 Nov.",
+      "moments": 9
+    },
+    {
+      "id": "oakridge-sales-1102",
+      "title": "Oakridge Pet Clinic intro call",
+      "date": "2026-11-02",
+      "start": "15:00",
+      "minutes": 35,
+      "kind": "sales",
+      "client": "Oakridge Pet Clinic",
+      "participants": [
+        {
+          "name": "Dana Ruiz",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Jordan Lee",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Ben Hale",
+          "org": "Oakridge Pet Clinic"
+        }
+      ],
+      "summary": "Sales call. Ben wants more Google reviews and local search visibility; a previous agency locked him into 12 months. Dana quoted $2,400 a month with a 3-month minimum then month to month, and promised a proposal by 6 Nov.",
+      "moments": 9
+    },
+    {
+      "id": "lakeshore-vendor-1104",
+      "title": "Lakeshore Print postcard check-in",
+      "date": "2026-11-04",
+      "start": "13:00",
+      "minutes": 20,
+      "kind": "vendor",
+      "client": "Juniper Hill Bakery",
+      "participants": [
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Gary Holt",
+          "org": "Lakeshore Print Co."
+        }
+      ],
+      "summary": "Lakeshore Print warned of a card-stock shortage: Juniper Hill postcards move from 13 Nov to 20 Nov. Fernwick kept the better stock. Final art due 9 Nov; Maria to tell Rosa.",
+      "moments": 8
+    },
+    {
+      "id": "juniper-checkin-1105",
+      "title": "Juniper Hill Bakery check-in",
+      "date": "2026-11-05",
+      "start": "14:00",
+      "minutes": 25,
+      "kind": "client",
+      "client": "Juniper Hill Bakery",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Rosa Delgado",
+          "org": "Juniper Hill Bakery"
+        }
+      ],
+      "summary": "Rosa said the reports were still hard to read and spend still felt high; Sam promised a one-page report. Preorders confirmed for 12 Nov. Maria told Rosa the postcards would land around 13 Nov, the old date, a day after the printer moved it to 20 Nov.",
+      "moments": 9
+    },
+    {
+      "id": "standup-1110",
+      "title": "Team standup",
+      "date": "2026-11-10",
+      "start": "09:00",
+      "minutes": 25,
+      "kind": "internal",
+      "client": null,
+      "participants": [
+        {
+          "name": "Dana Ruiz",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Jordan Lee",
+          "org": "Fernwick Marketing"
+        }
+      ],
+      "summary": "Booking access was approved but needs two weeks of testing. Decision: launch Harbor on 16 Nov without online booking and add it on 7 Dec; Maria to tell Harbor this week. Maria realised she gave Rosa the old postcard date.",
+      "moments": 11
+    },
+    {
+      "id": "harbor-checkin-1112",
+      "title": "Harbor Dental check-in",
+      "date": "2026-11-12",
+      "start": "10:00",
+      "minutes": 30,
+      "kind": "client",
+      "client": "Harbor Dental",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Elena Voss",
+          "org": "Harbor Dental"
+        },
+        {
+          "name": "Mark Tan",
+          "org": "Harbor Dental"
+        }
+      ],
+      "summary": "Maria told Harbor the site still launches 16 Nov but online booking moves to 7 Dec. Elena was disappointed and asked for the invoice to reflect it. Maria promised a credit decision by 17 Nov and a status email every Friday until booking is live.",
+      "moments": 9
+    },
+    {
+      "id": "standup-1117",
+      "title": "Team standup",
+      "date": "2026-11-17",
+      "start": "09:00",
+      "minutes": 20,
+      "kind": "internal",
+      "client": null,
+      "participants": [
+        {
+          "name": "Dana Ruiz",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Jordan Lee",
+          "org": "Fernwick Marketing"
+        }
+      ],
+      "summary": "Harbor's site went live on 16 Nov. Dana approved a 10% credit on Harbor's December invoice. Maria corrected the postcard date with Rosa. Oakridge signed and starts 1 Dec.",
+      "moments": 9
+    },
+    {
+      "id": "harbor-call-1119",
+      "title": "Harbor Dental client call",
+      "date": "2026-11-19",
+      "start": "10:00",
+      "minutes": 35,
+      "kind": "client",
+      "client": "Harbor Dental",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Elena Voss",
+          "org": "Harbor Dental"
+        },
+        {
+          "name": "Mark Tan",
+          "org": "Harbor Dental"
+        }
+      ],
+      "summary": "First review after launch. Website calls and new-patient requests are up; Mark found an iPhone menu bug. Priya confirmed 7 Dec for online booking and Maria confirmed a 10% credit on December's invoice. Mark asked for a Google Business profile update.",
+      "moments": 11
+    },
+    {
+      "id": "juniper-checkin-1123",
+      "title": "Juniper Hill Bakery check-in",
+      "date": "2026-11-23",
+      "start": "14:00",
+      "minutes": 20,
+      "kind": "client",
+      "client": "Juniper Hill Bakery",
+      "participants": [
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Rosa Delgado",
+          "org": "Juniper Hill Bakery"
+        }
+      ],
+      "summary": "Postcards arrived 20 Nov and preorders are strong. Rosa likes the one-page report, but asked a third time whether ad spend pays off, now for walk-in sales. Sam owes a January slow-season plan by 4 Dec.",
+      "moments": 8
+    },
+    {
+      "id": "standup-1124",
+      "title": "Team standup",
+      "date": "2026-11-24",
+      "start": "09:00",
+      "minutes": 20,
+      "kind": "internal",
+      "client": null,
+      "participants": [
+        {
+          "name": "Dana Ruiz",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Maria Chen",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Priya Shah",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Theo Okafor",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Sam Becker",
+          "org": "Fernwick Marketing"
+        },
+        {
+          "name": "Jordan Lee",
+          "org": "Fernwick Marketing"
+        }
+      ],
+      "summary": "The iPhone menu fix shipped. Maria's Google Business profile update for Harbor slipped to 27 Nov. Booking passed testing and stays on 7 Dec. The Oakridge kickoff agenda is still due 30 Nov.",
+      "moments": 9
+    }
+  ]
+}

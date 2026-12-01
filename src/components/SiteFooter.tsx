@@ -25,8 +25,8 @@ export function SiteFooter() {
             <Link href="/writing" className="text-ink-muted hover:text-ink">
               Writing
             </Link>
-            <Link href="/demos/portfolio-risk" className="text-ink-muted hover:text-ink">
-              Portfolio risk demo
+            <Link href="/demos" className="text-ink-muted hover:text-ink">
+              Live demos
             </Link>
             <Link href="/#teaching" className="text-ink-muted hover:text-ink">
               Workshops

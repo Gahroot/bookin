@@ -137,6 +137,6 @@ Third, a clear line between what the system decides and what you decide. The bes
 
 ## How do I start?
 
-Start from the decision you want to make faster, not from the technology. For Triten, that decision was "which assets need attention, and who owns them?" Everything else, including the data platform, the gates and the AI assistant on top, followed from it. You can see how that turned out in the [portfolio risk demo](/demos/portfolio-risk), which uses synthetic data.
+Start from the decision you want to make faster, not from the technology. For Triten, that decision was "which assets need attention, and who owns them?" Everything else, including the data platform, the gates and the AI assistant on top, followed from it. You can see how that turned out in the [Ask the Business live demo](/demos/ask-the-business), which uses synthetic data.
 
 If you have a decision like that in mind, [book a call](/book) and we can work out what the system around it should look like.

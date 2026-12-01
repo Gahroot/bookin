@@ -1,0 +1,344 @@
+/* Voice receptionist demo: call panel + cards (shared by the call and the text chat). */
+.call {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-region);
+  background: var(--glass);
+  box-shadow: var(--glass-rim);
+  backdrop-filter: var(--glass-blur);
+}
+.callTop {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--action);
+  color: var(--action-ink);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.call[data-phase='live'] .avatar {
+  box-shadow: 0 0 0 calc(var(--ava, 0) * 10px + 2px) var(--glow-a);
+}
+.name {
+  margin: 0;
+  font-weight: 650;
+}
+.status {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.status [data-warn='true'] {
+  color: var(--danger);
+  font-weight: 650;
+}
+.meter {
+  --you: 0;
+  --ava: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.meterLabel {
+  min-width: 2rem;
+}
+.bar {
+  position: relative;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-muted);
+}
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--you));
+  border-radius: inherit;
+  background: var(--action);
+}
+.bar[data-who='ava']::after {
+  transform: scaleX(var(--ava));
+  background: var(--status-success);
+}
+.dial,
+.hangup {
+  grid-row: 1;
+  grid-column: 2;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast),
+    background-color var(--duration-standard);
+}
+.dial {
+  background: var(--status-success);
+  color: var(--canvas);
+}
+.hangup {
+  background: var(--danger);
+  color: var(--canvas);
+}
+.dial:hover,
+.hangup:hover {
+  transform: translateY(-1px);
+}
+.dial:focus-visible,
+.hangup:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.error {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control);
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+.callBody {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .callBody {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+.transcript {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.lines {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  max-height: 22rem;
+  min-height: 10rem;
+  margin: 0;
+  padding: 0.85rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.line {
+  max-width: 90%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-panel);
+  background: var(--surface-muted);
+  font-size: 0.95rem;
+}
+.line[data-who='caller'] {
+  justify-self: end;
+  background: var(--action);
+  color: var(--action-ink);
+}
+.who {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+.chip[data-state='run'] {
+  border-color: var(--action);
+  color: var(--action);
+}
+.chip[data-state='ok']::before {
+  content: '✓ ';
+  color: var(--status-success);
+}
+.chip[data-state='fail'] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.side {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Cards */
+.card {
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 32rem);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--glass-rim-small);
+  font-size: 0.9rem;
+}
+.card p {
+  margin: 0;
+}
+.card[data-urgency='high'] {
+  border-color: var(--danger);
+}
+.kicker {
+  margin: 0;
+  color: var(--action);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pill {
+  flex: none;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.pill[data-tone='ok'] {
+  color: var(--status-success);
+}
+.pill[data-tone='warn'] {
+  color: var(--attention);
+}
+.pill[data-tone='hot'] {
+  color: var(--danger);
+}
+.listings {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listing {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+.listingTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.price {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.address {
+  font-weight: 600;
+}
+.meta {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+.fine {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.slot {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--glass-control);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
+button.slot {
+  cursor: pointer;
+}
+button.slot:hover {
+  border-color: var(--action);
+  color: var(--action);
+}
+.handoffTo {
+  font-size: 0.95rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 0.9rem;
+  margin: 0;
+}
+.facts dt {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.next {
+  padding: 0.55rem 0.7rem;
+  border-left: 3px solid var(--action);
+  background: var(--surface-muted);
+}
+@media (max-width: 520px) {
+  .callTop {
+    grid-template-columns: 1fr;
+  }
+  .dial,
+  .hangup {
+    grid-row: auto;
+    grid-column: 1;
+    width: 100%;
+  }
+}

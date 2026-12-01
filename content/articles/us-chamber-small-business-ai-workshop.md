@@ -28,4 +28,4 @@ On September 15, 2026, I led a private AI session for dozens of small-business o
 
 There was no public event page or formal event title. This is my account of the session, not a Chamber endorsement.
 
-The way I’d run a community workshop today: ask participants to bring one task they already do, show them how to try it safely with non-sensitive examples, and help them leave with a repeatable workflow they can use without me. For one-on-one support, I’d sit with the operator and test that workflow against the way the business actually runs.
+If you want a session like this for your own team, everyone brings one task they already do every week. We try it safely on non-sensitive examples, and the team leaves with a workflow it can keep running without me. For one-on-one help, I sit with the owner and test that workflow against how the business actually runs.

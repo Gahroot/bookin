@@ -1,0 +1,1677 @@
+[
+  {
+    "message": "What did we promise Harbor Dental about the launch date?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6.2-sol",
+          "demo": "meeting-memory",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 2267,
+          "inputTokens": 1715,
+          "outputTokens": 53
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_4c0d9d7f801d422e885e20ea8b33ce85",
+          "name": "search_meetings",
+          "label": "Searching meetings for “launch date promise December launch moved go li…”",
+          "args": {
+            "query": "launch date promise December launch moved go live",
+            "person": null,
+            "client": "Harbor Dental",
+            "kind": null,
+            "from": null,
+            "to": null,
+            "limit": 15
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_4c0d9d7f801d422e885e20ea8b33ce85",
+          "name": "search_meetings",
+          "ok": true,
+          "ms": 2,
+          "result": {
+            "scope": {
+              "meetings": 9,
+              "from": "2026-10-19",
+              "to": "2026-11-24"
+            },
+            "hits": [
+              {
+                "ref": "harbor-kickoff-1019@11:20",
+                "cite": "Harbor Dental website kickoff · 19 Oct · 11:20",
+                "meeting": "Harbor Dental website kickoff",
+                "date": "19 Oct 2026",
+                "weekday": "Monday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "We will have the new site live, with online booking, by Monday November 16th, ahead of your holiday rush.",
+                "tags": ["promise"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "standup-1020@00:30",
+                "cite": "Team standup · 20 Oct · 00:30",
+                "meeting": "Team standup",
+                "date": "20 Oct 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Quick one today. Maria, how did the Harbor kickoff go?",
+                "tags": [],
+                "topic": null
+              },
+              {
+                "ref": "standup-1020@00:50",
+                "cite": "Team standup · 20 Oct · 00:50",
+                "meeting": "Team standup",
+                "date": "20 Oct 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "Good, they're excited. I promised November 16th for launch, booking included. Booking is the thing they care about most.",
+                "tags": [],
+                "topic": "launch date"
+              },
+              {
+                "ref": "standup-1027@02:30",
+                "cite": "Team standup · 27 Oct · 02:30",
+                "meeting": "Team standup",
+                "date": "27 Oct 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "So booking might not make the 16th.",
+                "tags": ["risk"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "standup-1027@03:15",
+                "cite": "Team standup · 27 Oct · 03:15",
+                "meeting": "Team standup",
+                "date": "27 Oct 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Let's not alarm them until we know. Priya, push the vendor, and we decide at the November 10th standup.",
+                "tags": ["decision"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "harbor-design-1029@11:10",
+                "cite": "Harbor Dental design review · 29 Oct · 11:10",
+                "meeting": "Harbor Dental design review",
+                "date": "29 Oct 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "We're still on track for the 16th, booking included.",
+                "tags": ["promise"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "standup-1110@02:20",
+                "cite": "Team standup · 10 Nov · 02:20",
+                "meeting": "Team standup",
+                "date": "10 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Priya Shah",
+                "org": "Fernwick Marketing",
+                "text": "My recommendation: launch the site on the 16th with a call-to-book button, and switch on online booking December 7th.",
+                "tags": [],
+                "topic": "launch date"
+              },
+              {
+                "ref": "standup-1110@03:40",
+                "cite": "Team standup · 10 Nov · 03:40",
+                "meeting": "Team standup",
+                "date": "10 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Agreed. Site on the 16th, online booking December 7th.",
+                "tags": ["decision", "change"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "standup-1110@04:10",
+                "cite": "Team standup · 10 Nov · 04:10",
+                "meeting": "Team standup",
+                "date": "10 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Maria, Elena hears this from us this week, not on launch day.",
+                "tags": ["action"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "harbor-checkin-1112@01:30",
+                "cite": "Harbor Dental check-in · 12 Nov · 01:30",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "I want to give you an honest update. The site launches Monday the 16th as promised. Online booking will go live December 7th instead.",
+                "tags": ["change"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "harbor-checkin-1112@06:20",
+                "cite": "Harbor Dental check-in · 12 Nov · 06:20",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "That's fair. Until it's live, the site will have a big Call to book button and a note that online booking is coming December 7th.",
+                "tags": ["promise"],
+                "topic": "online booking"
+              },
+              {
+                "ref": "harbor-checkin-1112@09:30",
+                "cite": "Harbor Dental check-in · 12 Nov · 09:30",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "I can't promise a number today. Dana will decide on a credit by Tuesday the 17th.",
+                "tags": ["promise"],
+                "topic": "budget"
+              },
+              {
+                "ref": "harbor-checkin-1112@12:10",
+                "cite": "Harbor Dental check-in · 12 Nov · 12:10",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "And you'll get a short status email from me every Friday until booking is live.",
+                "tags": ["promise", "action"],
+                "topic": "online booking"
+              },
+              {
+                "ref": "standup-1117@00:30",
+                "cite": "Team standup · 17 Nov · 00:30",
+                "meeting": "Team standup",
+                "date": "17 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Priya Shah",
+                "org": "Fernwick Marketing",
+                "text": "Harbor went live yesterday morning. Booking testing is on track for December 7th.",
+                "tags": ["done"],
+                "topic": "launch date"
+              },
+              {
+                "ref": "harbor-call-1119@09:15",
+                "cite": "Harbor Dental client call · 19 Nov · 09:15",
+                "meeting": "Harbor Dental client call",
+                "date": "19 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Priya Shah",
+                "org": "Fernwick Marketing",
+                "text": "Yes. Testing is going well. December 7th.",
+                "tags": ["promise"],
+                "topic": "online booking"
+              }
+            ],
+            "topics": [
+              {
+                "topic": "launch date",
+                "meetings": 7,
+                "moments": 10
+              },
+              {
+                "topic": "budget",
+                "meetings": 5,
+                "moments": 5
+              },
+              {
+                "topic": "online booking",
+                "meetings": 3,
+                "moments": 6
+              },
+              {
+                "topic": "photos",
+                "meetings": 2,
+                "moments": 2
+              },
+              {
+                "topic": "google business profile",
+                "meetings": 2,
+                "moments": 2
+              },
+              {
+                "topic": "mobile menu",
+                "meetings": 1,
+                "moments": 1
+              }
+            ],
+            "totalMatches": 29
+          },
+          "citations": [
+            {
+              "id": "harbor-kickoff-1019@11:20",
+              "title": "Harbor Dental website kickoff · 19 Oct 2026 · Maria Chen",
+              "quote": "We will have the new site live, with online booking, by Monday November 16th, ahead of your holiday rush."
+            },
+            {
+              "id": "standup-1020@00:30",
+              "title": "Team standup · 20 Oct 2026 · Dana Ruiz",
+              "quote": "Quick one today. Maria, how did the Harbor kickoff go?"
+            },
+            {
+              "id": "standup-1020@00:50",
+              "title": "Team standup · 20 Oct 2026 · Maria Chen",
+              "quote": "Good, they're excited. I promised November 16th for launch, booking included. Booking is the thing they care about most."
+            },
+            {
+              "id": "standup-1027@02:30",
+              "title": "Team standup · 27 Oct 2026 · Maria Chen",
+              "quote": "So booking might not make the 16th."
+            },
+            {
+              "id": "standup-1027@03:15",
+              "title": "Team standup · 27 Oct 2026 · Dana Ruiz",
+              "quote": "Let's not alarm them until we know. Priya, push the vendor, and we decide at the November 10th standup."
+            },
+            {
+              "id": "harbor-design-1029@11:10",
+              "title": "Harbor Dental design review · 29 Oct 2026 · Maria Chen",
+              "quote": "We're still on track for the 16th, booking included."
+            },
+            {
+              "id": "standup-1110@02:20",
+              "title": "Team standup · 10 Nov 2026 · Priya Shah",
+              "quote": "My recommendation: launch the site on the 16th with a call-to-book button, and switch on online booking December 7th."
+            },
+            {
+              "id": "standup-1110@03:40",
+              "title": "Team standup · 10 Nov 2026 · Dana Ruiz",
+              "quote": "Agreed. Site on the 16th, online booking December 7th."
+            },
+            {
+              "id": "standup-1110@04:10",
+              "title": "Team standup · 10 Nov 2026 · Dana Ruiz",
+              "quote": "Maria, Elena hears this from us this week, not on launch day."
+            },
+            {
+              "id": "harbor-checkin-1112@01:30",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Maria Chen",
+              "quote": "I want to give you an honest update. The site launches Monday the 16th as promised. Online booking will go live December 7th instead."
+            },
+            {
+              "id": "harbor-checkin-1112@06:20",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Maria Chen",
+              "quote": "That's fair. Until it's live, the site will have a big Call to book button and a note that online booking is coming December 7th."
+            },
+            {
+              "id": "harbor-checkin-1112@09:30",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Maria Chen",
+              "quote": "I can't promise a number today. Dana will decide on a credit by Tuesday the 17th."
+            },
+            {
+              "id": "harbor-checkin-1112@12:10",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Maria Chen",
+              "quote": "And you'll get a short status email from me every Friday until booking is live."
+            },
+            {
+              "id": "standup-1117@00:30",
+              "title": "Team standup · 17 Nov 2026 · Priya Shah",
+              "quote": "Harbor went live yesterday morning. Booking testing is on track for December 7th."
+            },
+            {
+              "id": "harbor-call-1119@09:15",
+              "title": "Harbor Dental client call · 19 Nov 2026 · Priya Shah",
+              "quote": "Yes. Testing is going well. December 7th."
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_4c0d9d7f801d422e885e20ea8b33ce85",
+          "name": "search_meetings",
+          "ui": {
+            "kind": "search",
+            "query": "launch date promise December launch moved go live",
+            "scope": 9,
+            "found": 29,
+            "meetings": 8,
+            "hits": [
+              {
+                "ref": "harbor-kickoff-1019@11:20",
+                "meetingId": "harbor-kickoff-1019",
+                "meeting": "Harbor Dental website kickoff",
+                "date": "19 Oct",
+                "t": "11:20",
+                "speaker": "Maria Chen",
+                "text": "We will have the new site live, with online booking, by Monday November 16th, ahead of your holiday rush.",
+                "tags": ["promise"]
+              },
+              {
+                "ref": "standup-1020@00:30",
+                "meetingId": "standup-1020",
+                "meeting": "Team standup",
+                "date": "20 Oct",
+                "t": "00:30",
+                "speaker": "Dana Ruiz",
+                "text": "Quick one today. Maria, how did the Harbor kickoff go?",
+                "tags": []
+              },
+              {
+                "ref": "standup-1020@00:50",
+                "meetingId": "standup-1020",
+                "meeting": "Team standup",
+                "date": "20 Oct",
+                "t": "00:50",
+                "speaker": "Maria Chen",
+                "text": "Good, they're excited. I promised November 16th for launch, booking included. Booking is the thing they care about most.",
+                "tags": []
+              },
+              {
+                "ref": "standup-1027@02:30",
+                "meetingId": "standup-1027",
+                "meeting": "Team standup",
+                "date": "27 Oct",
+                "t": "02:30",
+                "speaker": "Maria Chen",
+                "text": "So booking might not make the 16th.",
+                "tags": ["risk"]
+              },
+              {
+                "ref": "standup-1027@03:15",
+                "meetingId": "standup-1027",
+                "meeting": "Team standup",
+                "date": "27 Oct",
+                "t": "03:15",
+                "speaker": "Dana Ruiz",
+                "text": "Let's not alarm them until we know. Priya, push the vendor, and we decide at the November 10th standup.",
+                "tags": ["decision"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Maria Chen originally promised Harbor Dental"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " that the **new website, “with online booking"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ",” would go live by Monday, 16 Nov**, ahead"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " of the holiday rush. `Harbor Dental website"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " kickoff · 19 Oct · 11:20`\n\n- On 27 Oct,"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " Maria flagged internally that booking “"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "might not make the 16th,” but on 29 Oct she"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " still told Harbor Dental they were “on track"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " for the 16th, booking included.” `Team stand"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "up · 27 Oct · 02:30` `Harbor Dental design"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " review · 29 Oct · 11:10`\n- On 12 Nov, Maria"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " told Harbor Dental the **website would still"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " launch on 16 Nov**, but **online booking"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " would go live on 7 Dec instead**. She promised"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " a “Call to book” button and a note with"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " the new booking date in the meantime. `"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Harbor Dental check-in · 12 Nov · 01:30`"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " `Harbor Dental check-in · 12 Nov · 06:20"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "`\n- Priya Shah confirmed the site went live"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " on 16 Nov and reaffirmed 7 Dec for online"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " booking on the 19 Nov client call. `Team"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " standup · 17 Nov · 00:30` `Harbor Dental"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " client call · 19 Nov · 09:15`"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 7019,
+          "inputTokens": 3406,
+          "outputTokens": 275
+        }
+      }
+    ]
+  },
+  {
+    "message": "Which client concerns came up more than once this month?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6.2-sol",
+          "demo": "meeting-memory",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 2607,
+          "inputTokens": 1715,
+          "outputTokens": 58
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_d8f92d9759be4951947cc04fb9476c7f",
+          "name": "search_meetings",
+          "label": "Searching meetings for “client concern worried risk repeated”",
+          "args": {
+            "query": "client concern worried risk repeated",
+            "person": null,
+            "client": null,
+            "kind": "client",
+            "from": "2026-11-01",
+            "to": "2026-11-30",
+            "limit": 15
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_d8f92d9759be4951947cc04fb9476c7f",
+          "name": "search_meetings",
+          "ok": true,
+          "ms": 0,
+          "result": {
+            "scope": {
+              "meetings": 4,
+              "from": "2026-11-05",
+              "to": "2026-11-23"
+            },
+            "hits": [
+              {
+                "ref": "juniper-checkin-1105@01:10",
+                "cite": "Juniper Hill Bakery check-in · 5 Nov · 01:10",
+                "meeting": "Juniper Hill Bakery check-in",
+                "date": "5 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Juniper Hill Bakery",
+                "speaker": "Rosa Delgado",
+                "org": "Juniper Hill Bakery",
+                "text": "The Monday reports came, thank you. But I still can't tell what's working. Same problem as last month.",
+                "tags": ["concern"],
+                "topic": "reports"
+              },
+              {
+                "ref": "juniper-checkin-1105@05:30",
+                "cite": "Juniper Hill Bakery check-in · 5 Nov · 05:30",
+                "meeting": "Juniper Hill Bakery check-in",
+                "date": "5 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Juniper Hill Bakery",
+                "speaker": "Rosa Delgado",
+                "org": "Juniper Hill Bakery",
+                "text": "And spend is still higher than I'd like for what's coming in.",
+                "tags": ["concern"],
+                "topic": "ad spend"
+              },
+              {
+                "ref": "harbor-checkin-1112@04:45",
+                "cite": "Harbor Dental check-in · 12 Nov · 04:45",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Elena Voss",
+                "org": "Harbor Dental",
+                "text": "This is the thing patients ask for most. I'm disappointed. We were told the 16th twice.",
+                "tags": ["concern"],
+                "topic": "online booking"
+              },
+              {
+                "ref": "harbor-checkin-1112@08:50",
+                "cite": "Harbor Dental check-in · 12 Nov · 08:50",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Elena Voss",
+                "org": "Harbor Dental",
+                "text": "We're paying for something that isn't there yet. I'd like that reflected in the invoice.",
+                "tags": ["concern"],
+                "topic": "budget"
+              },
+              {
+                "ref": "harbor-call-1119@04:30",
+                "cite": "Harbor Dental client call · 19 Nov · 04:30",
+                "meeting": "Harbor Dental client call",
+                "date": "19 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Mark Tan",
+                "org": "Harbor Dental",
+                "text": "One problem: on my iPhone the menu doesn't close after you tap a page.",
+                "tags": ["concern"],
+                "topic": "mobile menu"
+              },
+              {
+                "ref": "harbor-call-1119@08:40",
+                "cite": "Harbor Dental client call · 19 Nov · 08:40",
+                "meeting": "Harbor Dental client call",
+                "date": "19 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Elena Voss",
+                "org": "Harbor Dental",
+                "text": "Booking is still what patients ask about. Is December 7th still solid?",
+                "tags": ["concern"],
+                "topic": "online booking"
+              },
+              {
+                "ref": "juniper-checkin-1123@06:20",
+                "cite": "Juniper Hill Bakery check-in · 23 Nov · 06:20",
+                "meeting": "Juniper Hill Bakery check-in",
+                "date": "23 Nov 2026",
+                "weekday": "Monday",
+                "kind": "client",
+                "client": "Juniper Hill Bakery",
+                "speaker": "Rosa Delgado",
+                "org": "Juniper Hill Bakery",
+                "text": "My worry now: we're spending on ads, but I can't see whether walk-in customers came from them.",
+                "tags": ["concern"],
+                "topic": "ad spend"
+              }
+            ],
+            "topics": [
+              {
+                "topic": "online booking",
+                "meetings": 2,
+                "moments": 2
+              },
+              {
+                "topic": "ad spend",
+                "meetings": 2,
+                "moments": 2
+              },
+              {
+                "topic": "reports",
+                "meetings": 1,
+                "moments": 1
+              },
+              {
+                "topic": "mobile menu",
+                "meetings": 1,
+                "moments": 1
+              },
+              {
+                "topic": "budget",
+                "meetings": 1,
+                "moments": 1
+              }
+            ],
+            "totalMatches": 7
+          },
+          "citations": [
+            {
+              "id": "juniper-checkin-1105@01:10",
+              "title": "Juniper Hill Bakery check-in · 5 Nov 2026 · Rosa Delgado",
+              "quote": "The Monday reports came, thank you. But I still can't tell what's working. Same problem as last month."
+            },
+            {
+              "id": "juniper-checkin-1105@05:30",
+              "title": "Juniper Hill Bakery check-in · 5 Nov 2026 · Rosa Delgado",
+              "quote": "And spend is still higher than I'd like for what's coming in."
+            },
+            {
+              "id": "harbor-checkin-1112@04:45",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Elena Voss",
+              "quote": "This is the thing patients ask for most. I'm disappointed. We were told the 16th twice."
+            },
+            {
+              "id": "harbor-checkin-1112@08:50",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Elena Voss",
+              "quote": "We're paying for something that isn't there yet. I'd like that reflected in the invoice."
+            },
+            {
+              "id": "harbor-call-1119@04:30",
+              "title": "Harbor Dental client call · 19 Nov 2026 · Mark Tan",
+              "quote": "One problem: on my iPhone the menu doesn't close after you tap a page."
+            },
+            {
+              "id": "harbor-call-1119@08:40",
+              "title": "Harbor Dental client call · 19 Nov 2026 · Elena Voss",
+              "quote": "Booking is still what patients ask about. Is December 7th still solid?"
+            },
+            {
+              "id": "juniper-checkin-1123@06:20",
+              "title": "Juniper Hill Bakery check-in · 23 Nov 2026 · Rosa Delgado",
+              "quote": "My worry now: we're spending on ads, but I can't see whether walk-in customers came from them."
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_d8f92d9759be4951947cc04fb9476c7f",
+          "name": "search_meetings",
+          "ui": {
+            "kind": "search",
+            "query": "client concern worried risk repeated",
+            "scope": 4,
+            "found": 7,
+            "meetings": 4,
+            "hits": [
+              {
+                "ref": "juniper-checkin-1105@01:10",
+                "meetingId": "juniper-checkin-1105",
+                "meeting": "Juniper Hill Bakery check-in",
+                "date": "5 Nov",
+                "t": "01:10",
+                "speaker": "Rosa Delgado",
+                "text": "The Monday reports came, thank you. But I still can't tell what's working. Same problem as last month.",
+                "tags": ["concern"]
+              },
+              {
+                "ref": "juniper-checkin-1105@05:30",
+                "meetingId": "juniper-checkin-1105",
+                "meeting": "Juniper Hill Bakery check-in",
+                "date": "5 Nov",
+                "t": "05:30",
+                "speaker": "Rosa Delgado",
+                "text": "And spend is still higher than I'd like for what's coming in.",
+                "tags": ["concern"]
+              },
+              {
+                "ref": "harbor-checkin-1112@04:45",
+                "meetingId": "harbor-checkin-1112",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov",
+                "t": "04:45",
+                "speaker": "Elena Voss",
+                "text": "This is the thing patients ask for most. I'm disappointed. We were told the 16th twice.",
+                "tags": ["concern"]
+              },
+              {
+                "ref": "harbor-checkin-1112@08:50",
+                "meetingId": "harbor-checkin-1112",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov",
+                "t": "08:50",
+                "speaker": "Elena Voss",
+                "text": "We're paying for something that isn't there yet. I'd like that reflected in the invoice.",
+                "tags": ["concern"]
+              },
+              {
+                "ref": "harbor-call-1119@04:30",
+                "meetingId": "harbor-call-1119",
+                "meeting": "Harbor Dental client call",
+                "date": "19 Nov",
+                "t": "04:30",
+                "speaker": "Mark Tan",
+                "text": "One problem: on my iPhone the menu doesn't close after you tap a page.",
+                "tags": ["concern"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Two client concerns came up in more than"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " one November meeting: **Harbor Dental’s"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " online booking delay** and **Juniper Hill"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " Bakery’s ad spend and unclear returns**"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ". `Harbor Dental check-in · 12 Nov · 04:"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "45` `Harbor Dental client call · 19 Nov ·"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " 08:40` `Juniper Hill Bakery check-in · "
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "5 Nov · 05:30` `Juniper Hill Bakery check"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "-in · 23 Nov · 06:20`\n\n- **Harbor Dental"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " — online booking.** On 12 Nov, Elena Voss"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " said booking was what patients asked for"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " most and that “we were told the 16th twice"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ".” On 19 Nov, she said patients were still"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " asking and wanted to know whether 7 Dec"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " was “still solid.” `Harbor Dental check"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "-in · 12 Nov · 04:45` `Harbor Dental client"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " call · 19 Nov · 08:40`\n- **Juniper Hill"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " Bakery — ad spend and returns.** On 5 Nov"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ", Rosa Delgado said spend was “higher than"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " I’d like for what’s coming in.” On 23 Nov"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ", she said she still couldn’t tell whether"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " walk-in customers “came from” the ads. `"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Juniper Hill Bakery check-in · 5 Nov · 05"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ":30` `Juniper Hill Bakery check-in · 23 Nov"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " · 06:20`"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 10368,
+          "inputTokens": 2639,
+          "outputTokens": 291
+        }
+      }
+    ]
+  },
+  {
+    "message": "What action items does Maria still owe?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6.2-sol",
+          "demo": "meeting-memory",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 1710,
+          "inputTokens": 1712,
+          "outputTokens": 27
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_ad0c766086aa4619a91a4a24be8e4de4",
+          "name": "list_action_items",
+          "label": "Checking open action items for Maria",
+          "args": {
+            "owner": "Maria",
+            "client": null,
+            "status": "open"
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_ad0c766086aa4619a91a4a24be8e4de4",
+          "name": "list_action_items",
+          "ok": true,
+          "ms": 0,
+          "result": {
+            "asOf": "30 Nov 2026",
+            "count": 3,
+            "items": [
+              {
+                "id": "A12",
+                "owner": "Maria Chen",
+                "task": "Friday status email to Harbor until online booking is live",
+                "client": "Harbor Dental",
+                "due": "4 Dec 2026",
+                "status": "open",
+                "overdue": false,
+                "source": {
+                  "ref": "harbor-checkin-1112@12:10",
+                  "cite": "Harbor Dental check-in · 12 Nov · 12:10",
+                  "quote": "And you'll get a short status email from me every Friday until booking is live."
+                },
+                "updates": [
+                  {
+                    "ref": "harbor-call-1119@21:30",
+                    "cite": "Harbor Dental client call · 19 Nov · 21:30",
+                    "note": "Elena finds them helpful"
+                  },
+                  {
+                    "ref": "standup-1124@07:30",
+                    "cite": "Team standup · 24 Nov · 07:30",
+                    "note": "Ongoing; next one this Friday"
+                  }
+                ],
+                "latest": "Ongoing; next one this Friday"
+              },
+              {
+                "id": "A15",
+                "owner": "Maria Chen",
+                "task": "Send Ben the Oakridge kickoff agenda",
+                "client": "Oakridge Pet Clinic",
+                "due": "30 Nov 2026",
+                "status": "open",
+                "overdue": false,
+                "source": {
+                  "ref": "standup-1117@09:40",
+                  "cite": "Team standup · 17 Nov · 09:40",
+                  "quote": "Maria, you'll run the Oakridge kickoff. Get an agenda to Ben by November 30th."
+                },
+                "updates": [
+                  {
+                    "ref": "standup-1124@07:30",
+                    "cite": "Team standup · 24 Nov · 07:30",
+                    "note": "Still due 30 Nov"
+                  }
+                ],
+                "latest": "Still due 30 Nov"
+              },
+              {
+                "id": "A17",
+                "owner": "Maria Chen",
+                "task": "Update Harbor's Google Business profile (new site, holiday hours)",
+                "client": "Harbor Dental",
+                "due": "27 Nov 2026",
+                "status": "open",
+                "overdue": true,
+                "source": {
+                  "ref": "harbor-call-1119@17:00",
+                  "cite": "Harbor Dental client call · 19 Nov · 17:00",
+                  "quote": "Yes, I'll have that done by Tuesday the 24th."
+                },
+                "updates": [
+                  {
+                    "ref": "standup-1124@01:50",
+                    "cite": "Team standup · 24 Nov · 01:50",
+                    "note": "Missed 24 Nov; moved to 27 Nov"
+                  }
+                ],
+                "latest": "Missed 24 Nov; moved to 27 Nov"
+              }
+            ]
+          },
+          "citations": [
+            {
+              "id": "harbor-checkin-1112@12:10",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Maria Chen",
+              "quote": "And you'll get a short status email from me every Friday until booking is live."
+            },
+            {
+              "id": "harbor-call-1119@21:30",
+              "title": "Harbor Dental client call · 19 Nov 2026 · Elena Voss",
+              "quote": "The Friday emails have been helpful. Keep those coming."
+            },
+            {
+              "id": "standup-1124@07:30",
+              "title": "Team standup · 24 Nov 2026 · Maria Chen",
+              "quote": "Yes, the 30th. And Harbor's Friday email goes out this week as usual."
+            },
+            {
+              "id": "standup-1117@09:40",
+              "title": "Team standup · 17 Nov 2026 · Dana Ruiz",
+              "quote": "Maria, you'll run the Oakridge kickoff. Get an agenda to Ben by November 30th."
+            },
+            {
+              "id": "standup-1124@07:30",
+              "title": "Team standup · 24 Nov 2026 · Maria Chen",
+              "quote": "Yes, the 30th. And Harbor's Friday email goes out this week as usual."
+            },
+            {
+              "id": "harbor-call-1119@17:00",
+              "title": "Harbor Dental client call · 19 Nov 2026 · Maria Chen",
+              "quote": "Yes, I'll have that done by Tuesday the 24th."
+            },
+            {
+              "id": "standup-1124@01:50",
+              "title": "Team standup · 24 Nov 2026 · Maria Chen",
+              "quote": "I didn't get to Harbor's Google Business profile. New date is Friday the 27th."
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_ad0c766086aa4619a91a4a24be8e4de4",
+          "name": "list_action_items",
+          "ui": {
+            "kind": "actions",
+            "title": "Open action items · Maria",
+            "asOf": "30 Nov 2026",
+            "items": [
+              {
+                "id": "A12",
+                "owner": "Maria Chen",
+                "task": "Friday status email to Harbor until online booking is live",
+                "client": "Harbor Dental",
+                "due": "4 Dec 2026",
+                "status": "open",
+                "overdue": false,
+                "source": "harbor-checkin-1112@12:10",
+                "sourceCite": "Harbor Dental check-in · 12 Nov · 12:10",
+                "latest": "Ongoing; next one this Friday"
+              },
+              {
+                "id": "A15",
+                "owner": "Maria Chen",
+                "task": "Send Ben the Oakridge kickoff agenda",
+                "client": "Oakridge Pet Clinic",
+                "due": "30 Nov 2026",
+                "status": "open",
+                "overdue": false,
+                "source": "standup-1117@09:40",
+                "sourceCite": "Team standup · 17 Nov · 09:40",
+                "latest": "Still due 30 Nov"
+              },
+              {
+                "id": "A17",
+                "owner": "Maria Chen",
+                "task": "Update Harbor's Google Business profile (new site, holiday hours)",
+                "client": "Harbor Dental",
+                "due": "27 Nov 2026",
+                "status": "open",
+                "overdue": true,
+                "source": "harbor-call-1119@17:00",
+                "sourceCite": "Harbor Dental client call · 19 Nov · 17:00",
+                "latest": "Missed 24 Nov; moved to 27 Nov"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 2156,
+          "inputTokens": 2255,
+          "outputTokens": 56
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_a86155c9ae624c86badba48b73584740",
+          "name": "search_meetings",
+          "label": "Searching meetings for “Maria Google Business 27 Nov Oakridge agenda Be…”",
+          "args": {
+            "query": "Maria Google Business 27 Nov Oakridge agenda Ben Friday status email",
+            "person": null,
+            "client": null,
+            "kind": null,
+            "from": null,
+            "to": null,
+            "limit": 8
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_a86155c9ae624c86badba48b73584740",
+          "name": "search_meetings",
+          "ok": true,
+          "ms": 1,
+          "result": {
+            "scope": {
+              "meetings": 14,
+              "from": "2026-10-19",
+              "to": "2026-11-24"
+            },
+            "hits": [
+              {
+                "ref": "oakridge-sales-1102@01:30",
+                "cite": "Oakridge Pet Clinic intro call · 2 Nov · 01:30",
+                "meeting": "Oakridge Pet Clinic intro call",
+                "date": "2 Nov 2026",
+                "weekday": "Monday",
+                "kind": "sales",
+                "client": "Oakridge Pet Clinic",
+                "speaker": "Ben Hale",
+                "org": "Oakridge Pet Clinic",
+                "text": "We're the only vet in Oakridge open Saturdays and nobody knows it. We don't show up on Google Maps.",
+                "tags": [],
+                "topic": null
+              },
+              {
+                "ref": "harbor-checkin-1112@12:10",
+                "cite": "Harbor Dental check-in · 12 Nov · 12:10",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "And you'll get a short status email from me every Friday until booking is live.",
+                "tags": ["promise", "action"],
+                "topic": "online booking"
+              },
+              {
+                "ref": "standup-1117@03:20",
+                "cite": "Team standup · 17 Nov · 03:20",
+                "meeting": "Team standup",
+                "date": "17 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "Will do. I sent Harbor the first Friday status email last week.",
+                "tags": [],
+                "topic": null
+              },
+              {
+                "ref": "standup-1117@06:30",
+                "cite": "Team standup · 17 Nov · 06:30",
+                "meeting": "Team standup",
+                "date": "17 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Oakridge signed on Friday. We start December 1st, month to month after three months, like I promised Ben.",
+                "tags": [],
+                "topic": "contract"
+              },
+              {
+                "ref": "standup-1117@09:40",
+                "cite": "Team standup · 17 Nov · 09:40",
+                "meeting": "Team standup",
+                "date": "17 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Maria, you'll run the Oakridge kickoff. Get an agenda to Ben by November 30th.",
+                "tags": ["action"],
+                "topic": null
+              },
+              {
+                "ref": "harbor-call-1119@17:00",
+                "cite": "Harbor Dental client call · 19 Nov · 17:00",
+                "meeting": "Harbor Dental client call",
+                "date": "19 Nov 2026",
+                "weekday": "Thursday",
+                "kind": "client",
+                "client": "Harbor Dental",
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "Yes, I'll have that done by Tuesday the 24th.",
+                "tags": ["promise", "action"],
+                "topic": "google business profile"
+              },
+              {
+                "ref": "standup-1124@01:50",
+                "cite": "Team standup · 24 Nov · 01:50",
+                "meeting": "Team standup",
+                "date": "24 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Maria Chen",
+                "org": "Fernwick Marketing",
+                "text": "I didn't get to Harbor's Google Business profile. New date is Friday the 27th.",
+                "tags": ["change"],
+                "topic": "google business profile"
+              },
+              {
+                "ref": "standup-1124@07:15",
+                "cite": "Team standup · 24 Nov · 07:15",
+                "meeting": "Team standup",
+                "date": "24 Nov 2026",
+                "weekday": "Tuesday",
+                "kind": "internal",
+                "client": null,
+                "speaker": "Dana Ruiz",
+                "org": "Fernwick Marketing",
+                "text": "Maria, the Oakridge agenda is still due the 30th, right?",
+                "tags": [],
+                "topic": null
+              }
+            ],
+            "topics": [
+              {
+                "topic": "postcards",
+                "meetings": 6,
+                "moments": 6
+              },
+              {
+                "topic": "launch date",
+                "meetings": 6,
+                "moments": 6
+              },
+              {
+                "topic": "budget",
+                "meetings": 5,
+                "moments": 5
+              },
+              {
+                "topic": "google business profile",
+                "meetings": 2,
+                "moments": 4
+              },
+              {
+                "topic": "online booking",
+                "meetings": 2,
+                "moments": 3
+              },
+              {
+                "topic": "contract",
+                "meetings": 2,
+                "moments": 2
+              }
+            ],
+            "totalMatches": 57
+          },
+          "citations": [
+            {
+              "id": "oakridge-sales-1102@01:30",
+              "title": "Oakridge Pet Clinic intro call · 2 Nov 2026 · Ben Hale",
+              "quote": "We're the only vet in Oakridge open Saturdays and nobody knows it. We don't show up on Google Maps."
+            },
+            {
+              "id": "harbor-checkin-1112@12:10",
+              "title": "Harbor Dental check-in · 12 Nov 2026 · Maria Chen",
+              "quote": "And you'll get a short status email from me every Friday until booking is live."
+            },
+            {
+              "id": "standup-1117@03:20",
+              "title": "Team standup · 17 Nov 2026 · Maria Chen",
+              "quote": "Will do. I sent Harbor the first Friday status email last week."
+            },
+            {
+              "id": "standup-1117@06:30",
+              "title": "Team standup · 17 Nov 2026 · Dana Ruiz",
+              "quote": "Oakridge signed on Friday. We start December 1st, month to month after three months, like I promised Ben."
+            },
+            {
+              "id": "standup-1117@09:40",
+              "title": "Team standup · 17 Nov 2026 · Dana Ruiz",
+              "quote": "Maria, you'll run the Oakridge kickoff. Get an agenda to Ben by November 30th."
+            },
+            {
+              "id": "harbor-call-1119@17:00",
+              "title": "Harbor Dental client call · 19 Nov 2026 · Maria Chen",
+              "quote": "Yes, I'll have that done by Tuesday the 24th."
+            },
+            {
+              "id": "standup-1124@01:50",
+              "title": "Team standup · 24 Nov 2026 · Maria Chen",
+              "quote": "I didn't get to Harbor's Google Business profile. New date is Friday the 27th."
+            },
+            {
+              "id": "standup-1124@07:15",
+              "title": "Team standup · 24 Nov 2026 · Dana Ruiz",
+              "quote": "Maria, the Oakridge agenda is still due the 30th, right?"
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_a86155c9ae624c86badba48b73584740",
+          "name": "search_meetings",
+          "ui": {
+            "kind": "search",
+            "query": "Maria Google Business 27 Nov Oakridge agenda Ben Friday status email",
+            "scope": 14,
+            "found": 57,
+            "meetings": 5,
+            "hits": [
+              {
+                "ref": "oakridge-sales-1102@01:30",
+                "meetingId": "oakridge-sales-1102",
+                "meeting": "Oakridge Pet Clinic intro call",
+                "date": "2 Nov",
+                "t": "01:30",
+                "speaker": "Ben Hale",
+                "text": "We're the only vet in Oakridge open Saturdays and nobody knows it. We don't show up on Google Maps.",
+                "tags": []
+              },
+              {
+                "ref": "harbor-checkin-1112@12:10",
+                "meetingId": "harbor-checkin-1112",
+                "meeting": "Harbor Dental check-in",
+                "date": "12 Nov",
+                "t": "12:10",
+                "speaker": "Maria Chen",
+                "text": "And you'll get a short status email from me every Friday until booking is live.",
+                "tags": ["promise", "action"]
+              },
+              {
+                "ref": "standup-1117@03:20",
+                "meetingId": "standup-1117",
+                "meeting": "Team standup",
+                "date": "17 Nov",
+                "t": "03:20",
+                "speaker": "Maria Chen",
+                "text": "Will do. I sent Harbor the first Friday status email last week.",
+                "tags": []
+              },
+              {
+                "ref": "standup-1117@06:30",
+                "meetingId": "standup-1117",
+                "meeting": "Team standup",
+                "date": "17 Nov",
+                "t": "06:30",
+                "speaker": "Dana Ruiz",
+                "text": "Oakridge signed on Friday. We start December 1st, month to month after three months, like I promised Ben.",
+                "tags": []
+              },
+              {
+                "ref": "standup-1117@09:40",
+                "meetingId": "standup-1117",
+                "meeting": "Team standup",
+                "date": "17 Nov",
+                "t": "09:40",
+                "speaker": "Dana Ruiz",
+                "text": "Maria, you'll run the Oakridge kickoff. Get an agenda to Ben by November 30th.",
+                "tags": ["action"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Maria Chen has **three open action items"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "** as of 30 Nov: one overdue, one due today"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": ", and one recurring. `Team standup · 24 Nov"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " · 01:50` `Team standup · 24 Nov · 07:30"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "`\n\n- **Overdue — Update Harbor Dental’s Google"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " Business Profile** with the new site and"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " holiday hours. Maria originally promised"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " it “by Tuesday the 24th,” then said she"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " hadn’t gotten to it and moved the deadline"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " to 27 Nov. It’s still open. `Harbor Dental"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " client call · 19 Nov · 17:00` `Team stand"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "up · 24 Nov · 01:50`\n- **Due today, 30 Nov"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " — Send Ben the Oakridge Pet Clinic kickoff"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " agenda.** `Team standup · 17 Nov · 09:40"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "` `Team standup · 24 Nov · 07:30`\n- **Next"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " due 4 Dec — Send Harbor Dental its Friday"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " status email.** Maria promised a “short"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " status email … every Friday until booking"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " is live.” `Harbor Dental check-in · 12 Nov"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " · 12:10` `Team standup · 24 Nov · 07:30"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "`"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 2,
+          "ms": 6850,
+          "inputTokens": 3226,
+          "outputTokens": 253
+        }
+      }
+    ]
+  }
+]

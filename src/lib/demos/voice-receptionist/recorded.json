@@ -1,0 +1,379 @@
+[
+  {
+    "message": "Do you have any 3-bedroom homes under $700k?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6.2-sol",
+          "demo": "voice-receptionist",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 2239,
+          "inputTokens": 1340,
+          "outputTokens": 40
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_2cd0383b18bb4482af6aa4739c818c24",
+          "name": "search_listings",
+          "label": "Checking listings…",
+          "args": {
+            "area": null,
+            "max_price": 700000,
+            "min_beds": 3,
+            "property_type": null,
+            "keywords": null
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_2cd0383b18bb4482af6aa4739c818c24",
+          "name": "search_listings",
+          "ok": true,
+          "ms": 3,
+          "result": {
+            "count": 3,
+            "listings": [
+              {
+                "id": "HL-101",
+                "address": "14 Linden Court",
+                "area": "Birch Hill",
+                "type": "house",
+                "status": "Active",
+                "price": 649000,
+                "price_text": "$649,000",
+                "beds": 3,
+                "baths": 2,
+                "sqft": 1780,
+                "agent": "Marcus Bell"
+              },
+              {
+                "id": "HL-104",
+                "address": "61 Mill Road",
+                "area": "Old Town",
+                "type": "house",
+                "status": "Pending, accepting backup offers",
+                "price": 574000,
+                "price_text": "$574,000",
+                "beds": 3,
+                "baths": 1.5,
+                "sqft": 1520,
+                "agent": "Jordan Reyes"
+              },
+              {
+                "id": "HL-106",
+                "address": "418 Ridge View Drive",
+                "area": "Birch Hill",
+                "type": "townhome",
+                "status": "Coming soon",
+                "price": 612000,
+                "price_text": "$612,000",
+                "beds": 3,
+                "baths": 2.5,
+                "sqft": 1690,
+                "agent": "Marcus Bell"
+              }
+            ],
+            "data": "Synthetic demo data: Harborline Realty and this listing are invented."
+          },
+          "citations": [
+            {
+              "id": "HL-101",
+              "title": "Listing sheet · 14 Linden Court (synthetic)",
+              "source": "Harborline Realty demo MLS"
+            },
+            {
+              "id": "HL-104",
+              "title": "Listing sheet · 61 Mill Road (synthetic)",
+              "source": "Harborline Realty demo MLS"
+            },
+            {
+              "id": "HL-106",
+              "title": "Listing sheet · 418 Ridge View Drive (synthetic)",
+              "source": "Harborline Realty demo MLS"
+            }
+          ]
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_2cd0383b18bb4482af6aa4739c818c24",
+          "name": "search_listings",
+          "ui": {
+            "kind": "listings",
+            "exact": true,
+            "listings": [
+              {
+                "id": "HL-101",
+                "address": "14 Linden Court",
+                "area": "Birch Hill",
+                "type": "house",
+                "status": "Active",
+                "price": 649000,
+                "price_text": "$649,000",
+                "beds": 3,
+                "baths": 2,
+                "sqft": 1780,
+                "agent": "Marcus Bell"
+              },
+              {
+                "id": "HL-104",
+                "address": "61 Mill Road",
+                "area": "Old Town",
+                "type": "house",
+                "status": "Pending, accepting backup offers",
+                "price": 574000,
+                "price_text": "$574,000",
+                "beds": 3,
+                "baths": 1.5,
+                "sqft": 1520,
+                "agent": "Jordan Reyes"
+              },
+              {
+                "id": "HL-106",
+                "address": "418 Ridge View Drive",
+                "area": "Birch Hill",
+                "type": "townhome",
+                "status": "Coming soon",
+                "price": 612000,
+                "price_text": "$612,000",
+                "beds": 3,
+                "baths": 2.5,
+                "sqft": 1690,
+                "agent": "Marcus Bell"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Yes! **14 Linden Court** in Birch Hill is"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " an active 3-bedroom house listed at **$"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "649,000**. Two other 3-bedroom options are"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " **418 Ridge View Drive** in Birch Hill (**"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "$612,000**, coming soon) and **61 Mill Road"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "** in Old Town (**$574,000**, pending but"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " accepting backup offers). Would you like"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " to see showing times for 14 Linden Court"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "?"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 3207,
+          "inputTokens": 1605,
+          "outputTokens": 89
+        }
+      }
+    ]
+  },
+  {
+    "message": "I'm thinking of selling my house in Old Town. Can I meet with someone this week?",
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "model": "gpt-6.2-sol",
+          "demo": "voice-receptionist",
+          "runtime": "Codex subscription"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 0,
+          "ms": 1908,
+          "inputTokens": 1345,
+          "outputTokens": 31
+        }
+      },
+      {
+        "event": "tool_call",
+        "data": {
+          "id": "call_72f90616547a470293c5cd16dd7a5c4f",
+          "name": "check_availability",
+          "label": "Checking the calendar…",
+          "args": {
+            "purpose": "listing_consultation",
+            "listing_id": null,
+            "day": null
+          }
+        }
+      },
+      {
+        "event": "tool_result",
+        "data": {
+          "id": "call_72f90616547a470293c5cd16dd7a5c4f",
+          "name": "check_availability",
+          "ok": true,
+          "ms": 1,
+          "result": {
+            "purpose": "Listing consultation",
+            "minutes": 45,
+            "agent": "Priya Shah",
+            "slots": [
+              {
+                "slot_id": "listing_consultation|2026-12-02|0930",
+                "day": "Wednesday, Dec 2",
+                "time": "9:30 AM",
+                "agent": "Priya Shah"
+              },
+              {
+                "slot_id": "listing_consultation|2026-12-02|1100",
+                "day": "Wednesday, Dec 2",
+                "time": "11:00 AM",
+                "agent": "Priya Shah"
+              },
+              {
+                "slot_id": "listing_consultation|2026-12-03|0930",
+                "day": "Thursday, Dec 3",
+                "time": "9:30 AM",
+                "agent": "Priya Shah"
+              },
+              {
+                "slot_id": "listing_consultation|2026-12-03|1100",
+                "day": "Thursday, Dec 3",
+                "time": "11:00 AM",
+                "agent": "Priya Shah"
+              }
+            ]
+          },
+          "citations": []
+        }
+      },
+      {
+        "event": "ui",
+        "data": {
+          "id": "call_72f90616547a470293c5cd16dd7a5c4f",
+          "name": "check_availability",
+          "ui": {
+            "kind": "slots",
+            "purpose": "Listing consultation",
+            "minutes": 45,
+            "agent": "Priya Shah",
+            "slots": [
+              {
+                "slot_id": "listing_consultation|2026-12-02|0930",
+                "day": "Wednesday, Dec 2",
+                "time": "9:30 AM",
+                "agent": "Priya Shah"
+              },
+              {
+                "slot_id": "listing_consultation|2026-12-02|1100",
+                "day": "Wednesday, Dec 2",
+                "time": "11:00 AM",
+                "agent": "Priya Shah"
+              },
+              {
+                "slot_id": "listing_consultation|2026-12-03|0930",
+                "day": "Thursday, Dec 3",
+                "time": "9:30 AM",
+                "agent": "Priya Shah"
+              },
+              {
+                "slot_id": "listing_consultation|2026-12-03|1100",
+                "day": "Thursday, Dec 3",
+                "time": "11:00 AM",
+                "agent": "Priya Shah"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": "Yes! Priya Shah, our listing specialist,"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " can meet with you about selling your Old"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " Town home on Wednesday, Dec 2 at 11:00 AM"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " or Thursday, Dec 3 at 9:30 AM Eastern. Which"
+        }
+      },
+      {
+        "event": "text",
+        "data": {
+          "delta": " time works better for you?"
+        }
+      },
+      {
+        "event": "usage",
+        "data": {
+          "step": 1,
+          "ms": 3037,
+          "inputTokens": 1564,
+          "outputTokens": 57
+        }
+      }
+    ]
+  }
+]

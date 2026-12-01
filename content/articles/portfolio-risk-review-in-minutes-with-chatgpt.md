@@ -23,7 +23,7 @@ faq:
   - q: Do we need to replace Yardi, Monday.com or SharePoint?
     a: No. They stay the systems of record. The platform reads from them and keeps a governed, evidence-backed copy of the facts.
   - q: Can I see it without connecting our data?
-    a: Yes. The interactive demo at /demos/portfolio-risk runs the same kind of question on synthetic data.
+    a: Yes. The live demo at /demos/ask-the-business runs the same kind of question on synthetic data, with real AI and cited answers.
 cta: book
 claims:
   - text: A portfolio risk review that took an employee 8+ hours across SharePoint, Monday.com and Yardi now takes about 10 minutes.
@@ -112,7 +112,7 @@ Three properties of that answer matter more than speed:
 - **It respects access.** The model sees only what the person asking is allowed to see, because security labels are enforced before data leaves the API.[^E2]
 - **It names owners.** The list ends with people to call, not just problems to worry about.[^E3]
 
-You can try the same experience on synthetic data in the [portfolio risk demo](/demos/portfolio-risk). It shows the question, the ranked list, the reasons and the owners, without any real Triten data.
+You can try the same experience on synthetic data in the [Ask the Business live demo](/demos/ask-the-business). Ask which assets to worry about and it returns the ranked list, the reasons and the owners, with every fact cited, without any real Triten data.
 
 ## Why read-only, and why does governance come first?
 
@@ -143,4 +143,4 @@ The pattern is repeatable:
 3. Expose those facts through a narrow, read-only set of tools.
 4. Let the assistant reason over them and cite what it used.
 
-See the full project record at [Triten OS](/work/triten-os), try the [synthetic demo](/demos/portfolio-risk), or [book a call](/book) to talk through what your version would look like.
+See the full project record at [Triten OS](/work/triten-os), try the [live demo](/demos/ask-the-business), or [book a call](/book) to talk through what your version would look like.

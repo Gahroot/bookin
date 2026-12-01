@@ -25,7 +25,7 @@ links:
   - label: Triten
     url: https://tritenre.com
   - label: Interactive demo (synthetic data)
-    url: https://nolangrout.com/demos/portfolio-risk
+    url: https://nolangrout.com/demos/ask-the-business
 outcomes:
   - text: Yardi, Monday.com and SharePoint records are ingested into one governed ledger of evidence-backed facts.
     evidence:
@@ -73,4 +73,4 @@ Triten OS turns the records a real estate investment firm already has into facts
 
 The part executives notice is the MCP server. An asset manager can ask ChatGPT a question about the portfolio and the assistant answers from governed data, ranks what matters and says who manages it.[^E2] The server can only read; it cannot change anything.[^E1]
 
-Read the full story in [How a day of portfolio risk review became 10 minutes](/writing/portfolio-risk-review-in-minutes-with-chatgpt) or try the [interactive demo](/demos/portfolio-risk), which uses synthetic data.
+Read the full story in [How a day of portfolio risk review became 10 minutes](/writing/portfolio-risk-review-in-minutes-with-chatgpt) or try the [live demo](/demos/ask-the-business), which runs real AI on synthetic data.

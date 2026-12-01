@@ -355,23 +355,6 @@
 .subLink:hover {
   text-decoration-color: currentColor;
 }
-.moreWork {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.1rem;
-}
-.moreWork a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid var(--soft-line);
-  border-radius: 0.5rem;
-  font-size: 0.88rem;
-}
-.moreWork a:hover,
 .repo:hover {
   border-color: var(--periwinkle);
 }
@@ -499,6 +482,192 @@
   justify-content: center;
   margin-top: 0.6rem;
 }
+.proofLine {
+  margin-top: 1.1rem;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+.proofLine a {
+  color: var(--periwinkle);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.spotlightDemos {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.spotlightDemos a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #acb8ff40;
+  border-radius: 0.55rem;
+  color: #eef1ff;
+  background: #0e1730aa;
+  font-weight: 600;
+}
+.spotlightDemos a:hover {
+  border-color: #adb7ff;
+  background: #1a2550;
+}
+.modeTag {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2rem;
+  color: #141b3f;
+  background: #adb7ff;
+  font: 600 0.66rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.demoGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demoGrid > li {
+  grid-column: span 2;
+}
+.demoGrid > li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.demoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--soft-line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+.demoCard[data-first='true'] {
+  color: #f1f3ff;
+  background: radial-gradient(ellipse at 94% 10%, #3e4b8f, #1a223f 71%);
+}
+.demoCard:hover {
+  border-color: var(--periwinkle);
+  transform: translateY(-2px);
+}
+.demoTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+  font: 600 0.7rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.demoCard[data-first='true'] .demoTop,
+.demoCard[data-first='true'] .demoBlurb {
+  color: #d0d8f6;
+}
+.demoTitle {
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.demoBlurb {
+  flex: 1;
+  color: var(--ink-muted);
+}
+.demoCta {
+  color: var(--periwinkle);
+  font-weight: 650;
+}
+.demoCard[data-first='true'] .demoCta {
+  color: #c4ccff;
+}
+.wallGroup + .wallGroup {
+  margin-top: 2rem;
+}
+.wallKind {
+  margin-bottom: 0.8rem;
+  color: var(--ink-muted);
+  font: 600 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.wallCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--soft-line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+}
+.wallCard h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.wallCard > p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+.wallCard > .wallSector {
+  color: var(--periwinkle);
+  font: 600 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.wallCard > .wallLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+.wallLinks a {
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--periwinkle);
+  text-underline-offset: 3px;
+}
+@media (max-width: 54rem) {
+  .demoGrid > li,
+  .demoGrid > li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 43rem) {
+  .demoGrid > li,
+  .demoGrid > li:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+  .wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demoCard:hover {
+    transform: none;
+  }
+}
 @media (min-width: 62rem) {
   .hero {
     min-height: 36rem;
@@ -551,7 +720,8 @@
   .subLink,
   .spotlightLink,
   .repo,
-  .moreWork a {
+  .demoCard,
+  .wallLinks a {
     color: LinkText;
     text-decoration-color: currentColor;
   }
