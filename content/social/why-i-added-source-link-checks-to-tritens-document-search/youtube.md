@@ -1,15 +1,15 @@
 ---
 source_article: why-i-added-source-link-checks-to-tritens-document-search
 status: draft
-hook: When an answer names a document, where is the source?
+hook: What should you do with “I couldn’t find that document”?
 ---
 
-Problem: At Triten, staff were getting missing-document answers for files they expected to find.[^E1]
+Beat: I reviewed missing-document replies and investigated whether the records had been added and become searchable.[^E1]
 
-Change: I added checks against returned sources, including replacing rewritten links when a single matching file exists, removing them otherwise, and supplying missing links for returned files named in answers.[^E2][^E3]
+Beat: My focus was the complete handoff—from the request to the material behind the answer. Changes covered email content, date matching and spreadsheet references.[^E2]
 
-Result: In the production document-search benchmark, the found score went from 31.3 to 98.7. The final run recorded zero timeouts.[^E4]
+Beat: I checked links against returned sources and added missing references for returned files named in answers.[^E2][^E3]
 
-Executive question: Ask your vendor what its source checks and performance measurements cover.
+Beat: The benchmark’s document-found score rose from 31.3 to 98.7.[^E4] That comparison covers the combined work. My buying criterion: ask to see the request, the answer and the underlying record together.
 
-CTA: Book a call at nolangrout.com/book to discuss your document-search workflow.
+CTA: Book a call at nolangrout.com/book.
