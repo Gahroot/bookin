@@ -1,8 +1,8 @@
 ---
-title: What I changed after “I couldn’t find that document”
+title: What I changed in Triten’s document search
 slug: why-i-added-source-link-checks-to-tritens-document-search
 type: case-study
-description: I examined missing-document replies, tightened the connection between answers and records, and measured the result in a document-search benchmark for operators.
+description: "Inside Triten’s document-search work: missing-record replies, changes to email context, date matching and source links, and the recorded benchmark result."
 date: 2026-12-03
 updated: 2026-12-03
 status: draft
@@ -12,39 +12,44 @@ primary_keyword: business document search
 secondary_keywords:
   - enterprise document search
   - document search reliability
-  - source references
-  - document search benchmark
-answer: "I worked on document search after reviewing missing-document replies.[^E1] Changes addressed email content, date matching, spreadsheet references and links to returned records.[^E2][^E3] The recorded document-found score increased from 31.3 to 98.7.[^E4] My buying criterion: evaluate the requested record and the reference accompanying the answer together."
+  - document source links
+answer: I changed how Triten’s document search handled email content, dates, spreadsheet references and links to returned records.[^E2][^E3] Its recorded document-found score rose from 31.3 to 98.7.[^E4] For an executive evaluating a similar system, the practical test is a familiar record request followed through to the underlying source.
 hero_image: /images/articles/why-i-added-source-link-checks-to-tritens-document-search.webp
-hero_alt: Illustration of a document request, an answer and the underlying business record
-faq: []
+hero_alt: Illustration of a business document request beside an answer and its linked source record
+faq:
+  - q: What changed in the document-search system?
+    a: The changes supplied email text beyond header-only excerpts, connected written dates with numeric filenames, identified spreadsheet sheets, checked source links and supplied omitted links for named search results.[^E2][^E3]
+  - q: What result does the evidence support?
+    a: The baseline document-found score was 31.3, and the final recorded score was 98.7.[^E4] The evidence does not identify the contribution of each change or report staff-time savings.
+  - q: What should an executive ask a vendor to demonstrate?
+    a: Choose a record you know, request it using ordinary business language, and inspect whether the response links to the correct underlying material.
 cta: book
 claims:
-  - text: I reviewed chats containing missing-document replies and investigated whether documents had been added to the system and become searchable.
+  - text: “I couldn’t find that document you’re looking for” was the kind of reply flagged in Triten’s chats; the note called for checks on whether documents had been added and become searchable.
     kind: outcome
     evidence:
       - E1
-  - text: I checked document links in answers against returned sources, replacing a rewritten reference when a single returned file matched its name and removing the unsupported link otherwise.
+  - text: I added the body of an email when the returned excerpt contained only its header.
     kind: capability
     evidence:
       - E2
-  - text: I added a source link when an answer named a returned file without linking to it.
+  - text: I made a month written with its year also match numeric dates in document filenames.
+    kind: capability
+    evidence:
+      - E2
+  - text: "I checked answer links against returned sources: a rewritten link was corrected when exactly one returned file matched its name, and otherwise removed."
+    kind: capability
+    evidence:
+      - E2
+  - text: I added a source link whenever an answer named a returned file without linking to it.
     kind: capability
     evidence:
       - E3
-  - text: For email results, I included the body following an excerpt that contained only the message header.
+  - text: I made spreadsheet figures identify the sheet they came from.
     kind: capability
     evidence:
       - E2
-  - text: I made a month written with its year match numeric dates in document names.
-    kind: capability
-    evidence:
-      - E2
-  - text: I made spreadsheet figures identify their source sheet.
-    kind: capability
-    evidence:
-      - E2
-  - text: The recorded document-search benchmark's document-found score increased from 31.3 at baseline to 98.7 in the final run.
+  - text: The recorded document-found score rose from 31.3 at baseline to 98.7 in the final evaluation.
     kind: metric
     evidence:
       - E4
@@ -75,44 +80,56 @@ evidence:
     ref: wl-2026-10-29-garth-bench3-done-2
 ---
 
-## What did “I couldn’t find that document” actually mean?
+## What did the missing-document reply leave unresolved?
 
-I reviewed chats containing missing-document replies, with an investigation into whether the documents had been added to the system and become searchable.[^E1] The immediate business question was straightforward: what should someone responsible for finding a record make of that answer?
+“I couldn’t find that document you’re looking for” was the kind of reply flagged in Triten’s chats; the note called for checks on whether documents had been added and become searchable.[^E1]
 
-For an operator, the task starts with a document they need to inspect. The standard for the assistant should follow that task all the way through. An answer needs to be judged against the requested record, including the evidence offered alongside the response. The wording alone should never be the acceptance test.
+For the person requesting a record, the immediate question is what to do next. Keep searching? Ask a colleague? Question whether the document is available? A COO should ask who owns that unresolved request before accepting the response as a conclusion about the organisation’s records.
 
-I approached the problem as a question about the whole handoff. Was the record available to search? What material accompanied the result? Did the answer point back to that material? Those questions describe different parts of the same business requirement. They also help define what deserves investigation when the response says a document cannot be found.
+Consider a workflow that requires someone to inspect supporting material before making a decision. What should happen when the assistant cannot produce it? Should the decision wait, should someone investigate, or should the request move to another person? Those are operating questions, even when the repair belongs with the system’s builder.
 
-My judgment was to make the review concrete. “Search needs to be better” is too broad a brief. I wanted the work framed around the relationship between the request, the returned material and the final answer. That relationship gave me specific things to examine without pretending that the missing-document complaint already explained its own cause.
+I treat “not found” as a reason to ask a more precise question. Was there nothing relevant to return, or was something missing between the request and the searchable material? The complaint alone cannot answer that. The starting point should be uncertainty about the record, with responsibility assigned for resolving it.
 
-## What did I change between the request and the record?
+## What did I change about the material behind a response?
 
-The changes covered the material accompanying a result as well as the references in the answer. I treated the content and its source as parts of the same deliverable. For this kind of business system, my standard is that the reader should be able to inspect the basis for the response.
+I added the body of an email when the returned excerpt contained only its header.[^E2]
 
-For email results, I included the body following an excerpt that contained only the message header.[^E2] My reasoning was simple: when the request concerns what a message says, the review should reach the substance of the message. The header belongs in that review, but the acceptance requirement should include the text beneath it.
+For a business question about a message, the useful evidence should include what the message says. Sender, recipient and subject information belong around that evidence. They should not become the stopping point when the requested substance is further down. My requirement here was straightforward: assess the content needed to answer the question, rather than accepting an excerpt simply because it came from the right message.
 
-I also made a month written with its year match numeric dates in document names.[^E2] This was a small but concrete decision about whose conventions the system should accommodate. I wanted the business question to set the terms of the request. The person asking should not have to make the request resemble a document naming convention before it deserves a proper search.
+I made a month written with its year also match numeric dates in document filenames.[^E2]
 
-For spreadsheet results, I made figures identify their source sheet.[^E2] The standard I chose was a reference specific enough for someone to inspect the relevant material. A spreadsheet title should not be the end of the review when the answer concerns a figure inside it.
+That decision concerns whose language should govern the request. An executive should be able to ask using the terms of the business question. During evaluation, I want the question phrased naturally, without coaching the requester to imitate a filing convention. Otherwise, what exactly are we accepting: the assistant’s handling of a business request, or the requester’s knowledge of how someone named a file?
 
-The link checks addressed another part of that handoff. I checked document links against returned sources: a rewritten reference was replaced when a single returned file matched its name; otherwise, the unsupported link was removed.[^E2] I chose a strict boundary here. A plausible destination should not qualify as a supported reference merely because it looks appropriate beside the answer.
+These were specific choices about what counts as relevant material. Neither calls for a more elaborate answer. The requirement is to bring the appropriate content into consideration before composing the response.
 
-There was also a concrete before-and-after case: an answer could name a file returned by search while leaving out its reference. I added the source link in that situation.[^E3] That was the level at which I wanted to judge completeness: the named record should come with a route back to it.
+## What did I change about the references in the answer?
 
-These decisions reflect how I think about the deliverable. The prose should serve the record request. The acceptance standard should cover what the reader needs to inspect, including the content behind the answer and the reference supplied with it.
+I checked answer links against returned sources: a rewritten link was corrected when exactly one returned file matched its name, and otherwise removed.[^E2]
 
-## What did the benchmark show?
+The important decision was the boundary on what qualified as a reference. I required a link to agree with the material actually returned. A familiar-looking destination should not earn acceptance on appearance alone. When reviewing this behaviour, the useful question is whether the reference belongs to the supporting record, rather than whether its wording looks convincing beside the answer.
 
-The recorded document-search benchmark’s document-found score increased from 31.3 at baseline to 98.7 in the final run.[^E4] In plain English, this was the benchmark’s score for finding the requested document. Read it as a document-finding result within that evaluation.
+I added a source link whenever an answer named a returned file without linking to it.[^E3]
 
-The comparison covers the combined work; it does not isolate the effect of the link checks or establish the cause of the original missing-document replies. That is the scope of the result I report.
+Here, the acceptance question was about omission. If the response names supporting material, should the reader have to begin another search to inspect it? I wanted the reference included in the response itself. Naming a record and providing a way to examine it deserve separate attention during review.
 
-For a business owner, I want the measurement discussed in the same terms as the original request. The relevant question is whether the evaluation tests the record-finding task the organisation needs performed. An impressive answer should still be assessed against that task. The benchmark belongs in the review because it gives that discussion a measured result rather than an impression of how convincing the response sounds.
+I made spreadsheet figures identify the sheet they came from.[^E2]
 
-## What should an executive require before accepting document search?
+A workbook title is a broad reference for a question about a particular figure. For that kind of answer, I require enough specificity to examine the relevant context. The executive concern is accountability: what material should the person responsible for the decision inspect before relying on the figure? That requirement belongs in the brief given to the builder.
 
-Use a practical buying criterion: ask the supplier to demonstrate a record request through to the underlying source. Choose a document your organisation expects to be available, make the request in ordinary business language, and review the answer together with the material it cites.
+## What result can I report?
 
-Treat that demonstration as a business acceptance exercise. Decide whether the response gives the responsible person enough evidence to inspect the record. When it falls short, require a specific account of the gap. Keep the conversation attached to the request instead of accepting a general assurance that the assistant understands your documents.
+The recorded document-found score rose from 31.3 at baseline to 98.7 in the final evaluation.[^E4]
 
-That is the standard I bring to this work. Define success around the record someone needs and the evidence they should receive. Then judge the system against that complete handoff. If document search is part of an operating workflow you own, that is the conversation to have before accepting the result.
+In ordinary language, this is the evaluation’s score for finding the requested document. The supplied worklog does not define the scoring scale, so I am reporting the recorded values without converting them into a percentage of business requests completed.
+
+The comparison does not isolate individual fixes or report operating-cost reductions or staff-time savings. That is the limit on attribution here.
+
+For an executive, the result belongs in a discussion about evaluation coverage. Which requests were included? How closely do they resemble the requests your organisation needs handled? What counted as finding the document? Those questions give the score a business context without attaching an unmeasured return to it.
+
+I want a benchmark presented alongside a clear account of the task being evaluated. Before using a result in an acceptance decision, ask for that account in language the business owner can assess.
+
+## What should you ask your own team or vendor to demonstrate?
+
+Use a record you already know well enough to recognise. Choose it from a workflow you actually own, so you can assess whether the demonstration addresses a relevant business need. Make the request in normal business language, then inspect whether the answer links to the correct underlying material.
+
+That is my buying test: request a known record naturally and verify the source behind the response.

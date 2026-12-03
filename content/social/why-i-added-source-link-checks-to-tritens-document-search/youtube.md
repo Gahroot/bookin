@@ -1,15 +1,15 @@
 ---
 source_article: why-i-added-source-link-checks-to-tritens-document-search
 status: draft
-hook: What should you do with “I couldn’t find that document”?
+hook: When an assistant says it cannot find a document, what should the business owner ask next?
 ---
 
-Beat: I reviewed missing-document replies and investigated whether the records had been added and become searchable.[^E1]
+Beat: Missing-document replies were flagged in Triten’s chats, with checks requested on whether documents had been added and become searchable.[^E1]
 
-Beat: My focus was the complete handoff—from the request to the material behind the answer. Changes covered email content, date matching and spreadsheet references.[^E2]
+Beat: I changed email results to include message content beyond header-only excerpts and made written months and years match numeric dates in filenames.[^E2]
 
-Beat: I checked links against returned sources and added missing references for returned files named in answers.[^E2][^E3]
+Beat: I checked links against returned sources, supplied omitted links for named results and made spreadsheet figures identify their sheet.[^E2][^E3]
 
-Beat: The benchmark’s document-found score rose from 31.3 to 98.7.[^E4] That comparison covers the combined work. My buying criterion: ask to see the request, the answer and the underlying record together.
+Beat: The recorded document-found score went from 31.3 to 98.7.[^E4] The evidence does not separate the effect of each fix or report staff-time savings.
 
-CTA: Book a call at nolangrout.com/book.
+CTA: Request a known record in ordinary business language and verify its source. Book a call at nolangrout.com/book.

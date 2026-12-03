@@ -1,21 +1,21 @@
 ---
 source_article: why-i-added-source-link-checks-to-tritens-document-search
 status: draft
-hook: “I couldn’t find that document” should start an investigation.
+hook: "“I couldn’t find that document” leaves an executive with another question: what happens next?"
 ---
 
-I reviewed chats with missing-document replies, including questions about whether the records had been added and become searchable.[^E1]
+Missing-document replies were flagged in Triten’s chats, alongside requests to check whether records had been added and become searchable.[^E1]
 
-My builder judgment was to examine the whole handoff: the request, the material returned and the reference accompanying the answer.
+I made specific changes to the document-search system.
 
-The work included carrying email content beyond a header-only excerpt and matching written months and years to numeric dates in document names.[^E2]
+Email results included the body after a header-only excerpt. A written month and year could also match numeric dates in filenames. Spreadsheet figures identified their source sheet.[^E2]
 
-I also checked answer links against returned sources and supplied references when an answer named a returned file without linking it.[^E2][^E3]
+I checked answer links against returned sources, correcting a rewritten link when a single returned file matched and removing it otherwise.[^E2] I also supplied a source link when an answer named a returned file without one.[^E3]
 
-The recorded document-found score moved from 31.3 to 98.7 across the benchmark comparison.[^E4]
+The recorded document-found score rose from 31.3 at baseline to 98.7 in the final evaluation.[^E4]
 
-That result covers the combined work. It does not isolate the link checks.
+The evidence does not isolate each fix or report staff-time savings.
 
-For an executive buying document search, my criterion is concrete: demonstrate a request through to the underlying record. Judge the answer and its source together.
+My buying test is practical: request a familiar record in normal business language, then inspect the underlying material linked from the answer.
 
 Book a call at nolangrout.com/book
