@@ -1,15 +1,15 @@
 ---
 source_article: launching-paid-subscriptions-while-preserving-complimentary-access
 status: draft
-hook: What happens to existing users when you switch on paid subscriptions?
+hook: When paid access begins, what happens to the customers already there?
 ---
 
-The problem: For Black Mountain Fund, the launch had to account for the website offer, registration and existing access commitments.
+The offer: I introduced per-seat subscriptions with a trial that required no payment card.[^E2][^E4]
 
-The offer: I put per-seat billing and a card-free trial into production.[^E2][^E3][^E4]
+The customer journey: The website’s trial links led into application registration.[^E4]
 
-The connection: The website’s trial links led into application sign-up.[^E4]
+The outcome: Billing went live, and paid-access rules took effect while existing complimentary users kept access.[^E3][^E4]
 
-The access decision: Subscription enforcement became active, and established complimentary users kept their access.[^E3]
+The boundary: Bank and brokerage connections remained off. That was the scope of the release.[^E4]
 
-Before approving your own launch, ask how the commercial terms treat the people already using the product. Book a call at nolangrout.com/book
+Before approving your own paid launch, decide which existing arrangements it must honour. Book a call at nolangrout.com/book

@@ -1,19 +1,21 @@
 ---
 source_article: launching-paid-subscriptions-while-preserving-complimentary-access
 status: draft
-hook: A paid subscription launch also needs an answer for existing users.
+hook: The consequential part of a paid launch can be the access you choose to preserve.
 ---
 
-For Black Mountain Fund, I launched subscription billing in production with per-seat pricing and a trial that required no payment card.[^E2][^E3][^E4]
+I brought subscription billing into production with per-seat terms and a trial that required no payment card.[^E2][^E3][^E4]
 
-The website’s trial links connected to application sign-up.[^E4]
+The website’s trial links led into application registration.[^E4]
 
-The important access decision concerned the people already using the product: subscription enforcement became active while existing complimentary users kept their access.[^E3]
+But the commercial transition also had to account for existing arrangements. Paid-access rules became active while complimentary users kept their access.[^E3]
 
-That is the question I want founders and COOs to bring into a launch review. What commitments have you already made, and how should the new commercial terms treat them?
+The release had a clear boundary: bank and brokerage connections remained off.[^E4]
 
-Review the offer, the registration journey and existing access arrangements together. Ask who owns the handoffs. Ask what evidence will be required before the business accepts the launch.
+That is a functioning billing launch. The supplied records contain no conversion or retention result.
 
-Keep launch reporting separate from later questions about conversion and retention. The evidence should match the milestone being claimed.
+For a COO or founder, the practical lesson is to settle the treatment of existing accounts as part of commercial approval. Choosing a price does not answer which relationships should move onto the new terms.
 
-Preparing to introduce paid access? Book a call at nolangrout.com/book
+Before approving paid access, ask which existing arrangements the release must honour. Then make that answer part of acceptance.
+
+Planning a commercial launch? Book a call at nolangrout.com/book
