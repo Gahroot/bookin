@@ -1,21 +1,21 @@
 ---
 source_article: launching-paid-subscriptions-while-preserving-complimentary-access
 status: draft
-hook: The consequential part of a paid launch can be the access you choose to preserve.
+hook: Before you approve a paid launch, decide what it means for the users already there.
 ---
 
-I brought subscription billing into production with per-seat terms and a trial that required no payment card.[^E2][^E3][^E4]
+For Black Mountain Fund, I brought paid subscriptions live while 213 existing users kept complimentary access.[^E3][^E4]
 
-The website’s trial links led into application registration.[^E4]
+The offer was per seat, with a 14-day trial that required no payment card.[^E2]
 
-But the commercial transition also had to account for existing arrangements. Paid-access rules became active while complimentary users kept their access.[^E3]
+The same day's record showed 2 new sign-ups on trial.[^E3]
 
-The release had a clear boundary: bank and brokerage connections remained off.[^E4]
+The executive decision sits behind those facts: which existing arrangements should continue when the business introduces charging?
 
-That is a functioning billing launch. The supplied records contain no conversion or retention result.
+A blanket move to paid access is a commercial policy. Preserving an earlier arrangement is also a commercial policy. Leadership should choose explicitly before approving the release.
 
-For a COO or founder, the practical lesson is to settle the treatment of existing accounts as part of commercial approval. Choosing a price does not answer which relationships should move onto the new terms.
+Ask your team to walk through what an existing user will encounter. Then review what a new prospect is being offered and what the launch report will measure.
 
-Before approving paid access, ask which existing arrangements the release must honour. Then make that answer part of acceptance.
+Keep trial entry, payment and an ongoing customer relationship distinct in that conversation.
 
-Planning a commercial launch? Book a call at nolangrout.com/book
+If you're planning a commercial launch, book a call at nolangrout.com/book

@@ -1,48 +1,103 @@
 ---
-title: Launching paid access without ending complimentary access
+title: The paid launch started with the users already there
 slug: launching-paid-subscriptions-while-preserving-complimentary-access
 type: case-study
-description: I brought subscription billing into production while preserving existing complimentary access, with a clear boundary around what the release actually included.
+description: A paid subscription launch for Black Mountain Fund kept 213 existing users complimentary, with new per-seat terms and a trial that required no payment card.
 date: 2026-12-17
 updated: 2026-12-17
 status: draft
-audience: COOs, founders and fund operators responsible for commercial launches and existing customer relationships
+audience: COOs, fund executives and founders responsible for commercial launches and customer access
 primary_keyword: paid subscription launch
 secondary_keywords:
   - complimentary access
   - subscription billing
   - commercial launch
-  - customer access
-answer: I put subscription billing into production while keeping complimentary users’ access intact. The offer included a trial without a payment card, and the website led customers into application registration. Bank and brokerage connections remained off. Those boundaries defined what the launch actually delivered.[^E2][^E3][^E4]
+  - existing customer commitments
+answer: I launched paid subscriptions for Black Mountain Fund while keeping 213 existing users on complimentary access.[^E3] New prospects had per-seat terms and a 14-day trial without a payment card.[^E2] The launch-day record showed 2 new sign-ups on trial.[^E3] The central decision was how existing arrangements should coexist with charging.
 hero_image: /images/articles/launching-paid-subscriptions-while-preserving-complimentary-access.webp
-hero_alt: A commercial launch diagram showing paid subscriptions alongside continuing complimentary access
-faq: []
+hero_alt: A subscription launch diagram showing existing complimentary users alongside a new paid offer
+faq:
+  - q: Did existing complimentary users have to become paying subscribers?
+    a: The launch preserved complimentary status for 213 grandfathered users while activating the subscription paywall.[^E3]
+  - q: What did the launch record show about new users?
+    a: There were 2 new sign-ups on trial that day.[^E3]
+  - q: What supported the commercial process beyond collecting payments?
+    a: The billing setup included checkout consent, trial reminders and an administrative billing dashboard.[^E2]
 cta: book
 claims:
-  - text: The starting request was to lay out the current sales process, including the trial, for review with partners.
+  - text: At Black Mountain Fund, the starting request was to lay out the current sales process, including the free trial, for partner review.
     kind: capability
     evidence:
       - E1
-  - text: The subscription offer combined per-seat billing with a trial that required no payment card.
-    kind: capability
-    evidence:
-      - E2
-      - E4
-  - text: I connected the website’s trial links to application registration.
-    kind: capability
-    evidence:
-      - E4
-  - text: Bank and brokerage connections remained off at launch.
-    kind: capability
-    evidence:
-      - E4
-  - text: Subscription billing was live in production.
+  - text: I launched subscription billing with the paywall enabled while preserving complimentary access for 213 existing users.
     kind: outcome
     evidence:
       - E3
       - E4
-  - text: Subscription enforcement was enabled while existing complimentary users retained access.
+  - text: The new offer used per-seat billing and a card-free 14-day trial.
+    kind: capability
+    evidence:
+      - E2
+  - text: I also put checkout consent, trial reminders and an administrative billing dashboard into the billing setup.
+    kind: capability
+    evidence:
+      - E2
+  - text: On the day billing went live, the launch record showed 2 new sign-ups on trial.
+    kind: metric
+    evidence:
+      - E3
+  - text: I launched paid subscriptions for Black Mountain Fund while keeping 213 existing users on complimentary access.
     kind: outcome
+    evidence:
+      - E3
+  - text: New prospects had per-seat terms and a 14-day trial without a payment card.
+    kind: capability
+    evidence:
+      - E2
+  - text: The launch-day record showed 2 new sign-ups on trial.
+    kind: metric
+    evidence:
+      - E3
+  - text: The launch preserved complimentary status for 213 grandfathered users while activating the subscription paywall.
+    kind: outcome
+    evidence:
+      - E3
+  - text: There were 2 new sign-ups on trial that day.
+    kind: metric
+    evidence:
+      - E3
+  - text: The billing setup included checkout consent, trial reminders and an administrative billing dashboard.
+    kind: capability
+    evidence:
+      - E2
+  - text: For Black Mountain Fund, I brought paid subscriptions live while 213 existing users kept complimentary access.
+    kind: outcome
+    evidence:
+      - E3
+      - E4
+  - text: The offer was per seat, with a 14-day trial that required no payment card.
+    kind: capability
+    evidence:
+      - E2
+  - text: The same day's record showed 2 new sign-ups on trial.
+    kind: metric
+    evidence:
+      - E3
+  - text: I launched paid subscriptions for Black Mountain Fund and kept 213 existing users complimentary.
+    kind: outcome
+    evidence:
+      - E3
+      - E4
+  - text: The offer combined per-seat billing with a card-free 14-day trial.
+    kind: capability
+    evidence:
+      - E2
+  - text: Checkout consent, trial reminders and an administrative billing dashboard were included.
+    kind: capability
+    evidence:
+      - E2
+  - text: The launch-day record listed 2 new sign-ups on trial.
+    kind: metric
     evidence:
       - E3
 evidence:
@@ -72,32 +127,46 @@ evidence:
     ref: wl-2026-11-02-black-mountain-fund-93
 ---
 
-## What happens to existing arrangements when paid access begins?
+## Whose access is at stake when charging begins?
 
-Introducing paid access raises a commercial question before it raises a billing question: which customers should face the new terms, and which existing arrangements should continue?
+Introducing paid subscriptions creates a decision about the people already using the product. Should their existing arrangements continue, change immediately, or become the subject of a separate commercial conversation? For an executive approving the launch, that question belongs beside the offer itself.
 
-The starting request was to lay out the current sales process, including the trial, for review with partners.[^E1] That put the offer itself under review. The question was broader than whether a payment could be collected: what was the business asking a prospective customer to accept?
+At Black Mountain Fund, the starting request was to lay out the current sales process, including the free trial, for partner review.[^E1] The useful starting point was the commercial arrangement: what a prospect would encounter and what the partners needed to assess before proceeding.
 
-For an executive, the stakes sit in the treatment of customers. A complimentary arrangement and a paid subscription represent different commercial choices. Introducing the latter does not, by itself, answer what should happen to the former. That requires an explicit access decision.
+The risk was straightforward. If a new charging policy were applied indiscriminately, an existing complimentary user could be asked to pay simply because the subscription system had changed. That would be a substantive commercial decision. It deserved an explicit answer from the business.
 
-## What commercial terms did I put into the system?
+I see that as an ownership question. Who has authority to change an existing arrangement? What has the organisation already agreed to? Which users belong under the new offer? Those questions should be settled before a launch is described as ready. Otherwise, the release itself becomes the moment when an unresolved policy reaches the customer.
 
-The subscription offer combined per-seat billing with a trial that required no payment card.[^E2][^E4] Those terms answered separate questions: what unit the business was selling, and what a prospect needed to provide before evaluating it.
+## What did I decide to carry into the paid launch?
 
-The distinction matters in a commercial review. Agreeing on a price leaves the entry conditions unresolved. Agreeing on a trial leaves the treatment of existing accounts unresolved. Each belongs in the same discussion, because each shapes the offer a customer encounters.
+I launched subscription billing with the paywall enabled while preserving complimentary access for 213 existing users.[^E3][^E4] That was the consequential choice: the release carried an existing access arrangement alongside the new commercial offer.
 
-I connected the website’s trial links to application registration.[^E4] That was the handoff between the published offer and entering the product. It gave the launch a concrete customer journey to review, from the invitation on the website to registration in the application.
+A blanket move to paid access would have represented a different policy. So would a requirement to negotiate every existing account separately. Neither should be treated as an automatic consequence of introducing subscriptions. The appropriate choice depends on the arrangements the business intends to honour.
 
-## Where did the release stop, and what actually launched?
+The new offer used per-seat billing and a card-free 14-day trial.[^E2] Those terms answered practical commercial questions: what the customer was subscribing to, how evaluation began and whether payment details were required at entry. Each deserved a deliberate decision rather than an assumption inherited from a standard billing setup.
 
-Bank and brokerage connections remained off at launch.[^E4] That boundary mattered: approving subscription billing should not imply approval of every adjacent product capability. The release needed to be described at the scope actually delivered.
+I also put checkout consent, trial reminders and an administrative billing dashboard into the billing setup.[^E2] These addressed the surrounding commercial process: agreement at checkout, communication during evaluation and a place for administrators to review billing.
 
-Subscription billing was live in production.[^E3][^E4] This is the strongest supported delivery outcome in the record. It establishes a functioning billing launch; the evidence supplied contains no conversion or retention result.
+For me, the judgment in this launch sat in defining the policy the system should express. A subscription offer includes entry conditions, ongoing administration and the treatment of prior arrangements. Leadership should approve that complete proposition. The implementation then has a clear commercial decision to follow.
 
-Subscription enforcement was enabled while existing complimentary users retained access.[^E3] The consequential detail was the exception. The commercial transition accommodated an established access arrangement alongside the new paid terms.
+## What actually happened when the offer went live?
 
-## What should an operator take from this launch?
+On the day billing went live, the launch record showed 2 new sign-ups on trial.[^E3] That is the observed entry into the new offer, and it is the result I attach to that stage of the customer journey.
 
-Before approving paid access, ask one practical question: which existing arrangements must the release honour?
+The distinction matters when an executive reviews a launch. Beginning an evaluation, accepting paid terms and continuing as a customer answer different business questions. A report should name the event it observed and let leadership assess that event on its own terms.
 
-Make that answer part of the commercial approval. A pricing decision alone cannot settle it, and a general statement that billing is ready cannot explain it. The useful acceptance conversation follows the customer relationship: who is covered by the new terms, who keeps an existing arrangement, and whether the delivered release reflects that decision.
+Here, the useful outcome is concrete enough to discuss without turning it into a broader commercial success story. The launch can be assessed against the access policy and the offer that were approved. Subsequent commercial performance belongs in its own review, with evidence appropriate to the question being asked.
+
+That discipline should also shape vendor reporting. Ask what happened, when it happened and which customer state the report describes. A record of someone starting a trial should be labelled accordingly. Clear language gives the operator a sound basis for deciding what to investigate next, whether that is the offer, the evaluation experience or the move into a paid relationship.
+
+## What should you ask before approving your own launch?
+
+Ask your team to describe the release from the perspective of someone who already has an arrangement with the business. What will that person encounter after launch? Who approved that treatment? Does the answer match the commercial policy leadership intended?
+
+Then review the offer for a new prospect. Be explicit about the unit being sold, the conditions for evaluation, the point at which payment is requested and the communications surrounding that decision. Treat those as parts of the commercial proposition, with a named owner for each decision.
+
+Ask your vendor to show how the approved policy is represented in the delivered system. A successful payment demonstration answers a useful but limited question. Your acceptance conversation should also address the arrangements you have chosen to preserve and the administrative responsibilities that follow the release.
+
+Finally, agree on the language of the launch report. Specify which events count as delivery, which count as customer activity and which require a later commercial assessment. Keep the labels precise enough that a partner or operator can understand what has happened without interpreting technical shorthand.
+
+My takeaway is simple: approve the treatment of existing users as part of approving the new offer. That is a leadership decision, and it belongs in the launch criteria.
