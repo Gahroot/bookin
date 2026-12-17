@@ -1,21 +1,21 @@
 ---
 source_article: launching-paid-subscriptions-while-preserving-complimentary-access
 status: draft
-hook: Before you approve a paid launch, decide what it means for the users already there.
+hook: Before signing off a paid launch, ask where delivery ends.
 ---
 
-For Black Mountain Fund, I brought paid subscriptions live while 213 existing users kept complimentary access.[^E3][^E4]
+In this launch, subscription billing was active and existing complimentary access continued.[^E3] The commercial offer combined per-seat subscriptions with a trial that did not require a payment card.[^E2]
 
-The offer was per seat, with a 14-day trial that required no payment card.[^E2]
+Checkout consent, trial reminders and a billing dashboard were also included.[^E2]
 
-The same day's record showed 2 new sign-ups on trial.[^E3]
+The delivery boundary mattered: bank and brokerage connections were still unavailable, pending the live access needed to activate them.[^E4]
 
-The executive decision sits behind those facts: which existing arrangements should continue when the business introduces charging?
+The record also showed new trial entries.[^E3]
 
-A blanket move to paid access is a commercial policy. Preserving an earlier arrangement is also a commercial policy. Leadership should choose explicitly before approving the release.
+My acceptance questions follow the customer experience. What is the offer? How are existing arrangements treated? Which capabilities remain unavailable, and who owns the dependency?
 
-Ask your team to walk through what an existing user will encounter. Then review what a new prospect is being offered and what the launch report will measure.
+I review those questions together, then keep delivery acceptance separate from the later assessment of commercial performance.
 
-Keep trial entry, payment and an ongoing customer relationship distinct in that conversation.
+Ask your team or vendor for that same plain-language account before approving a launch.
 
-If you're planning a commercial launch, book a call at nolangrout.com/book
+Planning a commercial launch? Book a call at nolangrout.com/book
