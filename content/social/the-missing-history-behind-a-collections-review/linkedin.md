@@ -1,17 +1,19 @@
 ---
 source_article: the-missing-history-behind-a-collections-review
 status: draft
-hook: Does the opening month in your collections report contain the whole month?
+hook: The opening September in a collections report drew on 48 of 298 transactions.
 ---
 
-In a collections reporting project, the daily source held 48 of 298 September transactions for the opening month of the reporting window.
+That was the coverage of the recent transaction source.[^E3]
 
-The requirement also called for older charges and as much historical data as possible.
+The requirement was clear: bring in older charges and as much history as possible.[^E1]
 
-I extended monthly ledger history back to 2010 and made collections months available on demand back to January 2018. I changed the opening-month lookup to use the full historical ledger.
+I added monthly ledger history back to 2010 and made collections months available on demand back to January 2018.[^E2] I also changed the opening month’s activity source to the full historical ledger.[^E3]
 
-The historical records were then confirmed on the live dashboard.
+The historical data was loaded and visible on the live dashboard.[^E4]
 
-For a buyer, the implication is specific: define what the reporting period promises before accepting the view. If your team asks about a calendar month, require evidence covering that month’s dates. Make that part of the business acceptance discussion, in language the person responsible for collections can assess.
+For an executive accepting a collections report, ask the delivery team to demonstrate the first reporting month against its historical activity.
+
+Select that period. Inspect the records behind it. Ask the team to explain any difference before accepting the coverage. Keep acceptance tied to the calendar month your team intends to review.
 
 Book a call at nolangrout.com/book
