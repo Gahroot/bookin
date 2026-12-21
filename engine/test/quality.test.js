@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as discover from '../src/jobs/discover.js';
-import * as draft from '../src/jobs/draft.js';
+import * as draft from '../src/jobs/daily.js';
 import { styleIssues, stripFootnoteDefs, WRITER_SYSTEM, exemplarBlock } from '../src/article.js';
 import { parseDoc } from '../src/content.js';
 import { insertEvidence } from '../src/evidence.js';
 import { memDb } from './helpers.js';
+import { fixtureRepo, realContentCheck } from './fixture.js';
+import { EDITOR_DIMS, EDITOR_SYSTEM, FACT_SYSTEM } from '../src/jobs/gate.js';
 
 const quiet = { log() {}, error() {} };
 const ev = (id, date, kind = 'github-commit', ref = id) => ({ id, source_id: 's', kind, project: 'ez-coder', client: 'EZ Coder', text: `text ${id}`, ref, date, public: true, url: 'https://github.com/x' });
@@ -40,21 +42,11 @@ test('discover: stores 1-10 score + rationale, skips anything an existing (draft
   assert.equal(out.draftable, 1);
 });
 
-test('draft: nothing below 7 is drafted; covered accomplishments are skipped; exemplar is passed to the writer', async () => {
-  const db = await memDb();
-  await insertEvidence(db, [ev('e1', '2026-10-01', 'github-commit', 'Gahroot/ezcoder@aaa'), ev('e2', '2026-10-03')]);
-  await db.query(`INSERT INTO accomplishments (fingerprint, title, evidence_ids, exec_score, score) VALUES ('low','Minor toggle','["e2"]',6,60), ('cov','Paid tier fallback','["e1"]',9,90)`);
-  const calls = [];
-  const r = await draft.run({ db, env: { GITHUB_TOKEN: 't' }, log: quiet, deps: {
-    existingContent: async () => ({ articles: [{ slug: 'a-paid-ai-tier', title: 'Something else', refs: ['Gahroot/ezcoder@aaa'] }], projects: [] }),
-    completeJson: async () => { calls.push('codex'); return {}; }, readExemplar: async () => 'X'
-  } });
-  assert.match(r.skipped, /no open accomplishment scores >= 7/);
-  assert.deepEqual(r.covered, [{ id: 2, by: 'a-paid-ai-tier' }]);
-  assert.deepEqual(calls, []);
-  assert.equal((await db.query("SELECT status FROM accomplishments WHERE fingerprint = 'cov'")).rows[0].status, 'covered');
+test('daily discovery accepts only stable, recognized owner decision identities', () => {
+  assert.equal(discover.editorialIntent({ topic: 'renewals', subtopic: 'equipment-leases', decision: 'who-intervenes' }), 'renewals/equipment-leases/who-intervenes');
+  assert.equal(discover.editorialIntent({ topic: 'renewals', subtopic: 'equipment-leases', decision: 'deploy a bot' }), null);
+  assert.equal(discover.editorialIntent({ topic: 'unknown', subtopic: 'equipment-leases', decision: 'who-intervenes' }), null);
   assert.match(exemplarBlock('SEED'), /STYLE EXEMPLAR[\s\S]*SEED/);
-  assert.equal(draft.EXEMPLAR, 'content/articles/portfolio-risk-review-in-minutes-with-chatgpt.md');
 });
 
 test('writer prompt sets the bar: arc, state once, no hedging, no footnote definitions', () => {
@@ -72,4 +64,73 @@ test('style checks catch the unpublished field note and pass the seed articles',
     assert.deepEqual(styleIssues(d.data, d.body), [], f);
   }
   assert.equal(stripFootnoteDefs('Text.[^E1]\n\n[^E1]: Supplied public commit evidence.\n[^E2]: x'), 'Text.[^E1]');
+});
+
+test('cleared owner-decision evidence flows through discovery, the assigned brief, and private vetting into the reserve', async () => {
+  const db = await memDb(), fx = await fixtureRepo();
+  try {
+    const slot = new Date('2026-12-17T09:00Z'), now = () => slot;
+    const env = { GITHUB_TOKEN: 'fixture', GITHUB_REPO: 'Gahroot/bookin', AUTO_PUBLISH: 'true', EDITORIAL_PUBLIC_SOURCES: 's', PRESTYJ_EDITORIAL_INVENTORY: 'github' };
+    const slug = 'fixture-discount-floor';
+    const intent = { topic: 'pricing-authority', subtopic: 'discounts', decision: 'who-sets-the-floor' };
+    const id = Object.values(intent).join('/');
+    const sample = parseDoc(readFileSync(new URL('../../content/articles/first-chatgpt-workflow-for-a-small-business.md', import.meta.url), 'utf8'));
+    const claim = 'The sample quote policy names the margin owner as the discount approver.';
+    await insertEvidence(db, [
+      { ...ev('policy', '2026-10-01', 'github-commit', 'fixture/policies@abc123def456'), text: claim },
+      { ...ev('template', '2026-10-02', 'github-commit', 'fixture/policies@def456abc123'), text: 'The sample intake template flags requests outside standard terms.' },
+      { ...ev('private', '2026-10-03'), public: false, text: 'Private fixture must not appear in discovery.' },
+    ]);
+    const editorialInventory = async () => ({ articles: [], projects: [{ slug: 'ez-coder' }] });
+    const found = await discover.run({ db, env, log: quiet, deps: { editorialInventory, completeJson: async (system, prompt) => {
+      assert.ok(system.includes(id));
+      assert.doesNotMatch(prompt, /Private fixture/);
+      return { accomplishments: [{ ...intent, title: 'Who owns the discount floor?', project: 'ez-coder', score: 9, evidence: ['policy', 'template'] }] };
+    } } });
+    assert.equal(found.draftable, 1);
+    const social = { hook: 'Keep discount exceptions with the owner.', body: 'An assistant can route a discount request without granting an exception. Use the written terms to flag requests for review, then keep the binding decision with the person who owns margin.' };
+    const raw = { ...sample.data, slug, title: 'Keep discount exceptions with the margin owner', type: 'case-study',
+      claims: [{ text: claim, kind: 'capability', evidence: ['E1'] }],
+      body: `I would let AI flag a discount request. I would not let it set the floor. ${claim}[^E1]\n\n${sample.body.replace(/I used the same separation[^\n]*?\[\^E1\] /, '')}`,
+      linkedin: social, youtube: social };
+    const calls = [];
+    await assert.rejects(draft.run({ db, slot, now, env, log: quiet, deps: {
+      editorialInventory, withCheckout: async (fn) => fn(fx.dir), contentCheck: async (dir) => {
+        const result = await realContentCheck(dir); assert.ok(result.ok, result.detail); return result;
+      },
+      completeJson: async (_system, prompt) => {
+        calls.push('writer');
+        for (const text of ['owner-decision essay', 'Who sets the floor', 'Delegate to AI:', 'Keep human:', 'Tradeoff:', 'When to leave it alone:']) assert.ok(prompt.includes(text), text);
+        return raw;
+      },
+      complete: async (system, prompt) => {
+        if (system === FACT_SYSTEM) {
+          calls.push('fact');
+          assert.ok(prompt.includes(claim));
+          return JSON.stringify({ verdicts: [{ index: 0, verdict: 'supported', reason: 'Fixture policy' }], unlisted: [], confidential: [] });
+        }
+        calls.push('editor');
+        assert.ok(system.startsWith(EDITOR_SYSTEM));
+        assert.match(prompt, /Assigned owner-decision brief:[\s\S]*Who sets the floor/);
+        return JSON.stringify({ ...Object.fromEntries(EDITOR_DIMS.map((dim) => [dim, { score: 9, reason: 'Fixture' }])), brief_fit: { ok: true, reason: 'Fixture' } });
+      },
+      gh: async (method, route) => {
+        assert.equal(method, 'GET');
+        assert.match(route, /pulls\?state=all/);
+        throw new Error('Fixture GitHub unavailable after private vetting');
+      },
+    } }), /^Error: Fixture GitHub unavailable after private vetting$/);
+    assert.deepEqual(calls, ['writer', 'fact', 'editor']);
+    const [art] = (await db.query('SELECT slug, status, files FROM articles')).rows;
+    assert.equal(art.slug, slug);
+    assert.equal(art.status, 'vetted');
+    const { data, body } = parseDoc(art.files[`content/articles/${slug}.md`]);
+    assert.equal(data.editorial_intent, id);
+    assert.equal(data.type, 'article');
+    assert.equal(data.project, undefined);
+    assert.equal(data.status, 'draft');
+    assert.deepEqual(data.faq, []);
+    assert.match(body, /discount approver\.\[\^E1\]/);
+    assert.equal(data.evidence[0].ref, 'fixture/policies@abc123def456');
+  } finally { await fx.cleanup(); }
 });

@@ -1,3 +1,4 @@
+import { publicationStatus } from './jobs/daily.js';
 // HTTP API per CONTRACT section 3 + 4, plus admin endpoints. Never logs PII, IPs or secrets.
 import crypto from 'node:crypto';
 import { codexStatus as defaultCodexStatus } from './codex.js';
@@ -144,7 +145,7 @@ export function createHandler({ db, scheduler = null, adminToken = process.env.A
         if (path === '/api/admin/status' && req.method === 'GET') {
           const base = scheduler ? await scheduler.status() : { scheduler: 'off' };
           let codex; try { codex = await codexStatus(db, env); } catch (e) { codex = { error: e.message }; }
-          return send(200, { ...base, codex, counts: await counts(db), config: {
+          return send(200, { ...base, codex, releaseSha: /^[0-9a-f]{40}$/.test(env.RAILWAY_GIT_COMMIT_SHA || env.BOOKIN_RELEASE_SHA || '') ? env.RAILWAY_GIT_COMMIT_SHA || env.BOOKIN_RELEASE_SHA : null, publication: await publicationStatus(db), counts: await counts(db), config: {
             autoPublish: String(env.AUTO_PUBLISH ?? 'true') !== 'false', githubToken: Boolean(env.GITHUB_TOKEN), repo: env.GITHUB_REPO || 'Gahroot/bookin',
             gsc: Boolean(env.GSC_SERVICE_ACCOUNT_JSON), bing: Boolean(env.BING_API_KEY), codexModel: env.CODEX_MODEL || null,
             quality: { minDraftScore: 7, editorMinPerDimension: 7, editorMinAverage: 8, maxRevisions: Number(env.GATE_MAX_REVISIONS ?? 3) } } });

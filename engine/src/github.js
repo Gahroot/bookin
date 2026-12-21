@@ -19,7 +19,7 @@ export async function gh(method, route, body, env = process.env) {
   });
   if (res.status === 204) return null;
   const text = await res.text();
-  if (!res.ok) throw new Error(`GitHub ${method} ${route} -> ${res.status}: ${text.slice(0, 300)}`);
+  if (!res.ok) throw Object.assign(new Error(`GitHub ${method} ${route.split("?")[0]} -> ${res.status}`), { status: res.status });
   return text ? JSON.parse(text) : null;
 }
 
@@ -95,11 +95,12 @@ export function collectErrors(j) {
 
 export const headSha = (dir) => git(dir, ['rev-parse', 'HEAD']);
 
-export async function commitAndPush(dir, branch, message) {
+export async function commitAndPush(dir, branch, message, beforePush = async () => {}) {
   await git(dir, ['add', '-A']);
   const status = await git(dir, ['status', '--porcelain']);
   if (!status) return false;
   await git(dir, ['commit', '-m', message]);
+  await beforePush(await headSha(dir));
   await git(dir, ['push', 'origin', `HEAD:refs/heads/${branch}`]);
   return true;
 }
