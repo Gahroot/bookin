@@ -1,15 +1,15 @@
 ---
 source_article: the-missing-history-behind-a-collections-review
 status: draft
-hook: Triten’s collections review was missing older tenant charges.
+hook: A collections report asked about September. Its daily source held 48 of 298 transactions.
 ---
 
-Beat: The monthly lookup also returned only part of the available activity for the opening month under review.
+Beat: The requirement called for older charges and as much historical data as possible.
 
-Beat: I expanded the collections history to include earlier monthly ledger activity.
+Beat: I extended monthly ledger history back to 2010 and made collections months available on demand back to January 2018.
 
-Beat: I corrected the opening-month lookup to use the fuller historical record.
+Beat: I changed the opening-month lookup to use the full historical ledger.
 
-Beat: The historical records were confirmed as loaded and visible on the live dashboard.
+Beat: The historical records were confirmed on the live dashboard.
 
 CTA: Book a call at nolangrout.com/book.

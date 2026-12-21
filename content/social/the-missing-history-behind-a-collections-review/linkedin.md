@@ -1,19 +1,17 @@
 ---
 source_article: the-missing-history-behind-a-collections-review
 status: draft
-hook: Triten’s collections review needed older tenant charges.
+hook: Does the opening month in your collections report contain the whole month?
 ---
 
-The monthly activity lookup also included only part of the available transactions in the opening month under review.
+In a collections reporting project, the daily source held 48 of 298 September transactions for the opening month of the reporting window.
 
-I expanded the ledger history available to the collections review, bringing earlier monthly activity into scope beyond the recent reporting window.
+The requirement also called for older charges and as much historical data as possible.
 
-I also corrected the lookup for that opening month so it used the fuller historical record.
+I extended monthly ledger history back to 2010 and made collections months available on demand back to January 2018. I changed the opening-month lookup to use the full historical ledger.
 
-The historical data was then confirmed as loaded and visible on the live dashboard.
+The historical records were then confirmed on the live dashboard.
 
-That was the documented result at Triten: older activity brought into the review, a correction to the incomplete monthly lookup, and confirmation that the historical records had reached the live view.
+For a buyer, the implication is specific: define what the reporting period promises before accepting the view. If your team asks about a calendar month, require evidence covering that month’s dates. Make that part of the business acceptance discussion, in language the person responsible for collections can assess.
 
-The work addressed historical coverage and the activity returned for the opening month of the review window.
-
-Book a call to discuss your collections review at nolangrout.com/book
+Book a call at nolangrout.com/book
