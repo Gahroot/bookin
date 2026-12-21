@@ -1,19 +1,21 @@
 ---
 source_article: the-missing-history-behind-a-collections-review
 status: draft
-hook: The opening September in a collections report drew on 48 of 298 transactions.
+hook: A recent accounting source held 48 of 298 September transactions for a collections report’s opening month.[^E3]
 ---
 
-That was the coverage of the recent transaction source.[^E3]
+The requirement at Triten was to bring in older charges and as much accounting history as possible.[^E1]
 
-The requirement was clear: bring in older charges and as much history as possible.[^E1]
+The September discrepancy made the source boundary the focus of the correction. The question was which record should supply the activity belonging to that reporting month.
 
-I added monthly ledger history back to 2010 and made collections months available on demand back to January 2018.[^E2] I also changed the opening month’s activity source to the full historical ledger.[^E3]
+I added full monthly ledger history, with historical activity supplying periods before the recent reporting window.[^E2] Older collections months became available on demand.[^E2]
 
-The historical data was loaded and visible on the live dashboard.[^E4]
+I also changed the opening month of the rolling report to draw its activity from the whole historical ledger.[^E3]
 
-For an executive accepting a collections report, ask the delivery team to demonstrate the first reporting month against its historical activity.
+The full accounting history was loaded and visible on the live dashboard.[^E4]
 
-Select that period. Inspect the records behind it. Ask the team to explain any difference before accepting the coverage. Keep acceptance tied to the calendar month your team intends to review.
+That is the result I describe: corrected reporting coverage.
+
+For executives accepting historical reporting, keep the acceptance question concrete. Ask the delivery team to demonstrate the opening month against the accounting activity that belongs to it, and explain any difference in the records presented.
 
 Book a call at nolangrout.com/book
