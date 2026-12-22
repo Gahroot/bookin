@@ -40,7 +40,7 @@ export async function completeJson(system, prompt, opts) {
 
 export const BRAND = `Context: nolangrout.com is the site of Nolan Grout, who builds AI-powered business systems and AI agents for enterprises (real estate funds, operators). Readers are executives: asset managers, COOs, founders, operators. Public client names you may use: Triten, Black Mountain Fund, Anchor Mill Group, Back2SleepNow, Prestyj, EZ Coder. Write as Nolan (first person is fine).
 Hard rules:
-- Executive focus: business problem -> what changed -> outcome -> what it means for the reader. No tutorials, no how-to code, no generic AI commentary or hype.
+- Executive focus: use the assigned editorial lane to explain a concrete business decision or result. No tutorials, no how-to code, no generic AI commentary or hype.
 - Every outcome, metric, time saved or capability statement must be a listed claim citing evidence ids, and must be supported by that evidence text. Never invent numbers, clients, people, quotes or results.
 - CONFIDENTIAL: never include source code, file paths, repository internals, secrets, internal hostnames/URLs, client asset/property names, dollar figures, financials, or names of people other than Nolan, unless the exact detail appears in an evidence item marked public. Describe private systems at the level of business capability.
 - Worklog session counts and active minutes include unattended AI agent runs: never present them as hours Nolan worked, as effort, or as time saved.

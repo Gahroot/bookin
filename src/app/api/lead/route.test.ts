@@ -2,57 +2,49 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
 
+const touch = {
+  source: 'youtube',
+  medium: 'video',
+  campaign: 'ops-build',
+  content: 'pkg_42',
+  term: 'ai ops',
+  referrer: 'www.youtube.com',
+  landing: '/',
+  ts: '2026-12-20T10:00:00.000Z',
+}
 const valid = {
+  submissionId: '3f8a4c1e-5b7d-4f2a-9c3e-1a2b3c4d5e6f',
+  stage: 'qualified_form',
   firstName: 'Ada',
-  lastName: 'Lovelace',
   email: 'ada@example.com',
-  phone: '+1 555 010 0000',
-  businessType: 'real-estate',
-  revenue: '5m+',
-  projectType: 'ai-agents',
-  timeline: '1-month',
+  projectType: 'data-platform',
+  projectDetails: 'Month-end reporting takes a week',
+  role: 'owner',
+  revenue: '5m-20m',
+  timeline: 'asap',
   budget: '25k+',
   website: '',
-  attribution: {
-    first: {
-      source: 'google',
-      medium: 'organic',
-      campaign: '',
-      content: '',
-      term: '',
-      referrer: '',
-      landing: '/',
-      ts: 't',
-    },
-    last: {
-      source: 'linkedin',
-      medium: 'social',
-      campaign: 'x',
-      content: '',
-      term: '',
-      referrer: '',
-      landing: '/book',
-      ts: 't',
-    },
-  },
+  consent: { sms: false, call: false, textVersion: 'v1', collectedAt: '2026-12-22T10:00:00.000Z' },
+  attribution: { first: touch, last: { ...touch, content: 'pkg_43' } },
   page: '/book',
 }
 
-function req(body: unknown): Request {
-  return new Request('http://localhost/api/lead', { method: 'POST', body: JSON.stringify(body) })
-}
+const req = (body: unknown) =>
+  new Request('http://localhost/api/lead', { method: 'POST', body: JSON.stringify(body) })
+const stored = () => Response.json({ ok: true, stored: true, qualified: true, reasons: [] })
 
 describe('POST /api/lead', () => {
   const fetchMock = vi.fn<typeof fetch>()
   const logs = vi.fn()
+  async function post(body: unknown) {
+    const { POST } = await import('./route')
+    const res = await POST(req(body))
+    return { status: res.status, body: (await res.json()) as Record<string, unknown> }
+  }
   beforeEach(() => {
     vi.stubGlobal('fetch', fetchMock)
-    fetchMock.mockResolvedValue(new Response('ok'))
-    vi.spyOn(console, 'log').mockImplementation(logs)
-    vi.spyOn(console, 'warn').mockImplementation(logs)
-    vi.spyOn(console, 'error').mockImplementation(logs)
-    vi.stubEnv('CRM_API_KEY', 'crm-secret-key')
-    vi.stubEnv('CRM_WEBHOOK_URL', 'https://crm.example.com/hook')
+    fetchMock.mockImplementation(() => Promise.resolve(stored()))
+    for (const k of ['log', 'warn', 'error'] as const) vi.spyOn(console, k).mockImplementation(logs)
     vi.stubEnv('ENGINE_URL', 'https://engine.example.com/')
     vi.stubEnv('SITE_INGEST_SECRET', 'ingest-secret')
   })
@@ -64,38 +56,61 @@ describe('POST /api/lead', () => {
     logs.mockReset()
   })
 
-  it('forwards to the CRM and engine and never logs PII or keys', async () => {
-    const { POST } = await import('./route')
-    const res = await POST(req(valid))
-    expect(await res.json()).toEqual({ ok: true })
-    expect(fetchMock).toHaveBeenCalledTimes(2)
-    const urls = fetchMock.mock.calls.map((c) => (typeof c[0] === 'string' ? c[0] : ''))
-    expect(urls[0]).toContain('https://crm.example.com/hook')
-    expect(urls[1]).toBe('https://engine.example.com/api/lead')
-    const engineInit = fetchMock.mock.calls[1]?.[1]
-    expect(engineInit?.headers).toMatchObject({ 'x-site-secret': 'ingest-secret' })
-    const logged = JSON.stringify(logs.mock.calls)
-    expect(logged).not.toContain('ada@example.com')
-    expect(logged).not.toContain('crm-secret-key')
+  it('stores once in the engine, with full attribution and consent', async () => {
+    expect(await post(valid)).toEqual({
+      status: 200,
+      body: { ok: true, qualified: true, reasons: [] },
+    })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const [url, init] = fetchMock.mock.calls[0] ?? []
+    expect(url).toBe('https://engine.example.com/api/lead')
+    expect(init?.headers).toMatchObject({ 'x-site-secret': 'ingest-secret' })
+    const sent = JSON.parse(typeof init?.body === 'string' ? init.body : '{}') as typeof valid
+    expect(sent.attribution.first).toEqual(touch)
+    expect(sent.attribution.last.content).toBe('pkg_43')
+    expect(sent.consent).toEqual(valid.consent)
   })
 
-  it('honeypot returns ok without forwarding', async () => {
-    const { POST } = await import('./route')
-    const res = await POST(req({ ...valid, website: 'http://spam' }))
-    expect(res.status).toBe(200)
+  it('never claims success when nothing stored it, and logs no personal details', async () => {
+    fetchMock.mockImplementation(() => Promise.resolve(Response.json({}, { status: 500 })))
+    expect((await post(valid)).status).toBe(502)
+    fetchMock.mockImplementation(() => Promise.resolve(Response.json({ ok: true })))
+    expect((await post(valid)).status).toBe(502)
+    fetchMock.mockRejectedValue(new Error('down'))
+    expect((await post(valid)).status).toBe(502)
+    const logged = JSON.stringify(logs.mock.calls)
+    expect(logged).not.toContain('ada@example.com')
+    expect(logged).not.toContain('ingest-secret')
+  })
+
+  it('retries once with the same submission id', async () => {
+    fetchMock.mockRejectedValueOnce(new Error('blip'))
+    expect((await post(valid)).status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('fails honestly when the engine is not configured: there is no default destination', async () => {
+    vi.stubEnv('ENGINE_URL', '')
+    expect((await post(valid)).status).toBe(503)
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('rejects invalid email', async () => {
-    const { POST } = await import('./route')
-    const res = await POST(req({ ...valid, email: 'nope' }))
-    expect(res.status).toBe(400)
+  it('rejects the honeypot without claiming success', async () => {
+    const res = await post({ ...valid, website: 'http://spam' })
+    expect(res.status).toBe(422)
+    expect(res.body.ok).toBe(false)
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('502 when every forward fails', async () => {
-    fetchMock.mockResolvedValue(new Response('no', { status: 500 }))
-    const { POST } = await import('./route')
-    const res = await POST(req(valid))
-    expect(res.status).toBe(502)
+  it.each([
+    ['email', { email: 'nope' }],
+    ['submissionId', { submissionId: 'x' }],
+    ['stage', { stage: 'other' }],
+    ['phone', { consent: { sms: true, call: false } }],
+  ])('rejects invalid %s', async (field, patch) => {
+    expect(await post({ ...valid, ...patch })).toEqual({
+      status: 400,
+      body: { ok: false, error: 'invalid', field },
+    })
   })
 })

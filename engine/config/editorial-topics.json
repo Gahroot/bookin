@@ -1,0 +1,37 @@
+{
+  "offers/service-scope/out-of-scope-requests": {
+    "decision": "What should count as included service when a customer asks for more?",
+    "delegate": "Compare the request with the written offer and flag the part that appears out of scope.",
+    "human": "The offer owner decides whether to change the promise or make an exception.",
+    "tradeoff": "A faster scope check is useful only if it does not turn an ambiguous promise into an automatic refusal.",
+    "stop": "Leave it manual when there is no current written offer or no owner for exceptions."
+  },
+  "pricing-authority/discounts/who-sets-the-floor": {
+    "decision": "Who sets the floor when a customer asks for a discount?",
+    "delegate": "Flag the request and compare it with approved scope and price rules.",
+    "human": "The person who owns margin decides whether to authorize an exception.",
+    "tradeoff": "Fast routing helps, but a discount can change the economics of the offer and set a precedent.",
+    "stop": "Leave the workflow alone when approved price rules are missing or exceptions are too rare to justify adding a step."
+  },
+  "lead-qualification/service-inquiries/who-gets-a-call": {
+    "decision": "Which inquiries should earn a qualification call?",
+    "delegate": "Flag missing fit information and group inquiries against written criteria.",
+    "human": "The sales owner chooses whom to decline and when to make an exception.",
+    "tradeoff": "Screening protects time, but incomplete information is not the same as poor fit.",
+    "stop": "Leave triage manual when the team cannot agree on the fit criteria."
+  },
+  "follow-up/open-proposals/when-to-stop": {
+    "decision": "When should a team stop following up on an open proposal?",
+    "delegate": "Surface promised follow-up dates and unanswered questions from the record.",
+    "human": "The relationship owner decides whether to send another message or close the loop.",
+    "tradeoff": "A reminder can catch a missed promise, but another message can damage a relationship if the customer's situation has changed.",
+    "stop": "Do not automate reminders if the team cannot tell which proposals are still open."
+  },
+  "renewals/equipment-leases/who-intervenes": {
+    "decision": "Who should intervene before a renewal becomes a retention problem?",
+    "delegate": "Flag missing renewal information and surface changes against agreed signals.",
+    "human": "The account owner decides when to intervene and what to offer.",
+    "tradeoff": "Earlier visibility buys time, but outreach based on ambiguous signals can feel intrusive.",
+    "stop": "Leave it manual when renewal records are stale or no one owns the response."
+  }
+}

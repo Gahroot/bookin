@@ -1,5 +1,6 @@
 // Nolan's real work, used to explain what he could build, plus Tribunal-style BANT lead scoring.
 // Scoring weights and the 60-point threshold mirror The Tribunal's backend (app/services/ai/qualification.py).
+import { qualify as siteQualify, DECISION_ROLES } from '../../qualify.js';
 
 export const TRIBUNAL_REPO = 'https://github.com/Gahroot/the-tribunal';
 
@@ -54,6 +55,8 @@ export const PROJECT_TYPES = ['ai-agents', 'data-platform', 'automation', 'integ
 export const TIMELINES = ['asap', '1-2-weeks', '1-month', '1-3-months', 'exploring'];
 export const BUDGETS = ['under-1k', '1k-5k', '5k-10k', '10k-25k', '25k+', 'not-sure'];
 
+export const ROLES = ['owner', 'executive', 'manager', 'other'];
+
 const WEIGHTS = { budget: 25, authority: 20, need: 20, timeline: 15, interestHigh: 15, interestMedium: 8, painPoint: 3 };
 export const THRESHOLD = 60;
 
@@ -94,7 +97,10 @@ export function scoreLead(p) {
 }
 
 export function qualify(p) {
-  const { score, qualified, missing, pains } = scoreLead(p);
+  const { score, qualified: scored, missing, pains } = scoreLead(p);
+  // The calendar follows the same rule as the booking form (../../qualify.js), whatever the score.
+  const fit = siteQualify({ budget: p.budget, role: p.role, revenue: p.revenue, projectDetails: p.need });
+  const qualified = scored && fit.qualified;
   const matches = matchWork([p.need, p.business, p.tools, ...pains].filter(Boolean).join(' '));
   const next = missing[0];
   return {
@@ -102,7 +108,9 @@ export function qualify(p) {
       lead_score: score, threshold: THRESHOLD, qualified,
       still_unknown: missing,
       next_step: qualified ? 'Qualified: offer a 30-minute call with Nolan and check availability.'
-        : next ? `Ask next, in one short question: ${QUESTIONS[next]}.` : 'Ask whether a 30-minute call with Nolan would help.',
+        : p.budget && p.budget !== '25k+' && p.budget !== 'not-sure' ? 'Not a fit for the call: a custom build costs more than their budget. Say so kindly without naming a minimum, do not offer times, and give one useful idea plus the free tools and demos on nolangrout.com/demos.'
+        : p.role && !DECISION_ROLES.has(p.role) ? 'The call needs an owner or executive. Suggest they share nolangrout.com/book with that person. Do not offer times.'
+        : next ? `Ask next, in one short question: ${QUESTIONS[next]}.` : 'Ask what budget range they have in mind and whether they are the owner or an executive. Do not name a minimum. Offer times only for a 25k+ budget and an owner or executive.',
       suggested_project_type: matches[0] ? matches[0].projectType : 'consulting',
       relevant_work: matches.map((w) => ({ id: w.id, title: w.title, what_nolan_could_build: w.what, proof: w.proof })),
     },

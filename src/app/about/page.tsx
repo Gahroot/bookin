@@ -11,7 +11,7 @@ import { CLIENTS, OWNER_HEADSHOT, absoluteUrl } from '@/lib/site'
 export const metadata = pageMetadata({
   title: 'About Nolan Grout',
   description:
-    'Nolan Grout builds practical AI tools with business owners and teaches their teams to use them. See his approach, workshop experience and clients.',
+    'Nolan Grout builds AI and automation systems for owners and executives, then teaches their teams to run them. See his approach, clients and workshop experience.',
   path: '/about',
   ogKey: 'page/about',
   type: 'profile',
@@ -27,7 +27,7 @@ export default function AboutPage() {
         <header>
           <p className="eyebrow">About</p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.08] sm:text-5xl">
-            I build AI tools, then teach teams how to use them.
+            I fix expensive problems with AI, then teach your team to run it.
           </h1>
           <p className="mt-5 text-lg text-ink-muted sm:text-xl">
             I’m Nolan Grout. I work with business owners and operators, from small brands to real

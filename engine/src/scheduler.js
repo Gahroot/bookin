@@ -1,3 +1,4 @@
+import { todayNY } from './db.js';
 // Minimal scheduler: hour-granular slots in America/New_York, job_runs bookkeeping,
 // retry with backoff, catch-up of missed slots on boot, and an overlap lock.
 
@@ -25,6 +26,31 @@ export function lastSlot(schedule, now = new Date(), tz = TZ) {
   return null;
 }
 
+export function nextSlot(schedule, now = new Date()) {
+  const t = Math.floor(now.getTime() / HOUR) * HOUR;
+  for (let i = 1; i <= 24 * 8; i++) {
+    const candidate = new Date(t + i * HOUR);
+    if (+lastSlot(schedule, candidate) === +candidate) return candidate;
+  }
+  return null;
+}
+
+// Nonblocking session lock; the dedicated session releases it on process/connection loss.
+export async function withJobLock(db, name, fn) {
+  const client = await db.connect();
+  let held = false, broken = false;
+  const onError = () => { broken = true; };
+  client.on('error', onError);
+  try {
+    held = (await client.query('SELECT pg_try_advisory_lock(8472202, hashtext($1)) AS held', [name])).rows[0].held;
+    if (held) return await fn(client);
+  } finally {
+    try { if (held && !broken) await client.query('SELECT pg_advisory_unlock(8472202, hashtext($1))', [name]); }
+    catch { broken = true; }
+    finally { client.removeListener('error', onError); client.release(broken); }
+  }
+}
+
 export async function withRetry(fn, { tries = 3, baseMs = 30_000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), onAttempt = () => {} } = {}) {
   let lastErr;
   for (let attempt = 1; attempt <= tries; attempt++) {
@@ -44,7 +70,7 @@ export async function withRetry(fn, { tries = 3, baseMs = 30_000, sleep = (ms) =
   throw Object.assign(lastErr instanceof Error ? lastErr : new Error(String(lastErr)), { attempts: tries });
 }
 
-export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), retry = {}, onFailure = async () => {}, log = console, maxCatchUpHours = 24 * 8 }) {
+export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), retry = {}, onFailure = async () => {}, log = console, lock = (_db, _name, fn) => fn(), maxCatchUpHours = 24 * 8 }) {
   const running = new Set();
   let timer = null;
 
@@ -53,27 +79,42 @@ export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), re
     const { rows } = await db.query("SELECT status, finished_at FROM job_runs WHERE job = $1 AND slot = $2 AND status <> 'abandoned' ORDER BY id DESC LIMIT 1", [name, slot]);
     if (!rows.length) return true;
     const r = rows[0];
+    if (jobs[name].currentDay && r.finished_at && ['deferred', 'failed'].includes(r.status)) {
+      return n - new Date(r.finished_at) >= HOUR / 4;
+    }
     return r.status === 'deferred' && r.finished_at && n - new Date(r.finished_at) >= HOUR;
   }
 
-  async function runJob(name, slot) {
+  async function runJob(name, slot, scheduled = false) {
     if (running.has(name)) return { skipped: 'locked' };
     running.add(name);
+    try {
+      return await lock(db, name, async (lockedDb = db) => {
+        // Only the lock holder can abandon a crashed predecessor, never a live replica.
+        await lockedDb.query("UPDATE job_runs SET status = 'abandoned', finished_at = now() WHERE job = $1 AND status = 'running'", [name]);
+        if (jobs[name].currentDay && todayNY(slot) !== todayNY(now())) return { skipped: 'expired' };
+        if (scheduled && !(await isDue(name, slot))) return { skipped: 'already run' };
+        return execute(name, slot, lockedDb);
+      });
+    } finally { running.delete(name); }
+  }
+
+  async function execute(name, slot, db) {
     let id;
     try {
       const ins = await db.query("INSERT INTO job_runs (job, slot, status, attempts) VALUES ($1,$2,'running',0) RETURNING id", [name, slot]);
       id = ins.rows[0].id;
-      const { result, attempts } = await withRetry((attempt) => jobs[name].run({ ...ctx, db, attempt, slot, log }), {
+      const { result, attempts } = await withRetry((attempt) => jobs[name].run({ ...ctx, db, attempt, slot, log, now }), {
         ...retry,
         onAttempt: (a) => db.query('UPDATE job_runs SET attempts = $2 WHERE id = $1', [id, a])
       });
-      const status = result && result.skipped ? 'skipped' : 'ok';
-      await db.query('UPDATE job_runs SET status = $2, finished_at = now(), result = $3, attempts = $4 WHERE id = $1', [id, status, JSON.stringify(result ?? null), attempts]);
+      const status = result?.jobStatus || (result?.skipped ? 'skipped' : 'ok');
+      await db.query('UPDATE job_runs SET status = $2, finished_at = $5, result = $3, attempts = $4 WHERE id = $1', [id, status, JSON.stringify(result ?? null), attempts, now()]);
       log.log(`[job] ${name} ${status}`);
       return { status, result };
     } catch (e) {
       if (e && e.defer) { // Codex temporarily unavailable: not a failure; the slot is retried in an hour (no alert)
-        const result = { deferred: String(e.message).slice(0, 500) };
+        const result = { deferred: jobs[name].currentDay ? 'provider unavailable or capped' : String(e.message).slice(0, 500) };
         if (id) await db.query("UPDATE job_runs SET status = 'deferred', finished_at = $3, result = $2 WHERE id = $1", [id, JSON.stringify(result), now()]);
         log.log(`[job] ${name} deferred: ${result.deferred}`);
         return { status: 'deferred', result };
@@ -84,13 +125,11 @@ export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), re
         log.log(`[job] ${name} skipped (budget)`);
         return { status: 'skipped', result };
       }
-      const msg = String((e && e.message) || e).slice(0, 4000);
-      if (id) await db.query("UPDATE job_runs SET status = 'failed', finished_at = now(), error = $2 WHERE id = $1", [id, msg]);
+      const msg = jobs[name].currentDay ? `Daily publishing dependency failed${e?.status ? ` (HTTP ${e.status})` : ''}` : String((e && e.message) || e).slice(0, 4000);
+      if (id) await db.query("UPDATE job_runs SET status = 'failed', finished_at = $3, error = $2 WHERE id = $1", [id, msg, now()]);
       log.error(`[job] ${name} failed: ${msg}`);
-      try { await onFailure(name, msg); } catch (ae) { log.error('[alert] failed', ae.message); }
+      try { if (!jobs[name].currentDay && name !== 'discover') await onFailure(name, msg); } catch (ae) { log.error('[alert] failed', ae.message); }
       return { status: 'failed', error: msg };
-    } finally {
-      running.delete(name);
     }
   }
 
@@ -101,9 +140,9 @@ export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), re
       if (!job.schedule) continue;
       const slot = lastSlot(job.schedule, n);
       if (!slot || n - slot > maxCatchUpHours * HOUR) continue;
-      if (running.has(name) || !(await isDue(name, slot, n))) continue;
-      out.push(name);
-      await runJob(name, slot); // sequential: one job at a time keeps resource use low
+      if (running.has(name) || (job.currentDay && todayNY(slot) !== todayNY(n))) continue;
+      const ran = await runJob(name, slot, true);
+      if (ran?.status) out.push(name); // sequential: one job at a time keeps resource use low
     }
     return out;
   }
@@ -115,12 +154,14 @@ export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), re
     tick,
     trigger(name) {
       if (running.has(name)) return false;
-      runJob(name, now()).catch((e) => log.error(e));
+      const job = jobs[name];
+      const n = now();
+      const slot = job.currentDay ? lastSlot(job.schedule, n) : n;
+      if (!slot || (job.currentDay && todayNY(slot) !== todayNY(n))) return false;
+      runJob(name, slot, Boolean(job.currentDay)).catch((e) => log.error(e));
       return true;
     },
     async start(intervalMs = 60_000) {
-      // Runs left 'running' by a crashed/redeployed process are marked abandoned so their slot is retried.
-      await db.query("UPDATE job_runs SET status = 'abandoned', finished_at = now() WHERE status = 'running'");
       const loop = async () => { try { await tick(); } catch (e) { log.error('[scheduler] tick', e.message); } };
       timer = setInterval(loop, intervalMs);
       loop(); // catch up any missed slot right away
@@ -128,11 +169,12 @@ export function createScheduler({ db, jobs, ctx = {}, now = () => new Date(), re
     stop() { if (timer) clearInterval(timer); },
     async status() {
       const { rows } = await db.query(
-        `SELECT DISTINCT ON (job) job, slot, status, attempts, started_at, finished_at, error FROM job_runs ORDER BY job, started_at DESC`
+        `SELECT DISTINCT ON (job) job, slot, status, attempts, started_at, finished_at, CASE WHEN job = 'draft' THEN result ELSE NULL END AS result FROM job_runs ORDER BY job, started_at DESC, id DESC`
       );
       return {
+        timezone: TZ,
         running: [...running],
-        jobs: Object.fromEntries(Object.entries(jobs).map(([k, j]) => [k, { schedule: j.schedule, last: rows.find((r) => r.job === k) || null }]))
+        jobs: Object.fromEntries(Object.entries(jobs).map(([k, j]) => [k, { schedule: j.schedule, nextSlot: j.schedule ? nextSlot(j.schedule, now()) : null, last: rows.find((r) => r.job === k) || null }]))
       };
     }
   };

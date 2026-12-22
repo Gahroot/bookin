@@ -13,15 +13,15 @@ It does two jobs:
 |---|---|---|
 | ingest | daily 2:00 | Runs every source adapter in `config/sources.json` and stores new items in `evidence` (deduped on stable ids) |
 | discover | daily 3:00 | Codex groups new evidence into `accomplishments` (problem, supported outcome, evidence ids, project, executive-interest score). Deduped by evidence fingerprint and title Jaccard (≥0.6) against existing accomplishments and `content/articles` |
-| draft | Mon + Thu 4:00 | Top open accomplishment → `content/articles/<slug>.md`, `content/social/<slug>/{linkedin,youtube}.md`, hero image `public/images/articles/<slug>.webp` (gpt-image-2, 1600x900). Local confidentiality lint first (self-revised up to 2 rounds, else **dropped, never pushed**), then `scripts/content-check.mjs` in a checkout, and only then branch `engine/<slug>` + PR + gate |
-| gate | hourly | Open `engine/*` PRs: confidentiality lint, content-check (with `status: approved`), a fresh, independent Codex fact-check of every claim against the stored evidence text (only all-`supported` passes), then CI green → squash-merge. Fail → self-revise up to 3 rounds (each revision lint-checked locally before pushing), else label `needs-review` + issue assigned to the owner. Nothing failing is merged |
+| draft | **Every day 4:00** | Reserve one Eastern day and choose from up to three privately vetted articles. Open the owned PR, independently recheck, and merge only if the exact approved head passes required CI. Confirm the public article, canonical and sitemap before counting it as live. |
+| gate | hourly | Checks eligible portfolio PRs. The daily job exclusively owns and gates its scheduled article PRs; old unreserved article PRs are never auto-merged. |
 | portfolio | Sun 5:00 | Bumps `updated` in `content/projects/<slug>.md` for projects with new evidence and adds outcomes from published accomplishments. Same lint → content-check → PR → gate path |
 | monitor | daily 6:00 | Events + leads by first-touch source; GSC/Bing only if their credentials are set (else noted `skipped`) |
 | report | Mon 8:00 | Weekly issue `weekly-report`: leads and qualified leads by source/page, published/held content, drafts not pushed, job health |
 | audit | Sat 4:00 | Re-fact-checks up to 2 published articles not audited in 30 days (`AUDIT_EVERY_DAYS`, `AUDIT_MAX_PER_RUN`); failure → `needs-review` issue |
 | codex_keepalive | Sat 6:00 | One tiny `codex exec` so the login refreshes in quiet weeks |
 
-Every run is written to `job_runs`. A failed run is retried 3 times with backoff and then opens or updates an `engine-alert` issue. Missed slots are caught up on boot (up to 8 days back), and a lock stops runs overlapping. A job whose prerequisites are missing is recorded as `skipped` with the reason. When Codex is unavailable the job is recorded as `deferred` and retried hourly, with no alert.
+Every run is recorded in `job_runs`. The daily article job retries transient failures within the current Eastern day (at least 15 minutes between runs), including after restart. Missed dates are reported rather than replayed. Other jobs retain their normal catch-up windows. Postgres locks serialize each job across engine instances.
 
 ## Quality bar
 
@@ -49,13 +49,32 @@ Source adapters store commit messages, PR titles/bodies, releases and README sum
 
 ## Lead qualification (`src/qualify.js`)
 
-`qualified = true` when **all** of these hold:
-- budget lower bound ≥ $5,000;
-- revenue lower bound ≥ $100,000;
-- timeline is not "exploring";
-- a project type is set. `consulting` additionally needs budget ≥ $10,000.
+A visitor reaches Nolan's calendar when **all** of these hold: budget at least $25,000, role owner or executive, a described problem, and the business is already selling. "Not sure" fails its rule. The booking form and the front-desk demo use the same rule.
 
-Unknown or "not sure" values fail their rule. Leads are deduped by email: a repeat submission updates the row, keeps first-touch attribution and increments `submissions`. PII is never logged.
+`leads` is a summary, one row per email. PII is never logged.
+
+## Inquiries to the CRM (`src/inquiries.js`)
+
+`POST /api/lead` writes the inquiry to `inquiries` before it answers `stored: true`. One row per `submission_id`. The engine then delivers it to The Tribunal, signed, right away and every 30 seconds, with an hourly job as backup.
+
+- Partial forms (email given, not finished) wait 20 minutes, so a visitor who finishes is sent once.
+- Failures retry with backoff from 1 minute to 6 hours, 16 attempts, about two days. Then the row is `dead`. A body The Tribunal refuses (400, 413, 422) is `dead` at once.
+- `GET /api/admin/status` shows `inquiries.state`: `ok`, `failing` or `not_configured`, with counts and error codes. The weekly report shows the same. Stuck inquiries open one `engine-alert` issue.
+- After fixing the cause: `POST /api/admin/inquiries/retry` (or `?id=<submission_id>` for one).
+- `GET /api/admin/conversions?since=YYYY-MM-DD`: visits, form starts, finished, qualified and booked by source, campaign and content.
+- Local run with a fake Tribunal: `node engine/test/dev-stack.mjs`.
+
+## Approving articles
+
+Unless `AUTO_PUBLISH=true`, nothing publishes until the owner approves it. A new article opens one `needs-review` issue. Then, with `ENGINE_URL` and `ADMIN_TOKEN` set:
+
+```
+node engine/scripts/articles.mjs                  # what is waiting
+node engine/scripts/articles.mjs show <slug>
+node engine/scripts/articles.mjs approve <slug>   # or: reject <slug>
+```
+
+An approved article publishes in the next daily slot, after the usual checks. Portfolio-refresh pull requests wait for a manual merge.
 
 ## Variables
 
@@ -68,7 +87,8 @@ Set from `engine/` with `railway variables --service engine --set "NAME=value"`.
 | SITE_INGEST_SECRET | yes | random; copy in `.secrets/site_ingest_secret`. **Set the same value on the Vercel site** with `ENGINE_URL=https://engine-production-fcb3.up.railway.app` |
 | SITE_URL, GITHUB_REPO, TZ | yes | `https://nolangrout.com`, `Gahroot/bookin`, `America/New_York` |
 | CODEX_HOME, LLM_PROVIDER_ORDER, CODEX_MODEL, CODEX_REASONING_EFFORT | yes | `/data/codex`, `codex`, `gpt-6.1-sol`, `high` |
-| AUTO_PUBLISH | yes | `true`. `false` = the gate does nothing; engine PRs wait for a human |
+| AUTO_PUBLISH | yes | Must be exactly `true` to publish without approval. Anything else = articles wait for the owner |
+| TRIBUNAL_BASE_URL, TRIBUNAL_INQUIRY_KEY, TRIBUNAL_INQUIRY_SECRET | **owner** | CRM intake. HTTPS only. Unset = inquiries are stored and wait |
 | GITHUB_TOKEN | **owner** | see below |
 | GITHUB_TOKEN_BMIG | optional | token for `Black-Mountain-Investment-Group/black-mountain-fund` if `GITHUB_TOKEN` can't read that org |
 | GITHUB_BASE_BRANCH | optional | default `master` |
@@ -117,7 +137,7 @@ curl -X POST -H "Authorization: Bearer $T" $U/api/admin/run/ingest   # any job n
 
 ```bash
 cd engine && npm ci && npm test     # offline: pg-mem, mocked GitHub/Codex, real scripts/content-check.mjs
-railway up --service engine --ci     # deploy from engine/
+# Production rollout uses the separate migration and deploy gates below.
 railway logs --service engine
 ```
 
@@ -130,7 +150,39 @@ Nothing else changes: adapters are loaded from the directory.
 
 ## Recovery
 
-- **Job failing**: read its `engine-alert` issue or `/api/admin/status`, fix the cause (token, login), then re-run with `/api/admin/run/<job>`. Missed slots catch up on the next boot.
-- **Held PR**: fix the branch (the gate re-runs after a new commit) or close it.
+- **Job failing**: inspect authenticated `/api/admin/status` first. `jobs.draft` shows the schedule, next slot and most recent attempt; `publication` shows missed days, live outcomes, pending reservations and reserve depth. Ordinary quality failures do not page; two missed days trigger a deduplicated `engine-alert`.
+- **Held PR**: the daily job never overrides a hold, draft, change request or human-edited head. Remove a label once resolved, or close an unwanted PR to let the next eligible item proceed. Never reopen #31 or #33.
 - **Service down**: Railway restarts it on failure (10 tries) and health-checks `/api/health`. Use `railway logs`, then `railway redeploy` if needed.
-- **Data**: leads/evidence are in Railway Postgres (backed up by Railway). For ad-hoc SQL, `railway ssh --service engine` and use `node` with `pg` from `/app` (the DB isn't publicly exposed).
+- **Data**: do not clear the ledger or replay old slots during recovery. A pending merge is reconciled against GitHub and the public site before another goes out. If pausing or rolling back, use a separately approved `AUTO_PUBLISH=false` change first and keep all evidence and reservations.
+
+### Daily release gates
+
+1. Verify the exact PR head and its required GitHub Actions `check` and EZ checks. Keep protected
+   branches and any required review settings unchanged. Verify a production backup/PITR point and the
+   existing schema ledger before the separately approved migration from the exact release checkout:
+   `node src/migrate.js` inside `engine/`, using only the identified Railway Postgres target. The
+   migration refuses a missing baseline and makes only additive changes. Production boot only checks
+   the schema ledger. Do not run this command from an unlinked or ambiguous shell.
+2. Through the normal approval gates, merge the release and deploy that exact merge revision to
+   Railway project `nolangrout-engine`, production service `engine`, and verify Vercel promoted the
+   same revision for `nolangrout.com`. For manual Railway uploads record the full reviewed revision in
+   `BOOKIN_RELEASE_SHA` through a separate configuration approval. For rollback record the previous
+   deployment IDs before changing either service; rolling back code does not roll back reservations.
+3. Enable only owner-cleared first-party source IDs in `EDITORIAL_PUBLIC_SOURCES`; each evidence row
+   must also have been marked public. `worklog` is excluded even if configured. Public repo visibility
+   is not editorial clearance. Set `PRESTYJ_EDITORIAL_INVENTORY=github` only if Prestyj's relevant
+   blog, pending-draft tree and open PRs cover its entire editorial queue; otherwise keep publication
+   paused. Bookin owns owner decisions, not Prestyj implementation instructions. Neither Acquisition.com
+   nor copied material belongs in either lane. No additional provider or budget is used.
+4. Read `/api/admin/status` with the configured admin credential; confirm the revision and next
+   4 a.m. Eastern slot. Do not manually trigger a production test article. On the next due slot,
+   independently check the real URL returns 200 with its own canonical and occurs in `/sitemap.xml`.
+   Final review can rewrite its owned draft using the editor and fact-check findings. Attempts are
+   recorded before calling Codex (`GATE_MAX_REVISIONS`); only a separately checked revision is pushed
+   for approval and its exact head must pass CI. No revision overrides an owner edit or hold.
+   A final editorial, fact or duplicate rejection leaves the current slot available for the next
+   eligible reserve item in the same run. If a duplicate appears after the PR opens, the engine
+   rechecks human holds and must confirm the unchanged, owned PR closed without merging before
+   releasing its reservation. A hold, unconfirmed close or pending CI keeps the reservation.
+   If no eligible item remains, leave the slot unfilled rather than publishing an unverified claim.
+   `liveAt` is first public observation, not a backdated publication timestamp.

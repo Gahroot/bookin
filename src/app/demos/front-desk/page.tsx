@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'AI front desk: tell it about your business, book a call',
   description:
-    'Chat with a live AI front desk built from The Tribunal, Nolan Grout’s AI CRM. It asks about your business, explains what Nolan could build and books a real 30-minute call with him.',
+    'Chat with a live AI front desk built from The Tribunal, Nolan Grout’s AI CRM. It asks about your business, explains what Nolan could build and, if it’s a fit, books a real 30-minute call with him.',
   path: '/demos/front-desk',
   ogKey: 'page/front-desk',
 })
@@ -23,7 +23,7 @@ const BUILT = [
   },
   {
     title: 'Real AI, real calendar',
-    body: 'Every reply is written live by a GPT model running on Nolan’s own setup. Open times come straight from his calendar, and nothing is booked until you confirm your name, email, phone and the time.',
+    body: 'Every reply is written live by a GPT model running on Nolan’s own setup. Open times come straight from his calendar, and nothing is booked until you confirm your name, email and the time. The call is for owners and executives with a real problem to fix.',
   },
   {
     title: 'Nothing hidden',
@@ -64,7 +64,7 @@ export default function FrontDeskPage() {
             >
               read it on GitHub
             </a>
-            . What you share here goes to me only to prepare for our call; see the{' '}
+            . What you agree to share here is saved so I can reply and prepare; see the{' '}
             <Link href="/privacy" className="text-action underline underline-offset-4">
               privacy notes
             </Link>
@@ -76,7 +76,7 @@ export default function FrontDeskPage() {
           className="glass mt-10 flex flex-col gap-4 rounded-[var(--radius-region)] p-6 sm:flex-row sm:items-center sm:justify-between"
           data-cta-view="demo"
         >
-          <p className="max-w-xl">Rather fill in a short form? It books the same call.</p>
+          <p className="max-w-xl">Rather fill in a short form? It leads to the same call.</p>
           <BookLink source="front-desk-demo">Book a call</BookLink>
         </div>
       </div>

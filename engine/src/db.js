@@ -1,4 +1,4 @@
-// Postgres access + schema migrations (run on boot, idempotent, append-only list).
+// Postgres access + append-only schema migrations.
 import pg from 'pg';
 
 export const MIGRATIONS = [
@@ -77,10 +77,59 @@ export const MIGRATIONS = [
   `ALTER TABLE gate_results ADD COLUMN IF NOT EXISTS editor JSONB`,
   // One-time: re-cluster all evidence under the new rubric (old open accomplishments had no exec_score).
   `DELETE FROM accomplishments WHERE status = 'open' AND exec_score IS NULL`,
-  `UPDATE evidence SET discovered_at = NULL`
+  `UPDATE evidence SET discovered_at = NULL`,
+  `CREATE TABLE IF NOT EXISTS publication_days (
+    day DATE PRIMARY KEY, slug TEXT UNIQUE REFERENCES articles(slug),
+    outcome TEXT NOT NULL DEFAULT 'waiting', merge_sha TEXT, live_at TIMESTAMPTZ,
+    live_day DATE UNIQUE, generated INTEGER NOT NULL DEFAULT 0 CHECK (generated BETWEEN 0 AND 2),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CHECK ((live_at IS NULL) = (live_day IS NULL))
+  )`,
+  `ALTER TABLE articles ADD COLUMN IF NOT EXISTS initial_sha TEXT`,
+  `ALTER TABLE accomplishments ADD COLUMN IF NOT EXISTS editorial_intent TEXT`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS accomplishments_editorial_intent ON accomplishments (editorial_intent)`,
+  `ALTER TABLE publication_days ADD COLUMN IF NOT EXISTS alerted BOOLEAN NOT NULL DEFAULT FALSE`,
+  `ALTER TABLE evidence ADD COLUMN IF NOT EXISTS editorial_scanned_at TIMESTAMPTZ`,
+  `ALTER TABLE gate_results ADD COLUMN IF NOT EXISTS revision_files JSONB`,
+  // Client acquisition: durable inquiries (also the CRM outbox), conversions by campaign/content, owner approval.
+  `CREATE TABLE IF NOT EXISTS inquiries (
+    submission_id UUID PRIMARY KEY, stage TEXT NOT NULL, payload JSONB NOT NULL, payload_hash TEXT NOT NULL,
+    qualified BOOLEAN NOT NULL DEFAULT false, qualify_reason TEXT, is_test BOOLEAN NOT NULL DEFAULT false,
+    revision INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0,
+    next_attempt_at TIMESTAMPTZ NOT NULL DEFAULT now(), lease_until TIMESTAMPTZ, last_error TEXT,
+    tribunal_inquiry_id TEXT, delivered_at TIMESTAMPTZ, alerted_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS inquiries_queue ON inquiries (status, next_attempt_at)`,
+  `CREATE TABLE IF NOT EXISTS conversion_events (
+    day DATE NOT NULL, type TEXT NOT NULL, source TEXT NOT NULL DEFAULT '', medium TEXT NOT NULL DEFAULT '',
+    campaign TEXT NOT NULL DEFAULT '', content TEXT NOT NULL DEFAULT '', count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, type, source, medium, campaign, content)
+  )`,
+  `ALTER TABLE articles ADD COLUMN IF NOT EXISTS approved_at TIMESTAMPTZ`
 ];
 
-export async function migrate(db) {
+export async function migrate(db, { production = false, existingOnly = false } = {}) {
+  if (!production) return applyMigrations(db);
+  const client = await db.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("SET LOCAL lock_timeout = '5s'");
+    await client.query("SET LOCAL statement_timeout = '30s'");
+    await client.query('SELECT pg_advisory_xact_lock(8472201)');
+    if (existingOnly) {
+      const done = new Set((await client.query('SELECT version FROM schema_migrations')).rows.map((r) => Number(r.version)));
+      for (let i = 1; i < 22; i++) if (!done.has(i)) throw new Error(`Baseline migration ${i} is missing; no writes made`);
+    }
+    await applyMigrations(client);
+    await client.query('COMMIT');
+  } catch (e) {
+    await client.query('ROLLBACK');
+    throw e;
+  } finally { client.release(); }
+}
+
+async function applyMigrations(db) {
   await db.query(MIGRATIONS[0]);
   const { rows } = await db.query('SELECT version FROM schema_migrations');
   const done = new Set(rows.map((r) => Number(r.version)));
@@ -103,4 +152,9 @@ export async function recordUsage(db, u, { now = new Date() } = {}) {
   if (!db) return;
   await db.query('INSERT INTO ai_usage (month, job, provider, model, input_tokens, output_tokens, cache_read_tokens, usd) VALUES ($1,$2,$3,$4,$5,$6,$7,0)',
     [todayNY(now).slice(0, 7), u.job || 'unknown', u.provider, u.model || '', u.inputTokens || 0, u.outputTokens || 0, u.cacheReadTokens || 0]);
+}
+
+export async function requireSchema(db) {
+  const { rows } = await db.query('SELECT version FROM schema_migrations WHERE version = $1', [MIGRATIONS.length - 1]);
+  if (!rows.length) throw new Error('Run the separately approved database migration before deploying this release');
 }

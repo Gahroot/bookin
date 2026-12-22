@@ -14,7 +14,18 @@ export function Analytics() {
 
   useEffect(() => {
     try {
-      recordTouch(window.localStorage, window.location.href, document.referrer, new Date())
+      const { last } = recordTouch(
+        window.localStorage,
+        window.location.href,
+        document.referrer,
+        new Date()
+      )
+      // One landing per tab and campaign, so visits can be compared with bookings.
+      const visit = JSON.stringify([last.source, last.medium, last.campaign, last.content])
+      if (window.sessionStorage.getItem('ng_visit') !== visit) {
+        window.sessionStorage.setItem('ng_visit', visit)
+        track('landing')
+      }
     } catch {
       // Storage blocked.
     }

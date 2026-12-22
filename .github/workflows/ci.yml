@@ -13,9 +13,14 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            engine/package-lock.json
       - run: npm ci
       - run: npm run content:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm ci --prefix engine
+      - run: npm test --prefix engine

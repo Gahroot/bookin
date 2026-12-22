@@ -89,12 +89,12 @@ export function e164(phone) {
   return `+${digits}`;
 }
 
-export async function createBooking({ name, email, phone, start, tz, notes }, fetchImpl = fetch) {
+export async function createBooking({ name, email, phone, start, tz, notes, submissionId }, fetchImpl = fetch) {
   const body = {
     start: new Date(start).toISOString(), eventTypeSlug: CAL_EVENT_SLUG, username: CAL_USERNAME,
-    attendee: { name, email, timeZone: tz, phoneNumber: e164(phone), language: 'en' },
+    attendee: { name, email, timeZone: tz, ...(phone ? { phoneNumber: e164(phone) } : {}), language: 'en' },
     bookingFieldsResponses: { notes: String(notes || '').slice(0, 1500) },
-    metadata: { source: 'nolangrout.com front desk' },
+    metadata: { source: 'nolangrout.com front desk', ...(submissionId ? { submission_id: submissionId } : {}) },
   };
   const res = await fetchImpl(`${CAL_API}/bookings`, { method: 'POST', headers: { 'content-type': 'application/json', 'cal-api-version': '2026-02-25' },
     body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
