@@ -22,13 +22,13 @@ export function CtaBand({
       <h2 id={`cta-${source}`} className="text-2xl font-semibold sm:text-3xl">
         {title ??
           (isBook
-            ? 'Have a system in mind? Let’s scope it.'
+            ? 'Know what’s costing you? Let’s fix it.'
             : 'Want AI voice agents answering your phones?')}
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-ink-muted">
         {body ??
           (isBook
-            ? 'A focused 30-minute call. You leave with a clear view of what to build first and what it will take.'
+            ? 'Answer a few questions. If it’s a fit, we spend 30 minutes on the problem, what it costs and what fixing it would take.'
             : 'Prestyj runs voice agents that answer, qualify and book for you, around the clock.')}
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">

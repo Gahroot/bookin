@@ -1,4 +1,4 @@
-// Automated approval gate (owner chose FULL AUTO publishing). Hourly + right after draft/portfolio open a PR.
+// Automated quality gate. Without AUTO_PUBLISH=true it only runs for articles the owner approved (see approvals.js). Hourly + right after draft/portfolio open a PR.
 // For each open engine/* PR not yet gated at its head sha:
 //   1. confidentiality/secret lint  2. content-check (with status approved)  3. independent fresh Codex fact-check of
 //   every claim against the stored evidence text (only all-`supported` passes)  4. CI checks green.
@@ -16,7 +16,8 @@ import { evidenceEntries, reviseArticle, buildFiles, editorialIssues, localCheck
 import { readRepoFile } from '../existing.js';
 import { todayNY } from '../db.js';
 
-export const autoPublish = (env = process.env) => String(env.AUTO_PUBLISH ?? 'true').toLowerCase() !== 'false';
+// Safe default: only an explicit AUTO_PUBLISH=true publishes without Nolan's approval.
+export const autoPublish = (env = process.env) => String(env.AUTO_PUBLISH ?? '').trim().toLowerCase() === 'true';
 export const maxRevisions = (env) => {
   const limit = Number(env.GATE_MAX_REVISIONS ?? 3);
   return Number.isSafeInteger(limit) && limit >= 0 ? limit : 0;
@@ -425,7 +426,7 @@ export async function gateOne({ db, env = process.env, log = console, number, da
 
 export async function run({ db, env = process.env, log = console, deps: d = {} }) {
   if (!GH.githubConfigured(env)) return { skipped: 'not configured: GITHUB_TOKEN' };
-  if (!autoPublish(env)) return { skipped: 'AUTO_PUBLISH=false (engine PRs wait for a human)' };
+  if (!autoPublish(env)) return { skipped: 'AUTO_PUBLISH is not true (engine PRs wait for the owner to merge them)' };
   const deps = { ...defaultDeps(), ...d };
   const repo = GH.repoName(env);
   const prs = (await deps.gh('GET', `/repos/${repo}/pulls?state=open&per_page=100`, null, env)).filter((p) => p.head.ref.startsWith('engine/') && !p.head.ref.startsWith('engine/daily-') && p.head.repo && p.head.repo.full_name === repo);

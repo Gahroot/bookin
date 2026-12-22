@@ -561,3 +561,28 @@ test('a duplicate introduced in revision is never pushed or approved', async () 
   assert.equal(ops.pushes.filter((p) => p.slug === slug).length, 1);
   assert.deepEqual(ops.mergeRequests.map((p) => p.slug), [candidate.fallback[0]]);
 });
+
+test('without AUTO_PUBLISH=true nothing publishes until the owner approves that article', async () => {
+  const { decideArticle, listArticles, readArticle } = await import('../src/approvals.js');
+  for (const value of [undefined, 'false', 'yes']) {
+    const db = await memDb(), ops = services();
+    const safe = { ...env, AUTO_PUBLISH: value };
+    const at = (iso) => JOBS.draft.run({ db, slot: new Date(iso), now: () => new Date(iso), env: safe, log: quiet, deps: ops.deps });
+    await inject(db, 'first', 1);
+    await inject(db, 'second', 2);
+    await at('2026-10-27T08:00Z');
+    await at('2026-10-27T09:00Z');
+    assert.equal(ops.merges.length, 0);
+    assert.equal(ops.pulls.size, 0, 'a draft is not even pushed to the public repo');
+    assert.equal(ops.alerts.filter((a) => /waiting for your approval/.test(a.title)).length, 1);
+    assert.match((await readArticle(db, 'second')).text, /Original second/);
+    assert.equal(await decideArticle(db, 'second', 'approve'), true);
+    assert.equal(await decideArticle(db, 'missing', 'approve'), false);
+    await at('2026-10-27T10:00Z');
+    assert.deepEqual(ops.merges.map((p) => p.title.includes('second')), [true]);
+    assert.equal(await decideArticle(db, 'first', 'reject'), true);
+    await at('2026-10-28T08:00Z');
+    assert.equal(ops.merges.length, 1);
+    assert.deepEqual(await listArticles(db), []);
+  }
+});

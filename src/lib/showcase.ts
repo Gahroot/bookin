@@ -18,7 +18,7 @@ export const LIVE_DEMOS: readonly LiveDemo[] = [
     from: 'The Tribunal',
     mode: 'Chat',
     blurb:
-      'Tell it about your business. It asks the right questions, explains what could help, and books a real call on my calendar.',
+      'Tell it about your business. It asks the right questions, explains what could help and, if it’s a fit, books a real call on my calendar.',
     tryIt: 'Talk to my front desk',
   },
   {

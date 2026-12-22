@@ -90,7 +90,23 @@ export const MIGRATIONS = [
   `CREATE UNIQUE INDEX IF NOT EXISTS accomplishments_editorial_intent ON accomplishments (editorial_intent)`,
   `ALTER TABLE publication_days ADD COLUMN IF NOT EXISTS alerted BOOLEAN NOT NULL DEFAULT FALSE`,
   `ALTER TABLE evidence ADD COLUMN IF NOT EXISTS editorial_scanned_at TIMESTAMPTZ`,
-  `ALTER TABLE gate_results ADD COLUMN IF NOT EXISTS revision_files JSONB`
+  `ALTER TABLE gate_results ADD COLUMN IF NOT EXISTS revision_files JSONB`,
+  // Client acquisition: durable inquiries (also the CRM outbox), conversions by campaign/content, owner approval.
+  `CREATE TABLE IF NOT EXISTS inquiries (
+    submission_id UUID PRIMARY KEY, stage TEXT NOT NULL, payload JSONB NOT NULL, payload_hash TEXT NOT NULL,
+    qualified BOOLEAN NOT NULL DEFAULT false, qualify_reason TEXT, is_test BOOLEAN NOT NULL DEFAULT false,
+    revision INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0,
+    next_attempt_at TIMESTAMPTZ NOT NULL DEFAULT now(), lease_until TIMESTAMPTZ, last_error TEXT,
+    tribunal_inquiry_id TEXT, delivered_at TIMESTAMPTZ, alerted_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS inquiries_queue ON inquiries (status, next_attempt_at)`,
+  `CREATE TABLE IF NOT EXISTS conversion_events (
+    day DATE NOT NULL, type TEXT NOT NULL, source TEXT NOT NULL DEFAULT '', medium TEXT NOT NULL DEFAULT '',
+    campaign TEXT NOT NULL DEFAULT '', content TEXT NOT NULL DEFAULT '', count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, type, source, medium, campaign, content)
+  )`,
+  `ALTER TABLE articles ADD COLUMN IF NOT EXISTS approved_at TIMESTAMPTZ`
 ];
 
 export async function migrate(db, { production = false, existingOnly = false } = {}) {

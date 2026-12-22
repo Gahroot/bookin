@@ -48,6 +48,25 @@ describe('attribution', () => {
     expect(b.last.medium).toBe('referral')
   })
 
+  it('keeps every tag, the referring host only, and drops values that look like an email', () => {
+    const { last } = recordTouch(
+      memory(),
+      'https://nolangrout.com/?utm_source=youtube&utm_medium=short&utm_campaign=a@b.com&utm_content=pkg_1&utm_term=ops',
+      'https://www.youtube.com/watch?v=1&user=someone',
+      t1
+    )
+    expect(last).toMatchObject({ content: 'pkg_1', term: 'ops', campaign: '' })
+    expect(last.referrer).toBe('www.youtube.com')
+  })
+
+  it('recovers tags from the previous page when a fast click beat the script', () => {
+    const s = memory()
+    const landing = 'https://nolangrout.com/?utm_source=youtube&utm_medium=video&utm_content=pkg_1'
+    const a = recordTouch(s, 'https://nolangrout.com/book', landing, t1)
+    expect(a.first).toMatchObject({ source: 'youtube', content: 'pkg_1', landing: '/' })
+    expect(recordTouch(s, 'https://nolangrout.com/book', landing, t2).last.ts).toBe(a.last.ts)
+  })
+
   it('ignores corrupt storage', () => {
     const s = memory()
     s.setItem(ATTR_KEY, '{bad')

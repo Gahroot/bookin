@@ -13,7 +13,7 @@ async function serve(opts) {
   return { base, close: () => new Promise((r) => server.close(r)) };
 }
 const post = (url, body, headers = {}) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
-const lead = (over = {}) => ({ firstName: 'Ann', lastName: 'Lee', email: 'Ann@Example.com', phone: '555', businessType: 'real-estate', revenue: '1m-5m', projectType: 'ai-agents', timeline: '1-month', budget: '10k-25k', page: '/book',
+const lead = (over = {}) => ({ firstName: 'Ann', lastName: 'Lee', email: 'Ann@Example.com', phone: '555', businessType: 'real-estate', revenue: '1m-5m', projectType: 'ai-agents', timeline: '1-month', budget: '25k+', role: 'owner', projectDetails: 'Reports take a week every month', page: '/book',
   attribution: { first: { source: 'linkedin', medium: 'social', landing: '/work/triten-os?x=1', ts: '2026-10-01' }, last: { source: 'google', referrer: 'https://www.google.com/search?q=x' } }, ...over });
 
 test('health, event 204 + CORS, bad event, unknown origin', async () => {
@@ -43,7 +43,7 @@ test('lead: secret required, stores attribution, qualified, dedupe by email, hon
     assert.equal((await post(`${s.base}/api/lead`, lead())).status, 401);
     assert.equal((await post(`${s.base}/api/lead`, lead(), { 'x-site-secret': 'wrong' })).status, 401);
     const r = await post(`${s.base}/api/lead`, lead(), { 'x-site-secret': 'sitesecret' });
-    assert.deepEqual(await r.json(), { ok: true, qualified: true });
+    assert.deepEqual(await r.json(), { ok: true, stored: true, duplicate: false, qualified: true, reasons: [] });
     await post(`${s.base}/api/lead`, lead({ budget: 'under-1k', attribution: { first: { source: 'bing' } } }), { 'x-site-secret': 'sitesecret' });
     const rows = (await db.query('SELECT email, qualified, first_source, first_page, submissions, budget FROM leads')).rows;
     assert.deepEqual(rows, [{ email: 'ann@example.com', qualified: false, first_source: 'linkedin', first_page: '/work/triten-os', submissions: 2, budget: 'under-1k' }]);
@@ -75,10 +75,12 @@ test('qualification rule', () => {
   assert.equal(lowerBound('$5,000 - $10,000'), 5000);
   assert.equal(lowerBound('under-1k'), 0);
   assert.equal(lowerBound('not-sure'), null);
-  const ok = { budget: '5k-10k', revenue: '100k-500k', timeline: '1-3-months', projectType: 'automation' };
-  assert.equal(qualify(ok).qualified, true);
-  assert.equal(qualify({ ...ok, revenue: 'pre-revenue' }).qualified, false);
-  assert.equal(qualify({ ...ok, timeline: 'exploring' }).qualified, false);
-  assert.equal(qualify({ ...ok, projectType: 'consulting' }).qualified, false);
-  assert.equal(qualify({ ...ok, projectType: 'consulting', budget: '10k-25k' }).qualified, true);
+  const ok = { budget: '25k+', revenue: '1m-5m', role: 'owner', projectDetails: 'We lose leads after hours' };
+  assert.deepEqual(qualify(ok).reasons, []);
+  assert.equal(qualify({ ...ok, role: 'executive' }).qualified, true);
+  assert.deepEqual(qualify({ ...ok, budget: '10k-25k' }).reasons, ['budget_below_minimum']);
+  assert.deepEqual(qualify({ ...ok, budget: 'not-sure' }).reasons, ['budget_unknown']);
+  assert.deepEqual(qualify({ ...ok, role: 'manager' }).reasons, ['not_decision_maker']);
+  assert.deepEqual(qualify({ ...ok, revenue: 'pre-revenue' }).reasons, ['not_established']);
+  assert.deepEqual(qualify({ ...ok, projectDetails: '' }).reasons, ['problem_unknown']);
 });

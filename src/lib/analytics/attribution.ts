@@ -4,6 +4,7 @@ export interface Touch {
   campaign: string
   content: string
   term: string
+  /** Host only: full addresses can carry personal details. */
   referrer: string
   landing: string
   ts: string
@@ -25,12 +26,18 @@ function externalReferrer(referrer: string, host: string): string {
   }
 }
 
+/** Campaign tag from a link. Anything that looks like an email address is dropped. */
+function tag(params: URLSearchParams, key: string): string {
+  const v = params.get(key) ?? ''
+  return v.includes('@') ? '' : v.slice(0, 120)
+}
+
 /** The touch this visit represents, or null when it is internal navigation with no campaign. */
 export function touchFrom(href: string, referrer: string, now: Date): Touch | null {
   const url = new URL(href)
   const p = url.searchParams
   const ref = externalReferrer(referrer, url.host)
-  const source = p.get('utm_source') ?? ''
+  const source = tag(p, 'utm_source')
   if (!source && !ref) return null
   let refHost = ''
   try {
@@ -40,11 +47,11 @@ export function touchFrom(href: string, referrer: string, now: Date): Touch | nu
   }
   return {
     source: source || refHost,
-    medium: p.get('utm_medium') ?? (source ? '' : 'referral'),
-    campaign: p.get('utm_campaign') ?? '',
-    content: p.get('utm_content') ?? '',
-    term: p.get('utm_term') ?? '',
-    referrer: ref,
+    medium: tag(p, 'utm_medium') || (source ? '' : 'referral'),
+    campaign: tag(p, 'utm_campaign'),
+    content: tag(p, 'utm_content'),
+    term: tag(p, 'utm_term'),
+    referrer: refHost,
     landing: url.pathname,
     ts: now.toISOString(),
   }
@@ -82,6 +89,30 @@ export function readAttribution(storage: Pick<Storage, 'getItem'>): Attribution 
   }
 }
 
+/** A fast click can leave a tagged landing page before this script runs there: read that page's tags. */
+function missedTouch(
+  href: string,
+  referrer: string,
+  now: Date,
+  existing: Attribution | null
+): Touch | null {
+  try {
+    const from = new URL(referrer)
+    if (from.host !== new URL(href).host || !from.searchParams.get('utm_source')) return null
+    const touch = touchFrom(from.href, '', now)
+    const last = existing?.last
+    const known =
+      touch &&
+      last &&
+      (['source', 'medium', 'campaign', 'content', 'term'] as const).every(
+        (k) => touch[k] === last[k]
+      )
+    return known ? null : touch
+  } catch {
+    return null
+  }
+}
+
 /** First touch is kept forever; last touch moves on every campaign or external referral. */
 export function recordTouch(
   storage: Pick<Storage, 'getItem' | 'setItem'>,
@@ -90,7 +121,7 @@ export function recordTouch(
   now: Date
 ): Attribution {
   const existing = readAttribution(storage)
-  const touch = touchFrom(href, referrer, now)
+  const touch = touchFrom(href, referrer, now) ?? missedTouch(href, referrer, now, existing)
   const next: Attribution = existing
     ? { first: existing.first, last: touch ?? existing.last }
     : { first: touch ?? directTouch(href, now), last: touch ?? directTouch(href, now) }

@@ -49,13 +49,32 @@ Source adapters store commit messages, PR titles/bodies, releases and README sum
 
 ## Lead qualification (`src/qualify.js`)
 
-`qualified = true` when **all** of these hold:
-- budget lower bound ≥ $5,000;
-- revenue lower bound ≥ $100,000;
-- timeline is not "exploring";
-- a project type is set. `consulting` additionally needs budget ≥ $10,000.
+A visitor reaches Nolan's calendar when **all** of these hold: budget at least $25,000, role owner or executive, a described problem, and the business is already selling. "Not sure" fails its rule. The booking form and the front-desk demo use the same rule.
 
-Unknown or "not sure" values fail their rule. Leads are deduped by email: a repeat submission updates the row, keeps first-touch attribution and increments `submissions`. PII is never logged.
+`leads` is a summary, one row per email. PII is never logged.
+
+## Inquiries to the CRM (`src/inquiries.js`)
+
+`POST /api/lead` writes the inquiry to `inquiries` before it answers `stored: true`. One row per `submission_id`. The engine then delivers it to The Tribunal, signed, right away and every 30 seconds, with an hourly job as backup.
+
+- Partial forms (email given, not finished) wait 20 minutes, so a visitor who finishes is sent once.
+- Failures retry with backoff from 1 minute to 6 hours, 16 attempts, about two days. Then the row is `dead`. A body The Tribunal refuses (400, 413, 422) is `dead` at once.
+- `GET /api/admin/status` shows `inquiries.state`: `ok`, `failing` or `not_configured`, with counts and error codes. The weekly report shows the same. Stuck inquiries open one `engine-alert` issue.
+- After fixing the cause: `POST /api/admin/inquiries/retry` (or `?id=<submission_id>` for one).
+- `GET /api/admin/conversions?since=YYYY-MM-DD`: visits, form starts, finished, qualified and booked by source, campaign and content.
+- Local run with a fake Tribunal: `node engine/test/dev-stack.mjs`.
+
+## Approving articles
+
+Unless `AUTO_PUBLISH=true`, nothing publishes until the owner approves it. A new article opens one `needs-review` issue. Then, with `ENGINE_URL` and `ADMIN_TOKEN` set:
+
+```
+node engine/scripts/articles.mjs                  # what is waiting
+node engine/scripts/articles.mjs show <slug>
+node engine/scripts/articles.mjs approve <slug>   # or: reject <slug>
+```
+
+An approved article publishes in the next daily slot, after the usual checks. Portfolio-refresh pull requests wait for a manual merge.
 
 ## Variables
 
@@ -68,7 +87,8 @@ Set from `engine/` with `railway variables --service engine --set "NAME=value"`.
 | SITE_INGEST_SECRET | yes | random; copy in `.secrets/site_ingest_secret`. **Set the same value on the Vercel site** with `ENGINE_URL=https://engine-production-fcb3.up.railway.app` |
 | SITE_URL, GITHUB_REPO, TZ | yes | `https://nolangrout.com`, `Gahroot/bookin`, `America/New_York` |
 | CODEX_HOME, LLM_PROVIDER_ORDER, CODEX_MODEL, CODEX_REASONING_EFFORT | yes | `/data/codex`, `codex`, `gpt-6.1-sol`, `high` |
-| AUTO_PUBLISH | yes | `true`. `false` = the gate does nothing; engine PRs wait for a human |
+| AUTO_PUBLISH | yes | Must be exactly `true` to publish without approval. Anything else = articles wait for the owner |
+| TRIBUNAL_BASE_URL, TRIBUNAL_INQUIRY_KEY, TRIBUNAL_INQUIRY_SECRET | **owner** | CRM intake. HTTPS only. Unset = inquiries are stored and wait |
 | GITHUB_TOKEN | **owner** | see below |
 | GITHUB_TOKEN_BMIG | optional | token for `Black-Mountain-Investment-Group/black-mountain-fund` if `GITHUB_TOKEN` can't read that org |
 | GITHUB_BASE_BRANCH | optional | default `master` |

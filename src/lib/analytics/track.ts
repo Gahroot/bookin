@@ -5,7 +5,11 @@ export type EventType =
   | 'cta_view'
   | 'cta_click'
   | 'form_start'
-  | 'form_submit'
+  | 'landing'
+  | 'form_partial'
+  | 'form_complete'
+  | 'form_qualified'
+  | 'booking_complete'
   | 'demo_run'
   | 'outbound_prestyj'
 
@@ -17,6 +21,7 @@ export interface EventBody {
   utm_source?: string
   utm_medium?: string
   utm_campaign?: string
+  utm_content?: string
 }
 
 /** Cookieless event via sendBeacon (fetch keepalive as fallback). Never throws. */
@@ -32,6 +37,7 @@ export function track(type: EventType, extra: { source?: string } = {}): void {
       ...(last?.source ? { utm_source: last.source } : {}),
       ...(last?.medium ? { utm_medium: last.medium } : {}),
       ...(last?.campaign ? { utm_campaign: last.campaign } : {}),
+      ...(last?.content ? { utm_content: last.content } : {}),
     }
     const payload = JSON.stringify(body)
     const blob = new Blob([payload], { type: 'application/json' })

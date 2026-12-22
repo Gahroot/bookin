@@ -186,7 +186,8 @@ export async function publishDraft(art, { db, deps, env, now, day, loadInventory
   const current = () => isCurrent(day, now());
   const rejectDuplicate = async (head) => await closeDailyPr(head, { db, env, deps, canClose: current }) ? DUPLICATE_REJECTED : 'blocked';
   if (duplicate(await loadInventory())) return { outcome: current() ? await rejectDuplicate(pr) : 'blocked' };
-  const result = await deps.gate({ db, env: { ...env, GATE_CI_TIMEOUT_MS: '0' }, number: pr.number, dailySlug: art.slug,
+  // An article Nolan approved publishes exactly as he read it: no rewrite after approval.
+  const result = await deps.gate({ db, env: { ...env, GATE_CI_TIMEOUT_MS: '0', AUTO_PUBLISH: 'true', ...(autoPublish(env) ? {} : { GATE_MAX_REVISIONS: '0' }) }, number: pr.number, dailySlug: art.slug,
     initialSha: initial, isCurrent: current,
     revisionAllowed: async (files) => !/acquisition\.com/i.test(Object.values(files).join('\n')) &&
       !duplicate(await deps.editorialInventory({ env }), files),
@@ -231,17 +232,28 @@ export async function publicationStatus(db, now = new Date()) {
     reserve: Number((await get(db, "SELECT COUNT(*)::int AS n FROM articles WHERE status = 'vetted' AND branch IS NULL")).n), target: RESERVE_TARGET };
 }
 
+// One alert per newly waiting article. Titles stay out of it: drafts are private until approved.
+async function askForApproval({ db, deps, env }) {
+  const waiting = (await db.query("SELECT slug FROM articles WHERE status = 'vetted' AND approved_at IS NULL AND status_reason IS NULL")).rows;
+  if (!waiting.length) return;
+  await deps.alert({ title: 'Website articles are waiting for your approval', label: 'needs-review',
+    body: 'A new article passed its checks and will not publish until you approve it. List, read and approve with `node engine/scripts/articles.mjs`.' }, env);
+  for (const { slug } of waiting) await db.query("UPDATE articles SET status_reason = 'Waiting for owner approval' WHERE slug = $1", [slug]);
+}
+
 export async function run({ db, slot = new Date(), now = () => new Date(), env = process.env, log = console, deps: d = {} }) {
   const day = todayNY(slot);
   if (!isCurrent(day, now())) return { skipped: 'outside daily slot' };
   const deps = depsFor(d);
   await db.query('INSERT INTO publication_days (day) VALUES ($1) ON CONFLICT (day) DO NOTHING', [day]);
-  if (!GH.githubConfigured(env) || !autoPublish(env) || !clearedSources(env).size || env.PRESTYJ_EDITORIAL_INVENTORY !== 'github') return unavailable('editorial automation not configured or paused');
+  if (!GH.githubConfigured(env) || !clearedSources(env).size || env.PRESTYJ_EDITORIAL_INVENTORY !== 'github') return unavailable('editorial automation not configured or paused');
   let inventory;
   const loadInventory = async () => (inventory ||= await deps.editorialInventory({ env }));
+  const auto = autoPublish(env);
   const args = { db, day, env, deps, log, now, loadInventory };
   const status = await publicationStatus(db, now());
-  if (status.days.slice(1, 3).length === 2 && status.days.slice(1, 3).every((d) => d.outcome === 'missed')) {
+  if (!auto) await askForApproval(args);
+  if (auto && status.days.slice(1, 3).length === 2 && status.days.slice(1, 3).every((d) => d.outcome === 'missed')) {
     const notified = await get(db, 'SELECT day FROM publication_days WHERE alerted = TRUE AND day >= $1 LIMIT 1', [status.days[2].day]);
     if (!notified) {
       await deps.alert({ title: 'Bookin daily publication needs attention', label: 'engine-alert', body: 'Two consecutive Eastern days passed without a verified live article. Inspect authenticated engine status for the current reservation, providers, and CI. No drafts or evidence are included here.' }, env);
@@ -261,10 +273,11 @@ export async function run({ db, slot = new Date(), now = () => new Date(), env =
     if (reserved) {
       art = await get(db, 'SELECT * FROM articles WHERE slug = $1', [reserved.slug]);
     } else {
-      art = await get(db, "SELECT * FROM articles WHERE status = 'vetted' AND branch IS NULL ORDER BY created_at, slug LIMIT 1");
+      art = await get(db, `SELECT * FROM articles WHERE status = 'vetted' AND branch IS NULL ${auto ? '' : 'AND approved_at IS NOT NULL'} ORDER BY created_at, slug LIMIT 1`);
       if (!art) {
         if (await replenish(args)) continue;
-        return unavailable('no vetted article');
+        if (!auto) await askForApproval(args);
+        return unavailable(auto ? 'no vetted article' : 'no article approved by the owner');
       }
       // Persist identity before any GitHub operation, including a branch push.
       const branch = `engine/daily-${day}-${art.slug}`;
@@ -275,6 +288,7 @@ export async function run({ db, slot = new Date(), now = () => new Date(), env =
       art.branch = branch;
       reserved = { day };
     }
+    if (!auto && !art?.approved_at && !reserved.merge_sha) return unavailable('waiting for owner approval');
     if (!isCurrent(day, now())) break;
     if (!art?.branch) throw new Error('Reservation is missing its owned branch');
     checked++;

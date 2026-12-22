@@ -8,15 +8,18 @@ import { OWNER_EMAIL } from '@/lib/site'
 export const metadata = pageMetadata({
   title: 'Book a call with Nolan Grout',
   description:
-    'Book a focused 30-minute call with Nolan Grout to scope an AI agent, MCP server, data platform or automation for your business. Six quick questions, then pick a time.',
+    'Tell Nolan Grout about the operational problem that costs you most. If it’s a fit, book a 30-minute call with him. Three short steps, about two minutes.',
   path: '/book',
   ogKey: 'page/book',
 })
 
 const POINTS = [
-  { t: '30 minutes', d: 'A focused conversation about one problem.' },
+  { t: '30 minutes', d: 'One problem, what it costs you and whether it’s worth fixing.' },
   { t: 'Direct', d: 'You talk to me, the person who builds it.' },
-  { t: 'Clear next step', d: 'What to build first and what it would take.' },
+  {
+    t: 'Built for you',
+    d: 'I do the work in the tools you already use.',
+  },
 ]
 
 export default function BookPage() {
@@ -24,8 +27,8 @@ export default function BookPage() {
     <>
       <PageHeader
         eyebrow="Book a call"
-        title="Let’s scope your system"
-        intro="Answer six quick questions so the call is useful from the first minute, then pick a time."
+        title="Tell me what’s costing you"
+        intro="Three short steps. If I can help, you pick a time with me. If I can’t, I’ll tell you what to do instead."
       />
       <div className="rail mt-10 grid max-w-5xl gap-8 lg:grid-cols-[1fr_16rem]">
         <BookingFlow />

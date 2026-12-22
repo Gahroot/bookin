@@ -7,9 +7,11 @@ import * as portfolio from './jobs/portfolio.js';
 import * as monitor from './jobs/monitor.js';
 import * as report from './jobs/report.js';
 import * as audit from './jobs/audit.js';
+import * as inquiries from './inquiries.js';
 import { keepalive } from './codex.js';
 
 export const JOBS = {
+  inquiries: { schedule: { hourly: true }, run: inquiries.run },
   ingest: { schedule: { hour: 2 }, run: ingest.run },
   discover: { schedule: { hour: 3 }, run: discover.run },
   draft: { schedule: draft.DAILY_SCHEDULE, currentDay: true, run: draft.run },

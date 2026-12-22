@@ -3,6 +3,9 @@ import { publicationStatus } from './jobs/daily.js';
 import crypto from 'node:crypto';
 import { codexStatus as defaultCodexStatus } from './codex.js';
 import { qualify } from './qualify.js';
+import { storeInquiry, isSubmissionId, inquiryStatus, retryInquiries } from './inquiries.js';
+import { listArticles, readArticle, decideArticle } from './approvals.js';
+import { autoPublish } from './jobs/gate.js';
 import { todayNY } from './db.js';
 import { handleDemo, createDemoLimits } from './demos/runtime.js';
 import { DEMOS } from './demos/registry.js';
@@ -14,25 +17,30 @@ const ALLOWED_ORIGINS = [
   /^http:\/\/localhost:3000$/
 ];
 export const isAllowedOrigin = (o) => typeof o === 'string' && ALLOWED_ORIGINS.some((r) => r.test(o));
-export const EVENT_TYPES = new Set(['pageview', 'cta_view', 'cta_click', 'form_start', 'form_submit', 'demo_run', 'outbound_prestyj']);
+export const EVENT_TYPES = new Set(['pageview', 'cta_view', 'cta_click', 'form_start', 'form_submit', 'demo_run', 'outbound_prestyj',
+  'landing', 'form_partial', 'form_complete', 'form_qualified', 'booking_complete']);
+// Also counted by campaign and content, so conversion by video is measurable.
+const CONVERSIONS = new Set(['landing', 'form_start', 'form_partial', 'form_complete', 'form_qualified', 'booking_complete']);
 const EMAIL_RE = /^[^\s@<>()[\],;:"]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const short = (v, max = 120) => str(v, max).replace(/[^\w:./@+-]/g, '');
+// Campaign tags come from links: drop anything that looks like an email address.
+const tag = (v, max) => (String(v ?? '').includes('@') ? '' : short(v, max));
 const cleanPath = (v) => str(v, 300).replace(/[?#].*$/, '');
-const hostOf = (v) => { try { return v ? new URL(String(v)).hostname.slice(0, 120) : ''; } catch { return ''; } };
+const hostOf = (v) => { try { return v ? new URL(String(v)).hostname.slice(0, 120) : ''; } catch { return /^[a-z0-9.-]{1,120}$/i.test(String(v)) ? String(v).toLowerCase() : ''; } };
 
 export function validateEvent(body) {
   if (!body || typeof body !== 'object') return { error: 'invalid_body' };
   if (!EVENT_TYPES.has(body.type)) return { error: 'invalid_type' };
   const path = cleanPath(body.path);
   if (!path.startsWith('/')) return { error: 'invalid_path' };
-  return { value: { type: body.type, path, source: short(body.source), utm_source: short(body.utm_source, 80), utm_medium: short(body.utm_medium, 80), utm_campaign: short(body.utm_campaign, 120), referrerHost: hostOf(body.referrer) } };
+  return { value: { type: body.type, path, source: short(body.source), utm_source: tag(body.utm_source, 80), utm_medium: tag(body.utm_medium, 80), utm_campaign: tag(body.utm_campaign, 120), utm_content: tag(body.utm_content, 120), referrerHost: hostOf(body.referrer) } };
 }
 
 function touch(t) {
   if (!t || typeof t !== 'object') return null;
-  return { source: short(t.source, 80), medium: short(t.medium, 80), campaign: short(t.campaign, 120), content: short(t.content, 120), term: short(t.term, 120),
+  return { source: tag(t.source, 80), medium: tag(t.medium, 80), campaign: tag(t.campaign, 120), content: tag(t.content, 120), term: tag(t.term, 120),
     referrer: hostOf(t.referrer), landing: cleanPath(t.landing), ts: str(t.ts, 40) };
 }
 
@@ -44,10 +52,19 @@ export function validateLead(body) {
   const v = {
     email, firstName: str(body.firstName, 80), lastName: str(body.lastName, 80), phone: str(body.phone, 40), companyName: str(body.companyName, 160),
     businessType: short(body.businessType, 60), revenue: short(body.revenue, 60), projectType: short(body.projectType, 60), timeline: short(body.timeline, 60),
-    budget: short(body.budget, 60), projectDetails: str(body.projectDetails, 4000), page: cleanPath(body.page),
+    role: short(body.role, 40).toLowerCase(), budget: short(body.budget, 60), projectDetails: str(body.projectDetails, 4000), page: cleanPath(body.page),
     first: touch(body.attribution && body.attribution.first), last: touch(body.attribution && body.attribution.last)
   };
-  const q = qualify(v);
+  // Older callers send no id or stage: they are finished forms.
+  if (body.submissionId !== undefined && !isSubmissionId(body.submissionId)) return { error: 'invalid_submission_id' };
+  v.submissionId = body.submissionId ? body.submissionId.toLowerCase() : crypto.randomUUID();
+  v.stage = body.stage === 'partial' ? 'partial' : 'qualified_form';
+  v.test = body.test === true;
+  const c = body.consent && typeof body.consent === 'object' ? body.consent : {};
+  const textVersion = short(c.textVersion, 60), ok = Boolean(textVersion) && v.phone.replace(/\D/g, '').length >= 7;
+  v.consent = { sms: ok && c.sms === true, call: ok && c.call === true, textVersion: textVersion || 'none', collectedAt: Number.isNaN(Date.parse(c.collectedAt)) ? '' : new Date(c.collectedAt).toISOString() };
+  const q = v.stage === 'partial' ? { qualified: false, reasons: ['partial_form'], reason: 'partial_form' } : qualify(v);
+  v.reasons = q.reasons;
   v.qualified = q.qualified;
   v.qualifyReason = q.reason;
   v.firstSource = (v.first && (v.first.source || v.first.referrer)) || 'direct';
@@ -118,7 +135,7 @@ async function counts(db) {
   };
 }
 
-export function createHandler({ db, scheduler = null, adminToken = process.env.ADMIN_TOKEN, siteSecret = process.env.SITE_INGEST_SECRET, limiter = createRateLimiter(), log = console, codexStatus = defaultCodexStatus, env = process.env, demos = DEMOS, demoLimits = createDemoLimits(), fetchImpl = fetch, runCodexImpl }) {
+export function createHandler({ db, scheduler = null, adminToken = process.env.ADMIN_TOKEN, siteSecret = process.env.SITE_INGEST_SECRET, limiter = createRateLimiter(), deliverer = null, log = console, codexStatus = defaultCodexStatus, env = process.env, demos = DEMOS, demoLimits = createDemoLimits(), fetchImpl = fetch, runCodexImpl }) {
   return async function handle(req, res) {
     const url = new URL(req.url, 'http://x');
     const origin = req.headers.origin;
@@ -145,10 +162,28 @@ export function createHandler({ db, scheduler = null, adminToken = process.env.A
         if (path === '/api/admin/status' && req.method === 'GET') {
           const base = scheduler ? await scheduler.status() : { scheduler: 'off' };
           let codex; try { codex = await codexStatus(db, env); } catch (e) { codex = { error: e.message }; }
-          return send(200, { ...base, codex, releaseSha: /^[0-9a-f]{40}$/.test(env.RAILWAY_GIT_COMMIT_SHA || env.BOOKIN_RELEASE_SHA || '') ? env.RAILWAY_GIT_COMMIT_SHA || env.BOOKIN_RELEASE_SHA : null, publication: await publicationStatus(db), counts: await counts(db), config: {
-            autoPublish: String(env.AUTO_PUBLISH ?? 'true') !== 'false', githubToken: Boolean(env.GITHUB_TOKEN), repo: env.GITHUB_REPO || 'Gahroot/bookin',
+          return send(200, { ...base, codex, releaseSha: /^[0-9a-f]{40}$/.test(env.RAILWAY_GIT_COMMIT_SHA || env.BOOKIN_RELEASE_SHA || '') ? env.RAILWAY_GIT_COMMIT_SHA || env.BOOKIN_RELEASE_SHA : null, publication: await publicationStatus(db), inquiries: await inquiryStatus(db, env), counts: await counts(db), config: {
+            autoPublish: autoPublish(env), githubToken: Boolean(env.GITHUB_TOKEN), repo: env.GITHUB_REPO || 'Gahroot/bookin',
             gsc: Boolean(env.GSC_SERVICE_ACCOUNT_JSON), bing: Boolean(env.BING_API_KEY), codexModel: env.CODEX_MODEL || null,
             quality: { minDraftScore: 7, editorMinPerDimension: 7, editorMinAverage: 8, maxRevisions: Number(env.GATE_MAX_REVISIONS ?? 3) } } });
+        }
+        if (path === '/api/admin/inquiries/retry' && req.method === 'POST') {
+          const id = url.searchParams.get('id');
+          if (id && !isSubmissionId(id)) return send(400, { error: 'invalid_submission_id' });
+          const queued = await retryInquiries(db, id);
+          void deliverer?.kick();
+          return send(202, { queued });
+        }
+        if (path === '/api/admin/conversions' && req.method === 'GET') {
+          const since = url.searchParams.get('since') || todayNY(new Date(Date.now() - 30 * 86400_000));
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(since) || Number.isNaN(Date.parse(since))) return send(400, { error: 'invalid_since' });
+          return send(200, { since, items: (await db.query('SELECT source, medium, campaign, content, type, SUM(count)::int AS count FROM conversion_events WHERE day >= $1::date GROUP BY source, medium, campaign, content, type ORDER BY source, campaign, content, type', [since])).rows });
+        }
+        const am = path.match(/^\/api\/admin\/articles(?:\/([a-z0-9-]+)(?:\/(approve|reject))?)?$/);
+        if (am && req.method === (am[2] ? 'POST' : 'GET')) {
+          if (!am[1]) return send(200, { articles: await listArticles(db) });
+          if (!am[2]) { const a = await readArticle(db, am[1]); return a ? send(200, a) : send(404, { error: 'not_found' }); }
+          return (await decideArticle(db, am[1], am[2])) ? send(200, { ok: true }) : send(409, { error: 'not waiting for approval, or already publishing' });
         }
         const m = path.match(/^\/api\/admin\/run\/([a-z_]+)$/);
         if (m && (req.method === 'GET' || req.method === 'POST')) {
@@ -163,11 +198,16 @@ export function createHandler({ db, scheduler = null, adminToken = process.env.A
         if (path === '/api/lead') {
           if (!siteSecret || !safeEqual(String(req.headers['x-site-secret'] || ''), siteSecret)) return send(401, { error: 'unauthorized' });
           const r = validateLead(await readJson(req));
-          if (r.honeypot) return send(200, { ok: true });
+          if (r.honeypot) return send(200, { ok: true, stored: false });
           if (r.error) return send(400, { error: r.error });
-          const out = await upsertLead(db, r.value);
-          log.log(`[lead] stored (qualified=${out.qualified}, duplicate=${out.duplicate})`);
-          return send(200, { ok: true, qualified: out.qualified });
+          const v = r.value;
+          const out = await storeInquiry(db, v); // durable first: a throw here is a 500, never a false success
+          if (out.changed && v.stage === 'qualified_form' && !v.test) {
+            try { await upsertLead(db, v); } catch (e) { log.error('[lead] summary row not updated', String(e.code || e.name)); }
+          }
+          log.log(`[inquiry] stored (stage=${v.stage}, qualified=${v.qualified}, duplicate=${out.duplicate})`);
+          void deliverer?.kick();
+          return send(200, { ok: true, stored: true, duplicate: out.duplicate, qualified: v.qualified, reasons: v.reasons });
         }
         if (origin && !isAllowedOrigin(origin)) return send(403, { error: 'origin_not_allowed' });
         const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || '';
@@ -179,6 +219,10 @@ export function createHandler({ db, scheduler = null, adminToken = process.env.A
           `INSERT INTO events (day, type, path, source, utm_source, utm_medium, utm_campaign, referrer_host, count) VALUES ($1::date,$2,$3,$4,$5,$6,$7,$8,1)
            ON CONFLICT (day, type, path, source, utm_source, utm_medium, utm_campaign, referrer_host) DO UPDATE SET count = events.count + 1`,
           [todayNY(), v.type, v.path, v.source, v.utm_source, v.utm_medium, v.utm_campaign, v.referrerHost]);
+        if (CONVERSIONS.has(v.type)) await db.query(
+          `INSERT INTO conversion_events (day, type, source, medium, campaign, content, count) VALUES ($1::date,$2,$3,$4,$5,$6,1)
+           ON CONFLICT (day, type, source, medium, campaign, content) DO UPDATE SET count = conversion_events.count + 1`,
+          [todayNY(), v.type, v.utm_source || '(direct)', v.utm_medium, v.utm_campaign, v.utm_content]);
         return send(204);
       }
       if (path.startsWith('/api/demo/')) {
@@ -189,7 +233,7 @@ export function createHandler({ db, scheduler = null, adminToken = process.env.A
       return send(404, { error: 'not_found' });
     } catch (e) {
       if (e.status) return send(e.status, { error: e.message });
-      log.error('request failed', req.method, url.pathname, String(e.message).slice(0, 200));
+      log.error('request failed', req.method, url.pathname, String(e.code || e.name)); // the message can quote submitted details
       return send(500, { error: 'server_error' });
     }
   };

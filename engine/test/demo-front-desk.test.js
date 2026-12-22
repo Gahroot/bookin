@@ -97,7 +97,8 @@ test('save_lead: refuses without consent, simulated (no fetch) in dev, posts to 
     assert.deepEqual([sim.result.saved, sim.result.simulated], [false, true]);
     assert.equal(calls.length, 0);
     const live = await tool('save_lead').run(leadArgs, { env: { DEMO_LIVE_WRITES: 'true', SITE_URL: 'https://example.test/' } });
-    assert.deepEqual(live.result, { saved: true });
+    assert.equal(live.result.saved, true);
+    assert.match(live.result.submission_id, /^[0-9a-f-]{36}$/);
     assert.equal(calls.length, 1);
     assert.equal(calls[0].url, 'https://example.test/api/lead');
     const body = JSON.parse(calls[0].init.body);
@@ -106,7 +107,7 @@ test('save_lead: refuses without consent, simulated (no fetch) in dev, posts to 
   });
 });
 
-const bookArgs = { ...person, start: START, time_zone: 'America/New_York', notes: 'n', confirmed: true };
+const bookArgs = { ...person, budget: '25k+', role: 'owner', need: 'we miss calls after hours', submission_id: null, start: START, time_zone: 'America/New_York', notes: 'n', confirmed: true };
 
 test('book_call: refuses without confirmation, simulated without a booking request in dev', async () => {
   await withFetch(async () => slotsBody(), async (calls) => {
@@ -136,6 +137,32 @@ test('book_call: books on Cal.com when live writes are on; rejects a slot that i
     const r = await tool('book_call').run(bookArgs, { env: { NODE_ENV: 'production' } });
     assert.match(r.result.error, /no longer open/);
     assert.ok(calls.every((c) => !c.url.includes('/bookings')));
+  });
+});
+
+test('calendar is closed to visitors who are not a fit, before any calendar request', async () => {
+  await withFetch(async () => slotsBody(), async (calls) => {
+    for (const over of [{ budget: '10k-25k' }, { budget: 'not-sure' }, { role: 'manager' }, { need: null }]) {
+      assert.equal((await tool('book_call').run({ ...bookArgs, ...over }, { env: { NODE_ENV: 'production' } })).result.booked, false);
+      const seen = await tool('check_availability').run({ ...bookArgs, part_of_day: 'any', ...over });
+      assert.equal(seen.result.available, false);
+      assert.equal(seen.ui, undefined);
+    }
+    assert.equal(calls.length, 0);
+  });
+  const full = { budget: '25k+', role: 'owner', authority: 'owner', need: 'we miss calls after hours', timeline: 'asap', interest_level: 'high', pain_points: [] };
+  assert.equal(qualify(full).result.qualified, true);
+  assert.match(qualify({ ...full, budget: '5k-10k' }).result.next_step, /without naming a minimum/);
+});
+
+test('book_call: works without a phone and links the booking to the saved inquiry', async () => {
+  const id = '11111111-1111-4111-8111-111111111111';
+  await withFetch(async (url) => (url.startsWith(`${CAL_API}/bookings`) ? json({ status: 'success', data: { uid: 'u' } }) : slotsBody()), async (calls) => {
+    const r = await tool('book_call').run({ ...bookArgs, phone: null, submission_id: id }, { env: { DEMO_LIVE_WRITES: 'true' } });
+    assert.equal(r.result.booked, true);
+    const sent = JSON.parse(calls.find((c) => c.url.endsWith('/bookings')).init.body);
+    assert.equal(sent.metadata.submission_id, id);
+    assert.ok(!('phoneNumber' in sent.attendee));
   });
 });
 

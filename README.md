@@ -35,19 +35,17 @@ src/app/            Routes: /, /work, /work/[slug], /writing, /writing/[slug], /
 src/components/     UI (server components by default; client: Analytics, ThemeToggle, TagFilter, book/*, demo/*)
 src/lib/content/    Build-time loader: yaml frontmatter + remark/rehype; only `status: approved` articles render
 src/lib/analytics/  Cookieless events (sendBeacon) and first/last-touch attribution in localStorage `ng_attr`
-src/lib/lead/       Lead validation + CRM payload
+src/lib/lead/       Inquiry validation, consent wording, submit to the engine (which delivers to The Tribunal)
 src/lib/demo/       Deterministic synthetic portfolio + risk ranking
 src/test/           Vitest setup and content fixtures
 ```
 
 ## Environment (server-only, set in Vercel)
 
-| Var                  | Purpose                                                                                               |
-| -------------------- | ----------------------------------------------------------------------------------------------------- |
-| `CRM_API_KEY`        | CRM webhook key. Never exposed to the client.                                                         |
-| `CRM_WEBHOOK_URL`    | Optional; defaults to the voice-noob website-leads webhook.                                           |
-| `ENGINE_URL`         | Engine base URL. Enables the `/api/event` rewrite and lead forward; unset = `/api/event` returns 204. |
-| `SITE_INGEST_SECRET` | Sent as `x-site-secret` when forwarding leads to the engine.                                          |
+| Var                  | Purpose                                                                                |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `ENGINE_URL`         | Engine base URL. Stores inquiries and events. Unset = the form says it could not save. |
+| `SITE_INGEST_SECRET` | Sent as `x-site-secret`; same value as on the engine.                                  |
 
 ## Design
 

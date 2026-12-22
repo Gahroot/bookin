@@ -761,3 +761,26 @@
     text-decoration-color: currentColor;
   }
 }
+
+.fit {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
+.fit h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.fit ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  color: var(--ink-muted);
+}
+@media (min-width: 768px) {
+  .fit {
+    grid-template-columns: 1fr 1fr;
+  }
+}

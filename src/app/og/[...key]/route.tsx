@@ -5,10 +5,10 @@ import { SITE_NAME } from '@/lib/site'
 export const dynamic = 'force-static'
 
 const PAGES: Record<string, { eyebrow: string; title: string }> = {
-  home: { eyebrow: 'nolangrout.com', title: 'Practical AI for the way your business works' },
+  home: { eyebrow: 'nolangrout.com', title: 'Fix the problem that costs you most' },
   work: { eyebrow: 'Work', title: 'Systems in production for real estate funds and operators' },
   writing: { eyebrow: 'Writing', title: 'Case studies and field notes on enterprise AI' },
-  about: { eyebrow: 'About', title: 'Nolan Grout builds AI tools and teaches teams to use them' },
+  about: { eyebrow: 'About', title: 'Nolan Grout builds AI systems and hands them to your team' },
   book: { eyebrow: 'Book a call', title: 'Scope your AI system in 30 minutes' },
   'front-desk': { eyebrow: 'Live AI demo', title: 'An AI front desk that books real calls' },
   'voice-receptionist': { eyebrow: 'Live AI demo', title: 'Talk to an AI receptionist' },

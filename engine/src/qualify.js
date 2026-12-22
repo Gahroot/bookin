@@ -1,9 +1,12 @@
-// Lead qualification rule (documented in README). A lead is `qualified` when ALL of:
-//   1. budget lower bound >= $5,000            (e.g. "5k-10k", "10k-25k", "25k+", "$5,000 - $10,000")
-//   2. revenue lower bound >= $100,000         (e.g. "100k-500k", "1m-5m", "5m+"; "pre-revenue" fails)
-//   3. timeline is not "exploring" / "just exploring" (any concrete timeline passes)
-//   4. projectType is set; "consulting" (strategy only) additionally needs budget >= $10,000
-// Unknown / "not sure" values fail the rule they belong to. The rule is deliberately simple and deterministic.
+// Qualification rule (documented in README). A visitor goes to Nolan's calendar when ALL of these hold:
+//   1. budget lower bound >= $25,000        (Nolan's project minimum)
+//   2. role is owner or executive           (someone who can decide)
+//   3. a real problem is described          (at least a short sentence)
+//   4. the business is established          ("pre-revenue" fails; revenue not shared does not)
+// Unknown / "not sure" values fail the rule they belong to. Deliberately simple and deterministic.
+export const MIN_BUDGET = 25_000;
+export const DECISION_ROLES = new Set(['owner', 'executive']);
+
 export function lowerBound(v) {
   const s = String(v || '').toLowerCase().replace(/,/g, '');
   if (!s || /not[- ]?sure|pre-?revenue|unknown/.test(s)) return null;
@@ -15,15 +18,13 @@ export function lowerBound(v) {
   return n * mult;
 }
 
-export function qualify({ budget, revenue, timeline, projectType }) {
-  const b = lowerBound(budget), r = lowerBound(revenue);
-  const t = String(timeline || '').toLowerCase();
-  const p = String(projectType || '').toLowerCase();
-  const fails = [];
-  if (b == null || b < 5000) fails.push('budget<5k');
-  if (r == null || r < 100000) fails.push('revenue<100k');
-  if (!t || /explor/.test(t)) fails.push('timeline:exploring');
-  if (!p) fails.push('no project type');
-  else if (p === 'consulting' && (b == null || b < 10000)) fails.push('consulting<10k');
-  return { qualified: fails.length === 0, reason: fails.length ? fails.join(',') : 'budget>=5k,revenue>=100k,active timeline' };
+export function qualify({ budget, revenue, role, projectDetails }) {
+  const b = lowerBound(budget);
+  const reasons = [];
+  if (b == null) reasons.push('budget_unknown');
+  else if (b < MIN_BUDGET) reasons.push('budget_below_minimum');
+  if (!DECISION_ROLES.has(String(role || '').toLowerCase())) reasons.push('not_decision_maker');
+  if (/pre-?revenue/i.test(String(revenue || ''))) reasons.push('not_established');
+  if (String(projectDetails || '').trim().length < 15) reasons.push('problem_unknown');
+  return { qualified: reasons.length === 0, reasons, reason: reasons.join(',') || 'budget>=25k,decision maker,real problem' };
 }

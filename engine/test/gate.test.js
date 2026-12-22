@@ -11,7 +11,7 @@ import { fixtureRepo, realContentCheck } from './fixture.js';
 const quiet = { log() {}, error() {} };
 const SLUG = 'shipping-business-software-with-ai-agents';
 const REL = `content/articles/${SLUG}.md`;
-const env = { GITHUB_TOKEN: 't', GITHUB_REPO: 'Gahroot/bookin', GATE_CI_POLL_MS: '1', GATE_MAX_REVISIONS: '0' };
+const env = { GITHUB_TOKEN: 't', GITHUB_REPO: 'Gahroot/bookin', AUTO_PUBLISH: 'true', GATE_CI_POLL_MS: '1', GATE_MAX_REVISIONS: '0' };
 const repo = 'Gahroot/bookin';
 const social = ['linkedin', 'youtube'].map((name) => `content/social/${SLUG}/${name}.md`);
 const pr = { number: 9, state: 'open', merged: false, draft: false, labels: [], title: 'Article', html_url: 'u', base: { ref: 'master' }, head: { ref: `engine/daily-${SLUG}`, repo: { full_name: repo }, sha: 'sha1' } };
